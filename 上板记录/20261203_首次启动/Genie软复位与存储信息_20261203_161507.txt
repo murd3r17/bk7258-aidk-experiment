@@ -1,0 +1,25 @@
+COM8 115200 8N1 | 2026-12-03 16:15:07 +08:00 | 保留启动、版本和内存关键行，设备私有字段未收录
+
+> psram_state
+psram_state
+Psram heap used count is 61.
+
+> reset
+reset
+(10):driver_init end
+PSRAM:W(388):bk_psram_id_auto_detect, 8 ret:0 read error
+key_serv:W(394):volume mute flag flash read, len=0, muted=0
+key_serv:W(396):volume flash read, len=4, volume=1
+cpu1:(0):driver_init end
+cpu1:(2):cp1 vote psram_P B:0
+cpu1:(2):cp1 vote psram_P E
+db-core:E(418):bk_genie_core_init success
+app_evt:W(422):APP_EVT_NETWORK_PROVISIONING
+app_evt:W(494):APP_EVT_CHARGING
+
+> AT+VERSION
+AT+VERSION
+EVT:version:Jul  6 2026 16:59:28
+EVT:chip id:72360101
+EVT:soc: bk7258
+CMDRSP:OK

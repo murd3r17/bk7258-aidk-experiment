@@ -1,0 +1,24 @@
+2026-12-09 | BK7258 Genie | Windows COM7 | 115200 8N1
+> tasklist
+tasklist
+shell_handle   	X	5	6808	43
+IDLE           	R	0	1332	4
+Tmr Svc        	B	9	2836	5
+ipc thread     	B	5	1848	27
+battery_monitor	B	5	772	39
+gsensor_sc7a20 	B	4	824	25
+cli            	B	5	2648	21
+> cpu1 tasklist
+cpu1 tasklist
+cli            	X	5	2664	6
+IDLE           	R	0	1416	3
+ipc thread     	B	5	1848	11
+Tmr Svc        	B	9	2196	4
+usbd_msc       	B	5	1856	16
+media_ui_task  	B	3	1744	13
+aud_tras_drv   	B	5	3128	14
+> psram_state
+psram_state
+Psram heap used count is 61.
+77         0x60b14b18   7168   824     xTaskCreate_ex                     cli             
+77         0x60b12480   112    829     xTaskCreate_ex                     cli             

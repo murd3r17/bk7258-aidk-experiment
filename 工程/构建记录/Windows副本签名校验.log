@@ -1,0 +1,2 @@
+bk7258 verify package: PASS images=8 board=aidk_ai_toy security=signed-evidence sha256=df82fc131ed63f72f3a5d476b0a99307802d37adc546c8afa554d279d9a3a4a1
+bk7258 verify trust: PASS public BL1/BL2/CP/AP signatures

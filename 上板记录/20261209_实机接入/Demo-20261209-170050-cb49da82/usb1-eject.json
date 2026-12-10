@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-09T17:09:38.6065962+08:00",
+  "drive_letter": "F",
+  "pnp_instance": "USBSTOR\\DISK&VEN_&PROD_&REV_0.01\\6&156D1EA0&0",
+  "config_manager_return": 23,
+  "veto_type": 8,
+  "still_mounted": true,
+  "ejected": false
+}

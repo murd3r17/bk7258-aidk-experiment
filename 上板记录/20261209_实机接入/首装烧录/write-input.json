@@ -1,0 +1,33 @@
+{
+  "loader_version": "4.1.9.347",
+  "image_sha256": "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+  "bytes": 8388608,
+  "port": "COM7",
+  "arguments": [
+    "download",
+    "-p",
+    "COM7",
+    "-b",
+    "460800",
+    "--link_type",
+    "0",
+    "--reset_type",
+    "1",
+    "--reset_baudrate",
+    "115200",
+    "-g",
+    "240",
+    "-d",
+    "3",
+    "-e",
+    "0",
+    "-s",
+    "0x0",
+    "-i",
+    "D:\\work\\bk7258-aidk-first-20261203\\live-check\\flash-20261209_165254-01cf6c\\aidk-first-install.bin",
+    "-r"
+  ],
+  "start": "2026-12-09T16:52:54.7724955+08:00",
+  "exit_code": 0,
+  "end": "2026-12-09T17:00:09.7688148+08:00"
+}

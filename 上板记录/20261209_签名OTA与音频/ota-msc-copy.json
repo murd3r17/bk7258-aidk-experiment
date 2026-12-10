@@ -1,0 +1,29 @@
+﻿{
+    "time":  "2026-12-09T17:24:09.5953637+08:00",
+    "drive":  "F",
+    "parent":  "USB\\VID_1209\u0026PID_0002\\5\u0026230b0289\u00260\u00267",
+    "directory":  "F:\\AUDIO002",
+    "package_sha256":  "34aa89523ae8505b99677aec9335e1b8838a7dfbbdfc599fb8a973354b72a7ea",
+    "files":  [
+                  {
+                      "path":  "catalog.json",
+                      "sha256":  "807db4efb4ce97b49d35d3d645cc530fa0834811517c2ad93df649372a0b12f9",
+                      "bytes":  607
+                  },
+                  {
+                      "path":  "catalog.sig",
+                      "sha256":  "f6928b3f60b1e74975f3af5f312ea4dcfe9d87b9d6045254732ce57081674088",
+                      "bytes":  71
+                  },
+                  {
+                      "path":  "images/ap/ap.bin",
+                      "sha256":  "16873d2c15d1d83293e11db1ebb65cd13564bf420e5bf568e7cb455063138842",
+                      "bytes":  2158592
+                  },
+                  {
+                      "path":  "images/cp/cp.bin",
+                      "sha256":  "2919f8e49978606bc0c7f6003eb3d0b2ae9c1315a71aa21f54b478d82be12ffe",
+                      "bytes":  1253376
+                  }
+              ]
+}

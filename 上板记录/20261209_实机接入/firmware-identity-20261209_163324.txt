@@ -1,0 +1,8 @@
+2026-12-09 16:33:24 +08:00
+COM7 115200 8N1, RTS/DTR low
+Raw characters read: 111
+$AT+VERSION
+EVT:version:Jul  6 2026 16:59:28
+EVT:chip id:72360101
+EVT:soc: bk7258
+CMDRSP:OK

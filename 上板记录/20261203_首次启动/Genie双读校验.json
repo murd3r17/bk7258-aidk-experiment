@@ -1,0 +1,80 @@
+{
+  "board_reported_soc": "bk7258",
+  "board_reported_chip_id": "72360101",
+  "stock_build": "Jul 6 2026 16:59:28",
+  "source": "CH340 COM8, BK7231GUIFlashTool v519 fread",
+  "flash_mid_as_reported": "1765C8",
+  "flash_part": "GD25WQ64E",
+  "bytes": 8388608,
+  "crc_as_reported": "0x2E7CA5D9",
+  "two_reads_byte_identical": true,
+  "sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+  "dumps": [
+    "本板私有备份\\backups\\readResult_BK7258_QIO_Genie_A_20261203_161912_2026-03-12-16-21-40.bin",
+    "本板私有备份\\backups\\readResult_BK7258_QIO_Genie_B_20261203_162238_2026-03-12-16-25-32.bin"
+  ],
+  "tool_logs": [
+    "本板私有备份\\Genie_A_20261203_161912_读回.log",
+    "本板私有备份\\Genie_B_20261203_162238_读回.log"
+  ],
+  "target_layout_comparison": [
+    {
+      "name_in_target_layout": "usr_config",
+      "offset": "0x693000",
+      "size": 57344,
+      "flash_erased_ff": true,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "reset_marker",
+      "offset": "0x6a1000",
+      "size": 4096,
+      "flash_erased_ff": true,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "persistent_data",
+      "offset": "0x6e8000",
+      "size": 1048576,
+      "flash_erased_ff": true,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "factory_state",
+      "offset": "0x7f8000",
+      "size": 8192,
+      "flash_erased_ff": true,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "easyflash",
+      "offset": "0x7fa000",
+      "size": 8192,
+      "flash_erased_ff": false,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "easyflash_ap",
+      "offset": "0x7fc000",
+      "size": 8192,
+      "flash_erased_ff": true,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "sys_rf",
+      "offset": "0x7fe000",
+      "size": 4096,
+      "flash_erased_ff": false,
+      "identical_in_two_reads": true
+    },
+    {
+      "name_in_target_layout": "sys_net",
+      "offset": "0x7ff000",
+      "size": 4096,
+      "flash_erased_ff": false,
+      "identical_in_two_reads": true
+    }
+  ],
+  "comparison_scope": "目标 openVela 布局的地址在原厂镜像中的占用，只表示全 FF 或含已编程数据。原 Genie 的分区名称及数据用途需另证。未操作外置 SD NAND、OTP 或 eFuse。",
+  "target_layout_source": "https://github.com/open-vela/contest2026_135_yongwangzhiqian/blob/e34ee013e2fdfc57cab9cce63da01aa631c2fce8/boards/bk7258/common/partitions/bk7258/bk7258_ab_fixed_block_full_release.csv"
+}

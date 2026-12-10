@@ -1,0 +1,197 @@
+{
+    "schema":  1,
+    "origin":  "serial",
+    "verdict":  "pass",
+    "session_end":  "commands_complete",
+    "end_detail":  null,
+    "started_utc":  "2026-12-09T09:03:36.9596325Z",
+    "ended_utc":  "2026-12-09T09:03:47.2036557Z",
+    "port":  {
+                 "port":  "COM7",
+                 "hardware":  "USB VID_1A86 PID_7523",
+                 "name":  "USB-SERIAL CH340 (COM7)"
+             },
+    "target":  "aidk_ai_toy_nuttx",
+    "settings":  {
+                     "dtr":  false,
+                     "baud":  115200,
+                     "parity":  "none",
+                     "data_bits":  8,
+                     "stop_bits":  1,
+                     "flow_control":  "none",
+                     "rts":  false
+                 },
+    "first_boot":  {
+                       "file":  "D:\\吴佳锴\\资料\\2026秋季学期\\嵌入式操作系统\\大实验\\上板记录\\20261209_实机接入\\Demo-20261209-170050-cb49da82\\first-boot\\FirstBoot_20261209_170051_e0c5bb28\\acceptance.json",
+                       "sha256":  "1f87b3146c0b1d85870512b3016c42c4b2e02f15f911e378ffcacaeb9280db36",
+                       "image_sha256_operator_supplied":  "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+                       "raw_sha256":  "8c35d5916ac7e41a813de9c24829bdd213d48498e5bc3b721054c801e3a0c8b0"
+                   },
+    "ap_status":  {
+                      "AP":  {
+                                 "state":  "READY",
+                                 "generation":  1
+                             },
+                      "RPTUN":  {
+                                    "state":  "CONNECTED",
+                                    "generation":  1
+                                },
+                      "CPU2":  {
+                                   "state":  "SCHEDULER_ONLINE",
+                                   "generation":  1
+                               }
+                  },
+    "record_seconds":  3,
+    "check_record_requested":  true,
+    "snapshot":  {
+                     "width":  640,
+                     "height":  480,
+                     "fourcc":  "4745504a",
+                     "bytes_used":  23143,
+                     "capture_sequence":  0,
+                     "soi":  "yes",
+                     "eoi":  "yes",
+                     "v4l2_error":  "no",
+                     "privacy":  "metadata-only",
+                     "storage":  "disabled"
+                 },
+    "record":  {
+                   "path":  "/recordings/video-28012eb5-00000004.avi",
+                   "session":  671166133,
+                   "sequence":  4,
+                   "bytes":  424072,
+                   "width":  640,
+                   "height":  480,
+                   "frames":  17,
+                   "elapsed_ms":  3060,
+                   "audio":  "none"
+               },
+    "record_timing":  null,
+    "check_record":  {
+                         "path":  "/recordings/video-28012eb5-00000004.avi",
+                         "session":  671166133,
+                         "sequence":  4,
+                         "bytes":  424072,
+                         "width":  640,
+                         "height":  480,
+                         "header_frames":  17,
+                         "fnv1a32":  "36f1dccf",
+                         "mount":  "read-only"
+                     },
+    "raw":  {
+                "sha256":  "d5de05d2cb31a7b2efbf55ff3b8e66b540ac74fd4b9535aff1be6f0db30beda5",
+                "file":  "serial.raw",
+                "bytes":  2957
+            },
+    "events":  "events.jsonl",
+    "frames":  [
+                   {
+                       "name":  "identity",
+                       "command":  "uname -a",
+                       "start_ms":  1664,
+                       "start_offset":  10,
+                       "prompt_offset":  2,
+                       "deadline_ms":  6664,
+                       "echo_offset":  10,
+                       "end_ms":  1935,
+                       "end_offset":  66,
+                       "response_end_offset":  58,
+                       "complete":  true,
+                       "lines":  [
+                                     "NuttX 0.0.0 892be7ba arm aidk_ai_toy"
+                                 ]
+                   },
+                   {
+                       "name":  "ap_status",
+                       "command":  "apctl status",
+                       "start_ms":  2055,
+                       "start_offset":  66,
+                       "prompt_offset":  58,
+                       "deadline_ms":  10055,
+                       "echo_offset":  66,
+                       "end_ms":  2226,
+                       "end_offset":  1808,
+                       "response_end_offset":  1800,
+                       "complete":  true,
+                       "lines":  [
+                                     "AP state=READY(2) error=0 generation=1 heartbeat=1855",
+                                     "AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800",
+                                     "AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/0000005c",
+                                     "AP heap=2808c680..280967fc test=2808d9a8 doorbells cp/ap=0/0",
+                                     "RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f",
+                                     "RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=784/1855 epoch cp/ap=1/1",
+                                     "RPTUN rx sequence cp/ap=10535/10369",
+                                     "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+                                     "Supervisor heartbeat primary/secondary=1854/1864 age=0/0 ms transport seq/age=0/0 ms healthy/sample=203600/60 ms sample_sequence=787",
+                                     "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+                                     "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096",
+                                     "CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1864",
+                                     "CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000",
+                                     "CPU2 control=00000006 SYS(before/after)=00000038/02130431",
+                                     "CPU2 bootstrap entry=02130c11 idle=2808cc10..2808d3e8 ready=1 online=00000003 calls=15146 boots=1",
+                                     "AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0",
+                                     "IPI 0-\u003e1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0",
+                                     "IPI 1-\u003e0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0",
+                                     "IPI irq/wake cpu0=5567/5567 cpu1=9579/9579 stale/spurious=0/0",
+                                     "AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2",
+                                     "SMP tx/rx cpu0=9579/5567 cpu1=5567/9579 coalesced=0/0 fail=0/0",
+                                     "SMP handler call/delivered cpu0=5567/5567 cpu1=9579/9579 callbacks=1/1 lastcpu=0",
+                                     "SMP SysTick cpu0/cpu1=20502/0 sleep enter/return=1855/1854"
+                                 ]
+                   },
+                   {
+                       "name":  "snapshot",
+                       "command":  "bkvision snapshot",
+                       "start_ms":  2380,
+                       "start_offset":  1808,
+                       "prompt_offset":  1800,
+                       "deadline_ms":  32380,
+                       "echo_offset":  1808,
+                       "end_ms":  4072,
+                       "end_offset":  2288,
+                       "response_end_offset":  2280,
+                       "complete":  true,
+                       "lines":  [
+                                     "[26/07/26 00:03:25.720656] [CPU0] [50] [  INFO] [ap] [hal] ",
+                                     "[26/07/26 00:03:25.721000] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn\u0027t impact is working module.!",
+                                     "[26/07/26 00:03:26.936156] [CPU0] [110] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=12/2046 ",
+                                     "BKVISION SNAPSHOT width=640 height=480 fourcc=4745504a bytes_used=23143 capture_sequence=0 soi=yes eoi=yes v4l2_error=no privacy=metadata-only storage=disabled"
+                                 ]
+                   },
+                   {
+                       "name":  "record",
+                       "command":  "bkvision record 3",
+                       "start_ms":  4201,
+                       "start_offset":  2288,
+                       "prompt_offset":  2280,
+                       "deadline_ms":  40201,
+                       "echo_offset":  2288,
+                       "end_ms":  9045,
+                       "end_offset":  2765,
+                       "response_end_offset":  2757,
+                       "complete":  true,
+                       "lines":  [
+                                     "[26/07/26 00:03:27.540406] [CPU0] [50] [  INFO] [ap] [hal] ",
+                                     "[26/07/26 00:03:27.540719] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn\u0027t impact is working module.!",
+                                     "[26/07/26 00:03:31.358250] [CPU0] [110] [  INFO] [ap] BKVOICE KWS windows=34 scores=996/0/0 max_wake=0 features=258/643 clipped=0",
+                                     "BKVISION RECORD frames=17 elapsed_ms=3060 bytes=424072 width=640 height=480 file=/recordings/video-28012eb5-00000004.avi audio=none"
+                                 ]
+                   },
+                   {
+                       "name":  "check_record",
+                       "command":  "bkvision check-record 28012eb5 00000004",
+                       "start_ms":  9180,
+                       "start_offset":  2765,
+                       "prompt_offset":  2757,
+                       "deadline_ms":  379180,
+                       "echo_offset":  2765,
+                       "end_ms":  10108,
+                       "end_offset":  2957,
+                       "response_end_offset":  2949,
+                       "complete":  true,
+                       "lines":  [
+                                     "BKVISION CHECK bytes=424072 header_frames=17 fnv1a=36f1dccf width=640 height=480 file=/recordings/video-28012eb5-00000004.avi mount=read-only"
+                                 ]
+                   }
+               ]
+}

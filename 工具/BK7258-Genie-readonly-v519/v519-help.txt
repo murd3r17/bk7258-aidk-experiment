@@ -1,0 +1,41 @@
+BK7231 GUI Flash Tool - Command Line Mode
+
+Usage: BK7231Flasher.exe [options] <command> [command options]
+
+Commands:
+  read_flash             Read flash region (requires --addr and --size)
+  write_flash <file.bin>  Write to flash region (requires --addr and --size)
+  fread                  Full flash read (backup entire chip)
+  fwrite <file.bin>      Write firmware (ALIM3801: maincode, backup and verification by default)
+  test                   Write/read/verify test (requires --addr and --size)
+  tuyaconfig <in> <out>  Extract Tuya config JSON from binary dump (offline)
+
+Required Options:
+  --port, -p <COM3>      Serial port (not needed for SPI chips)
+  --chip <BK7231N>       Chip type (BL618 alias; ALIM3801 aliases: ALI, M3801)
+
+Optional:
+  --baud, -b <921600>    Baud rate (default: 921600)
+  --addr <0x11000>       Start address (hex or decimal, for read_flash/write_flash)
+  --size <0x1000>        Length in bytes (hex or decimal, for read_flash/write_flash)
+  --out <name>           Output name for backup (default: cliBackup)
+  --no-backup            ALIM3801 fwrite only: skip pre-read/backup
+  --no-verify            ALIM3801 fwrite only: skip post-write readback; keep transfer CRC and burn checks
+  --no-stub              Use legacy (ROM-only) mode for ESP8266/ESP32 family chips (disable stub flasher)
+
+Examples:
+  BK7231Flasher.exe --port COM3 --chip BK7231N fread --out mybackup
+  BK7231Flasher.exe --port COM3 --chip BK7231N fwrite firmware.bin
+  BK7231Flasher.exe --port COM3 --chip BK7231N read_flash --addr 0x11000 --size 0x1000
+  BK7231Flasher.exe --port COM3 --chip BK7231N write_flash data.bin --addr 0x0 --size 0x1000
+  BK7231Flasher.exe --port COM3 --chip BK7231N test --addr 0x11000 --size 0x1000
+  BK7231Flasher.exe tuyaconfig firmware_dump.bin tuya_config.json
+  BK7231Flasher.exe --port COM3 --chip ALIM3801 fread --out tuner_backup
+  BK7231Flasher.exe --port COM3 --chip ALIM3801 fwrite app.maincode.bin --out before_update
+ALIM3801: Opticum N2 / Maciej bootloader profile only, fixed 115200 8E1; explicit port required.
+
+Legacy aliases (backward compatible):
+  -read, -write, -cread, -cwrite, -test, -port, -baud, -chip, -ofs, -len, -out, -legacy
+
+Available chip types:
+  BK7231M  BK7231N  BK7231T  BK7231U  BK7236  BK7238  BK7239N  BK7252  BK7252N  BK7258  BekenSPI  BL602  BL616  BL702  ECR6600  ESP32  ESP32S2  ESP32C2  ESP32C3  ESP32C5  ESP32C6  ESP32C61  ESP32S3  ESP8266  GD32VW553  GenericSPI  LN882H  LN8825  MT7687  OPL1000A2  RDA5981  RTL8196C  RTL8710B  RTL8720D  RTL8720E  RTL8721DA  RTL87X0C  TR6260  W600  W800  XR806  XR809  XR872  ALIM3801

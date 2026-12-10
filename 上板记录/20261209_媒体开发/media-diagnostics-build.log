@@ -1,0 +1,54 @@
+LIBCLANG_PATH set to: /home/murd3r17/bk7258-aidk-media-20261209/prebuilts/rust/linux/extra_libs
+including vendor/beken/boards/bk7258/build/vendorsetup.sh
+custom CMake binary dir: /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake
+ lunch .//out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/configs/direct/cp /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake 
+The current build configuration lunched with: [32m[nuttx]-[configs]-[cp]![0m
+
+[32m#### BINARY directory is set: /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake[0m
+
+  cmake --build /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake -j8  --
+[0/2] Re-checking globbed directories...
+[1/3] Generating bin output directories
+[2/3] cd /home/murd3r17/bk7258-aidk-media-20261209/nuttx && /home/murd3r17/bk7258-aidk-media-20261209/prebuilts/tools/cmake/bin/cmake -DKCONFIG_CONFIG=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/configs/direct/cp/defconfig -DNUTTX_DIR=/home/murd3r17/bk7258-aidk-media-20261209/nuttx -DCMAKE_BINARY_DIR=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake -P /home/murd3r17/bk7258-aidk-media-20261209/nuttx/cmake/nuttx_generate_dts.cmake
+
+#### build completed successfully  ####
+LIBCLANG_PATH set to: /home/murd3r17/bk7258-aidk-media-20261209/prebuilts/rust/linux/extra_libs
+including vendor/beken/boards/bk7258/build/vendorsetup.sh
+custom CMake binary dir: /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake
+ lunch .//out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/configs/direct/ap /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake 
+The current build configuration lunched with: [32m[nuttx]-[configs]-[ap]![0m
+
+[32m#### BINARY directory is set: /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake[0m
+
+  cmake --build /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake -j8  --
+[0/2] Re-checking globbed directories...
+[1/13] Generating bin output directories
+[2/13] cd /home/murd3r17/bk7258-aidk-media-20261209/nuttx && /home/murd3r17/bk7258-aidk-media-20261209/prebuilts/tools/cmake/bin/cmake -DKCONFIG_CONFIG=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/configs/direct/ap/defconfig -DNUTTX_DIR=/home/murd3r17/bk7258-aidk-media-20261209/nuttx -DCMAKE_BINARY_DIR=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake -P /home/murd3r17/bk7258-aidk-media-20261209/nuttx/cmake/nuttx_generate_dts.cmake
+[3/13] cd /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/apps && cmake --build /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/bin_host --target incdir
+[150%] Built target incdir
+[4/13] cd /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/apps && cmake --build /home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/bin_host --target mkdeps
+[200%] Built target mkdeps
+[5/13] Performing build step for 'ffmpeg_out_tree'
+[6/13] Building C object apps/CMakeFiles/apps.dir/system/bk7258/bk7258_vision_service.c.o
+[7/13] Linking CXX static library apps/libapps.a
+[8/13] Performing install step for 'ffmpeg_out_tree'
+[9/13] Completed 'ffmpeg_out_tree'
+[10/13] Linking CXX executable nuttx
+[11/13] Generating System.map
+[12/13] Generating nuttx.bin
+
+#### build completed successfully (1 seconds) ####
+bk7258 layer gate: PASS sources=623 kconfig=269 legacy-exceptions=2
+bk7258 build: PASS layout=bk7258-510173147382a879
+bl1 elf=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/bl1/bl.elf bin=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/bl1/bl.bin map=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/bl1/bl.map
+cp elf=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake/nuttx bin=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake/nuttx.bin map=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/cp/bk7258-role-005d8ae5a759b45a/cmake/nuttx.map identity=bk7258-role-005d8ae5a759b45a seed=64d27d34a11a7906c2950cd424b0702db76d14568a610be218a3b53075b9b6b7 config=7372dc96f7238bb66d3c5a78e8128ebeee199fd04257a2d3ec948bd3abadff98
+ap elf=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/nuttx bin=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/nuttx.bin map=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/roles/direct/ap/bk7258-role-624fc900bc04bdb4/cmake/nuttx.map identity=bk7258-role-624fc900bc04bdb4 seed=03dccb91f3c04fe93e9e3f6b0bc3eb806f9dd7fd11547af15bd6ddeff8d7b380 config=a3dd540884f6af4755e4097804180ed7e7db7c15731392adaf7851c49292f4a2
+image boot=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/images/boot.bin size=3808 sha256=25a10fb7e693f2cb0d3bb26c79710a48eeaa606b13b3360c6d977307eabe4112
+image cp=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/images/cp.bin size=1161270 sha256=84bb60870f3ff32e308263fc36c9f63b079dc9743a8f9eb0ad8e735e8ecf2341
+image ap=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/images/ap.bin size=2018172 sha256=32d6772e36545093abffa0a1222f5c61bfce73d8c4beb020517bc3abcc4b216c
+image pair=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/images/pair.bin size=3411968 sha256=449c60646e598193e07aacffddb07b9f4204e685ba01153e4fad74b7933897a8
+preserve external=bl2_a
+preserve external=bl2_b
+preserve external=manifest_a
+preserve external=manifest_b
+build manifest=/home/murd3r17/bk7258-aidk-media-20261209/out/bk7258/aidk_ai_toy/app__openvela_ap_audio_validation/bk7258-510173147382a879/releases/direct/build-manifest.json

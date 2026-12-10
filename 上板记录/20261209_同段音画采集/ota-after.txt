@@ -1,0 +1,11 @@
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+5 counter=5
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=212
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3508401006 error=1023020204 hfsr=c5c5baed cfsr=67c9eeaa pc=c3d29bfc lr=bb539121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=217 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=78/213
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000011f age=10/10/0 healthy=22070 sample=130 sequence=80 faults=0 recoveries=0
+trial state=4 slot=0 version=0.7.0+5 counter=5 generation=1 sample=62 elapsed=18650 stable=10170 confirm=4750 worker=4750/4490 error=0
+

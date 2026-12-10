@@ -1,0 +1,1 @@
+/home/murd3r17/bk7258-aidk-first-20261203/workspace/out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/releases/mcuboot/build-manifest.json

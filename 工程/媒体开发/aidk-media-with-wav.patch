@@ -1,0 +1,1265 @@
+diff --git a/app/bk7258/CMakeLists.txt b/app/bk7258/CMakeLists.txt
+index c46fea3..159db24 100644
+--- a/app/bk7258/CMakeLists.txt
++++ b/app/bk7258/CMakeLists.txt
+@@ -210,7 +210,12 @@ if(CONFIG_BK7258_VISION_SERVICE)
+   endif()
+ endif()
+ 
++if(CONFIG_BK7258_AUDIO_CAPTURE_WAV)
++  target_sources(apps PRIVATE bk7258_capture_wav.c bk7258_capture_wav_sd.c)
++endif()
++
+ if(CONFIG_BK7258_VISION_SERVICE OR CONFIG_BK7258_DISPLAY_SERVICE OR CONFIG_BK7258_PREFERENCES OR
++   CONFIG_BK7258_AUDIO_CAPTURE_WAV OR
+    (CONFIG_BK7258_OTA_SOURCE_FILE AND CONFIG_BK7258_USBMODE))
+   target_sources(apps PRIVATE bk7258_media_volume.c)
+ endif()
+diff --git a/app/bk7258/Kconfig b/app/bk7258/Kconfig
+index 1a30376..016d25c 100644
+--- a/app/bk7258/Kconfig
++++ b/app/bk7258/Kconfig
+@@ -208,11 +208,20 @@ config BK7258_AUDIO_CAPTURE_VALIDATION
+ 	default n
+ 	depends on BK7258_AUDIO_PLAYBACK_VALIDATION && BK7258_VOICE_TLS
+ 	help
+-		Before the local listener starts, capture one frame in each of two
+-		bounded local sessions, then abort, close and retry retained cleanup.
+-		Only byte counts and return codes are logged. No PCM is saved or sent
+-		to ASR. This checks the actual Media capture backend, not acoustic wake
+-		acceptance or the concurrent voice-owner failure sequence.
++		Before the local listener starts, collect a bounded PCM sample in
++		each of two local sessions, then abort, close and retry cleanup.
++		Log sample counts and magnitudes. PCM is kept local, and file
++		output requires the separate WAV diagnostic option.
++
++config BK7258_AUDIO_CAPTURE_WAV
++	bool "Save PCM validation samples as WAV on the AIDK SD NAND"
++	default n
++	depends on BK7258_AP_CORE && BK7258_AUDIO_CAPTURE_VALIDATION
++	depends on BK7258_STORAGE_FIXED_BLOCK && BK7258_USBMODE && FS_FAT && FAT_LFN
++	help
++		Save the two short development microphone samples to the local
++		FAT volume while the AP holds its exclusive media lease. Enable
++		only in diagnostics intended to save audio.
+ 
+ config BK7258_AUDIO_PIPELINE_VALIDATION
+ 	bool "Development-only bounded in-memory service pipeline validation"
+diff --git a/app/bk7258/bk7258_agent_audio_validation.inc b/app/bk7258/bk7258_agent_audio_validation.inc
+index 4ac3f2c..a3221b5 100644
+--- a/app/bk7258/bk7258_agent_audio_validation.inc
++++ b/app/bk7258/bk7258_agent_audio_validation.inc
+@@ -1,87 +1,132 @@
+ /* SPDX-License-Identifier: Apache-2.0 */
+-/* Development-only caller of the deployed Agent/Media adapters. Capture is
+- * separately selected and never saved or sent to a cloud service. */
++/* Development-only caller of the deployed Agent/Media adapters. */
+ #include "voice/audio_playback.h"
+ #include "bk7258_engineering_test.h"
+ 
+ #ifdef CONFIG_BK7258_AUDIO_CAPTURE_VALIDATION
+-static int product_capture_validation(void)
++#ifdef CONFIG_BK7258_AUDIO_CAPTURE_WAV
++#  include "bk7258_capture_wav_sd.h"
++#endif
++
++#define BKCAPTURE_RATE 16000u
++#define BKCAPTURE_SAMPLES (BKCAPTURE_RATE / 5)
++#define BKCAPTURE_TIMEOUT_MS 2000u
++
++static int product_capture_sessions(int16_t *saved)
+ {
+   int16_t pcm[320];
+ 
+   for (unsigned int session = 0; session < 2; session++)
+     {
+       syslog(LOG_NOTICE, "BKCAPTURE session=%u phase=open-enter\n", session);
+-      audio_capture_t *cap = audio_capture_open_local(NULL, 16000, 1, 16);
++      audio_capture_t *cap = audio_capture_open_local(NULL, BKCAPTURE_RATE,
++                                                       1, 16);
+       if (cap == NULL)
+         {
+           return errno ? -errno : -EIO;
+         }
+ 
+       int result = audio_capture_start(cap);
+-      int bytes = 0;
+-      unsigned int frames = 0;
+-      uint64_t next_sample = 0;
+-      uint64_t deadline = bkvoice_config_now_ms(NULL) + 2000;
+-      /* Ten 20 ms frames distinguish a startup transient from sustained
+-       * clipping. Keep only aggregate statistics and clear every frame. */
+-
+-      while (result == 0 && frames < 10)
++      unsigned int total = 0;
++      unsigned int reads = 0;
++      unsigned int max_peak = 0;
++      unsigned int total_clipped = 0;
++      int64_t total_sum = 0;
++      uint64_t started = bkvoice_config_now_ms(NULL);
++
++      /* A short ring read is valid. Measure an exact 200 ms of samples
++       * rather than counting reads, which can have different lengths.
++       */
++
++      while (result == 0 && total < BKCAPTURE_SAMPLES)
+         {
++          if (bkvoice_config_now_ms(NULL) - started >= BKCAPTURE_TIMEOUT_MS)
++            {
++              result = -ETIMEDOUT;
++              break;
++            }
++
++          unsigned int remaining = BKCAPTURE_SAMPLES - total;
++          size_t capacity = sizeof(pcm);
+           uint64_t first_sample;
+-          int n = audio_capture_read_local(cap, pcm, sizeof(pcm),
+-                                           &first_sample);
+-          if (n > 0)
++          if (remaining < sizeof(pcm) / sizeof(pcm[0]))
+             {
+-              int64_t sum = 0;
+-              unsigned int peak = 0;
+-              unsigned int clipped = 0;
+-              unsigned int samples = (unsigned int)n / sizeof(pcm[0]);
++              capacity = remaining * sizeof(pcm[0]);
++            }
+ 
+-              if (n % sizeof(pcm[0]) != 0 ||
+-                  (frames > 0 && first_sample != next_sample))
++          int n = audio_capture_read_local(cap, pcm, capacity, &first_sample);
++          if (n > 0)
++            {
++              if ((size_t)n > capacity || n % sizeof(pcm[0]) != 0 ||
++                  first_sample != total)
+                 {
+                   result = -EPROTO;
+                 }
+-
+-              for (unsigned int i = 0; i < samples; i++)
++              else
+                 {
+-                  int value = pcm[i];
+-                  unsigned int magnitude = value < 0 ? -value : value;
+-                  sum += value;
+-                  if (magnitude > peak)
++                  int64_t sum = 0;
++                  unsigned int peak = 0;
++                  unsigned int clipped = 0;
++                  unsigned int samples = (unsigned int)n / sizeof(pcm[0]);
++
++                  for (unsigned int i = 0; i < samples; i++)
+                     {
+-                      peak = magnitude;
++                      int value = pcm[i];
++                      unsigned int magnitude = value < 0 ? -value : value;
++                      sum += value;
++                      if (magnitude > peak)
++                        {
++                          peak = magnitude;
++                        }
++
++                      clipped += magnitude >= 32767;
+                     }
+ 
+-                  clipped += magnitude >= 32767;
+-                }
++                  syslog(LOG_NOTICE,
++                         "BKCAPTURE session=%u frame=%u sample=%llu bytes=%d "
++                         "peak=%u dc=%ld clipped_permyriad=%u result=0\n",
++                         session, reads, (unsigned long long)first_sample, n,
++                         peak, (long)(sum / samples),
++                         clipped * 10000 / samples);
++                  if (saved != NULL)
++                    {
++                      memcpy(saved + total, pcm, n);
++                    }
+ 
+-              memset(pcm, 0, sizeof(pcm));
+-              syslog(LOG_NOTICE,
+-                     "BKCAPTURE session=%u frame=%u sample=%llu bytes=%d "
+-                     "peak=%u dc=%ld clipped_permyriad=%u result=%d\n",
+-                     session, frames, (unsigned long long)first_sample, n,
+-                     peak, samples ? (long)(sum / samples) : 0,
+-                     samples ? clipped * 10000 / samples : 0, result);
+-              next_sample = first_sample + samples;
+-              frames++;
+-              bytes += n;
++                  total += samples;
++                  reads++;
++                  total_sum += sum;
++                  total_clipped += clipped;
++                  if (peak > max_peak)
++                    {
++                      max_peak = peak;
++                    }
++                }
+             }
+           else if (n != -EAGAIN)
+             {
+               result = n < 0 ? n : -EIO;
+             }
+-          else if (bkvoice_config_now_ms(NULL) >= deadline)
+-            {
+-              result = -ETIMEDOUT;
+-            }
+ 
+           memset(pcm, 0, sizeof(pcm));
+         }
+ 
++      uint64_t elapsed = bkvoice_config_now_ms(NULL) - started;
++      if (result == 0 && elapsed >= BKCAPTURE_TIMEOUT_MS)
++        {
++          result = -ETIMEDOUT;
++        }
++
++      syslog(LOG_NOTICE,
++             "BKCAPTURE session=%u summary rate=%u channels=1 bits=16 "
++             "reads=%u samples=%u elapsed_ms=%llu peak=%u dc=%ld "
++             "clipped_samples=%u\n", session, BKCAPTURE_RATE, reads, total,
++             (unsigned long long)elapsed, max_peak,
++             total ? (long)(total_sum / total) : 0L, total_clipped);
++
+       /* The startup owner is exclusive until core readiness is published. */
+ 
++      int bytes = total * sizeof(pcm[0]);
+       syslog(LOG_NOTICE,
+              "BKCAPTURE session=%u phase=abort-enter bytes=%d result=%d\n",
+              session, bytes, result);
+@@ -101,11 +146,43 @@ static int product_capture_validation(void)
+           return result ? result : stopped ? stopped : closed ? closed :
+                  cleanup;
+         }
++#ifdef CONFIG_BK7258_AUDIO_CAPTURE_WAV
++      if (saved != NULL)
++        {
++          int stored = bk7258_capture_wav_sd_store(saved, total, session);
++          if (stored < 0)
++            {
++              syslog(LOG_WARNING, "BKWAV session=%u result=%d\n",
++                     session, stored);
++            }
++
++          explicit_bzero(saved, BKCAPTURE_SAMPLES * sizeof(*saved));
++        }
++#endif
+     }
+ 
+   return 0;
+ }
+ 
++static int product_capture_validation(void)
++{
++#ifdef CONFIG_BK7258_AUDIO_CAPTURE_WAV
++  int16_t *saved = malloc(BKCAPTURE_SAMPLES * sizeof(*saved));
++  if (saved == NULL)
++    {
++      syslog(LOG_WARNING, "BKWAV buffer failed result=%d\n", -ENOMEM);
++      return product_capture_sessions(NULL);
++    }
++
++  int result = product_capture_sessions(saved);
++  explicit_bzero(saved, BKCAPTURE_SAMPLES * sizeof(*saved));
++  free(saved);
++  return result;
++#else
++  return product_capture_sessions(NULL);
++#endif
++}
++
+ static int product_voice_capture_validation(void)
+ {
+   for (unsigned int session = 0; session < 2; session++)
+diff --git a/app/bk7258/bk7258_media_volume.c b/app/bk7258/bk7258_media_volume.c
+index 54a106a..44c8d73 100644
+--- a/app/bk7258/bk7258_media_volume.c
++++ b/app/bk7258/bk7258_media_volume.c
+@@ -16,12 +16,8 @@ static int g_volume_owner;
+ int bk7258_media_volume_acquire(enum bk7258_media_volume_owner_e owner)
+ {
+   int expected = 0;
+-  if (owner != BK7258_MEDIA_VOLUME_DISPLAY &&
+-      owner != BK7258_MEDIA_VOLUME_VISION &&
+-      owner != BK7258_MEDIA_VOLUME_PREFERENCES &&
+-      owner != BK7258_MEDIA_VOLUME_OTA &&
+-      owner != BK7258_MEDIA_VOLUME_POWER &&
+-      owner != BK7258_MEDIA_VOLUME_INSTALL)
++  if (owner < BK7258_MEDIA_VOLUME_DISPLAY ||
++      owner > BK7258_MEDIA_VOLUME_CAPTURE)
+     {
+       return -EINVAL;
+     }
+@@ -50,7 +46,8 @@ int bk7258_media_volume_release(enum bk7258_media_volume_owner_e owner)
+   int expected = owner;
+ 
+   /* 只允许已完成获取的所有者进入一次释放；失败时恢复原租约。 */
+-  if (owner < BK7258_MEDIA_VOLUME_DISPLAY || owner > BK7258_MEDIA_VOLUME_INSTALL ||
++  if (owner < BK7258_MEDIA_VOLUME_DISPLAY ||
++      owner > BK7258_MEDIA_VOLUME_CAPTURE ||
+       !__atomic_compare_exchange_n(&g_volume_owner, &expected, -(int)owner, 0,
+                                    __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE))
+     {
+diff --git a/app/bk7258/bk7258_media_volume.h b/app/bk7258/bk7258_media_volume.h
+index e7e4949..889d9b8 100644
+--- a/app/bk7258/bk7258_media_volume.h
++++ b/app/bk7258/bk7258_media_volume.h
+@@ -9,7 +9,8 @@ enum bk7258_media_volume_owner_e
+   BK7258_MEDIA_VOLUME_PREFERENCES,
+   BK7258_MEDIA_VOLUME_OTA,
+   BK7258_MEDIA_VOLUME_POWER,
+-  BK7258_MEDIA_VOLUME_INSTALL
++  BK7258_MEDIA_VOLUME_INSTALL,
++  BK7258_MEDIA_VOLUME_CAPTURE
+ };
+ 
+ /* Exclusive AP mount ownership, plus the USB MSC exclusion lease. Release
+diff --git a/app/bk7258/bk7258_vision_record.c b/app/bk7258/bk7258_vision_record.c
+index c2d71ae..3fe8f50 100644
+--- a/app/bk7258/bk7258_vision_record.c
++++ b/app/bk7258/bk7258_vision_record.c
+@@ -175,6 +175,71 @@ static int write_header(struct bkvision_record_s *r, uint32_t elapsed)
+   return write_all(r->fd, h, sizeof(h));
+ }
+ 
++void bkvision_record_timing_observe(struct bkvision_record_timing_s *timing,
++                                  uint32_t sequence,
++                                  const struct timeval *timestamp)
++{
++  uint32_t step = sequence - timing->last_sequence;
++  uint64_t seconds = (uint64_t)timestamp->tv_sec;
++  uint64_t micros = (uint64_t)timestamp->tv_usec;
++  uint64_t whole_us = seconds * 1000000u;
++  uint64_t now_us = whole_us + micros;
++  uint64_t gap_us;
++
++  /* A short forward step may cross UINT32_MAX. A step of half the range
++   * or more is ambiguous or backwards, including a producer restart.
++   */
++
++  if (timing->have_sequence)
++    {
++      if (step == 0)
++        {
++          timing->seq_repeats++;
++        }
++      else if (step >= UINT32_C(0x80000000))
++        {
++          timing->seq_backwards++;
++        }
++      else
++        {
++          timing->seq_missing += step - 1;
++        }
++    }
++
++  timing->last_sequence = sequence;
++  timing->have_sequence = true;
++
++  /* Unsigned bounds reject negative timeval fields as well as overflow.
++   * A bad sample breaks adjacency but keeps the valid span observed so far.
++   */
++
++  if (seconds > UINT64_MAX / 1000000u || micros >= 1000000u ||
++      now_us < whole_us || now_us < timing->last_us)
++    {
++      timing->timestamp_errors++;
++      timing->previous_time_valid = false;
++      return;
++    }
++
++  if (timing->timed_frames == 0)
++    {
++      timing->first_us = now_us;
++    }
++  else if (timing->previous_time_valid)
++    {
++      gap_us = now_us - timing->last_us;
++      timing->gap_count++;
++      if (gap_us > timing->max_gap_us)
++        {
++          timing->max_gap_us = gap_us;
++        }
++    }
++
++  timing->last_us = now_us;
++  timing->timed_frames++;
++  timing->previous_time_valid = true;
++}
++
+ int bkvision_record_begin(struct bkvision_record_s *r, int fd,
+                           uint32_t width, uint32_t height)
+ {
+diff --git a/app/bk7258/bk7258_vision_record.h b/app/bk7258/bk7258_vision_record.h
+index ff9f48b..b1bb2e2 100644
+--- a/app/bk7258/bk7258_vision_record.h
++++ b/app/bk7258/bk7258_vision_record.h
+@@ -2,8 +2,10 @@
+ #ifndef __APP_BK7258_VISION_RECORD_H
+ #define __APP_BK7258_VISION_RECORD_H
+ 
++#include <stdbool.h>
+ #include <stddef.h>
+ #include <stdint.h>
++#include <sys/time.h>
+ 
+ #define BKVISION_RECORD_MAX_BYTES (64u * 1024u * 1024u)
+ /* Bounded, single-stream MJPEG AVI writer. Caller owns the fd and removes
+@@ -27,6 +29,30 @@ struct bkvision_record_s
+   int write_error;
+ };
+ 
++/* Initialized to zero per recording. These observations do not affect AVI
++ * timing or its serialized contents.
++ */
++
++struct bkvision_record_timing_s
++{
++  uint64_t first_us;
++  uint64_t last_us;
++  uint64_t max_gap_us;
++  uint64_t seq_missing;
++  uint32_t last_sequence;
++  uint32_t seq_repeats;
++  uint32_t seq_backwards;
++  uint32_t timed_frames;
++  uint32_t gap_count;
++  uint32_t timestamp_errors;
++  bool have_sequence;
++  bool previous_time_valid;
++};
++
++void bkvision_record_timing_observe(struct bkvision_record_timing_s *timing,
++                                  uint32_t sequence,
++                                  const struct timeval *timestamp);
++
+ int bkvision_record_begin(struct bkvision_record_s *record, int fd,
+                           uint32_t width, uint32_t height);
+ /* Enable before the first frame; capacity must be a multiple of 512 bytes. */
+diff --git a/app/bk7258/bk7258_vision_service.c b/app/bk7258/bk7258_vision_service.c
+index 773b066..d23e253 100644
+--- a/app/bk7258/bk7258_vision_service.c
++++ b/app/bk7258/bk7258_vision_service.c
+@@ -28,6 +28,7 @@
+ 
+ #include <errno.h>
+ #include <fcntl.h>
++#include <inttypes.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -38,6 +39,7 @@
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/videoio.h>
++#include <syslog.h>
+ #include <unistd.h>
+ 
+ #include <nuttx/clock.h>
+@@ -343,6 +345,7 @@ static int bkvision_capture(
+   FAR uint8_t *mapping[BKVISION_RECORD_BUFFERS];
+   size_t mapping_length[BKVISION_RECORD_BUFFERS] = {0};
+   struct bkvision_record_s record;
++  struct bkvision_record_timing_s timing = {0};
+   FAR uint8_t *write_buffer = NULL;
+   char path[96] = {0};
+   bool recording = request->command == BKVISION_RPC_RECORD;
+@@ -571,6 +574,10 @@ static int bkvision_capture(
+               goto out;
+             }
+         }
++      /* The DVP worker stamps the completed buffer with AP uptime. */
++
++      bkvision_record_timing_observe(&timing, buffer.sequence,
++                                     &buffer.timestamp);
+       /* The writer has copied the JPEG before it returns. Its own staging
+        * buffer remains valid across QBUF and is flushed before final fsync.
+        */
+@@ -662,6 +669,21 @@ out:
+         }
+       bkvision_operation_failed(response, result);
+     }
++  else if (recording)
++    {
++      syslog(LOG_INFO,
++             "BKVISION RECORD session=%08" PRIx32 " sequence=%08" PRIx32
++             " frames=%" PRIu32 " timed_frames=%" PRIu32
++             " first_us=%" PRIu64 " last_us=%" PRIu64 " span_us=%" PRIu64
++             " gap_count=%" PRIu32 " max_gap_us=%" PRIu64
++             " seq_missing=%" PRIu64 " seq_repeats=%" PRIu32
++             " seq_backwards=%" PRIu32 " timestamp_errors=%" PRIu32 "\n",
++             request->session_id, request->sequence, record.frames,
++             timing.timed_frames, timing.first_us, timing.last_us,
++             timing.last_us - timing.first_us, timing.gap_count,
++             timing.max_gap_us, timing.seq_missing, timing.seq_repeats,
++             timing.seq_backwards, timing.timestamp_errors);
++    }
+ 
+   nxmutex_unlock(&g_bkvision_capture_lock);
+   return result;
+diff --git a/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig b/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig
+index 7c24548..517f835 100644
+--- a/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig
++++ b/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig
+@@ -307,4 +307,5 @@ CONFIG_AI_AGENT_VOICE_PLAYBACK_PRIORITY=110
+ 
+ CONFIG_BK7258_AUDIO_PLAYBACK_VALIDATION=y
+ CONFIG_BK7258_AUDIO_CAPTURE_VALIDATION=y
++CONFIG_BK7258_AUDIO_CAPTURE_WAV=y
+ CONFIG_BK7258_AUDIO_PIPELINE_VALIDATION=y
+diff --git a/docs/platforms/bk7258/bkvision-camera-recording.md b/docs/platforms/bk7258/bkvision-camera-recording.md
+index 03bd4fa..f757ac7 100644
+--- a/docs/platforms/bk7258/bkvision-camera-recording.md
++++ b/docs/platforms/bk7258/bkvision-camera-recording.md
+@@ -15,6 +15,16 @@ bkvision check-record <session:8hex> <sequence:8hex>
+ `check-record` 只读打开指定录像，检查 AVI 头和文件长度，返回全文件
+ FNV-1a；它不替代主机上的逐帧 JPEG 解码。
+ 
++每次成功完成 `record` 后，AP 输出一条 `BKVISION RECORD` 日志，
++以 `session` 和 `sequence` 对应录像文件。`first_us`、`last_us`
++和 `span_us` 记录写入 AVI 的帧在 AP 单调时钟上的首末完成时刻及其
++时间差。时间戳取自 DVP 工作线程复制压缩帧完成时刻。`gap_count`
++和 `max_gap_us` 分别统计相邻有效时间戳的间隔次数和最大间隔。
++`timed_frames` 和 `timestamp_errors` 统计有效及无效或倒退的时间戳。
++软件序号的跳号、重复和倒退分别记在 `seq_missing`、`seq_repeats`
++和 `seq_backwards`。NuttX 首个缓冲可沿用入队序号，重新开始采集时
++计数也可能重置，因此这些序号只反映 V4L2 缓冲交付的连续性。
++
+ ## 分层与生命周期
+ 
+ - `app/bk7258/bk7258_vision_*`：V4L2 MMAP 缓冲、录像、文件命名及 RPC。
+diff --git a/tests/host/bk7258/Makefile b/tests/host/bk7258/Makefile
+index 50abe93..85b8b2f 100644
+--- a/tests/host/bk7258/Makefile
++++ b/tests/host/bk7258/Makefile
+@@ -254,6 +254,7 @@ USBMODE_LEASE_CFLAGS := -std=gnu11 -Wall -Wextra -Werror -O2 -pthread \
+ 	-DCONFIG_BK7258_USBMODE_BLOCKDEV=\"/dev/mmcsd0\" \
+ 	-DCONFIG_BK7258_USBMODE_REENUM_DELAY_MS=1
+ VISION_RECORD_TARGET := $(BUILD)/test_bk7258_vision_record
++CAPTURE_WAV_TARGET := $(BUILD)/test_bk7258_capture_wav
+ MEDIA_VOLUME_TARGET := $(BUILD)/test_bk7258_media_volume
+ PRODUCT_KEYS_TARGET := $(BUILD)/test_bk7258_product_keys
+ VOICE_MEDIA_RECORDER_TARGET := $(BUILD)/test_bk7258_agent_media_recorder
+@@ -262,12 +263,12 @@ MEDIA_INCLUDE := $(OPENVELA_ROOT)/apps/frameworks/multimedia/media/include
+ .PHONY: all check check-layers check-package-tools check-review-regressions clean bl1 bl2 ap headers platform storage-contract flash provision active-image run-active-image \
+ 	run-runtime-skills native_apps run-native-intent \
+ 	ota-contract reset-marker display-pack display-rpc health-core motion-core nfc-core vision-core vision-feedback usbmode-lease product-keys \
+-	vision-record media-volume voice-media-recorder run \
++	vision-record capture-wav media-volume voice-media-recorder run \
+ 	run-core run-bl1 run-bl2 run-ap run-headers run-platform \
+ 	run-storage-contract run-ota-contract run-ota-confirmation run-ota-manager \
+ 	run-ap-recovery-policy \
+ 		run-reset-marker run-flash run-display-pack run-display-rpc run-health-core run-motion-core run-nfc-core run-vision-core run-vision-feedback \
+-		run-vision-record run-media-volume run-usbmode-lease run-product-keys \
++		run-vision-record run-capture-wav run-media-volume run-usbmode-lease run-product-keys \
+ 			run-voice-media-recorder \
+ 		ota-confirmation run-provision
+ 
+@@ -349,7 +350,7 @@ run: native_apps run-native-intent run-pc-approval run-ap-recovery-policy run-mo
+ 	run-bl1 run-bl2 run-ap run-display-pack run-display-rpc \
+ 	run-health-core run-motion-core run-nfc-core run-vision-core run-vision-feedback \
+ 	run-usbmode-lease run-product-keys \
+-	run-voice-media-recorder run-voice-media-player
++	run-voice-media-recorder run-voice-media-player run-capture-wav
+ 
+ $(DISPLAY_PACK_FIXTURE): $(DISPLAY_PACK_SOURCE) \
+ 	$(TOOLS_ROOT)/bk7258.py $(TOOLS_ROOT)/_lib/display_assets.py | $(BUILD)
+@@ -798,6 +799,19 @@ vision-record: $(VISION_RECORD_TARGET)
+ run-vision-record: vision-record
+ 	./$(VISION_RECORD_TARGET)
+ 
++$(CAPTURE_WAV_TARGET): test_bk7258_capture_wav.c \
++	$(VOICE_PACK_ROOT)/bk7258_capture_wav.c \
++	$(VOICE_PACK_ROOT)/bk7258_capture_wav.h | $(BUILD)
++	$(CC) $(VOICE_PACK_CFLAGS) test_bk7258_capture_wav.c \
++		$(VOICE_PACK_ROOT)/bk7258_capture_wav.c \
++		-Wl,--wrap=write \
++		-I $(VOICE_PACK_ROOT) -o $@
++
++capture-wav: $(CAPTURE_WAV_TARGET)
++
++run-capture-wav: capture-wav
++	./$(CAPTURE_WAV_TARGET)
++
+ $(MEDIA_VOLUME_TARGET): test_bk7258_media_volume.c \
+ 	$(VOICE_PACK_ROOT)/bk7258_media_volume.c \
+ 	$(VOICE_PACK_ROOT)/bk7258_media_volume.h \
+diff --git a/tests/host/bk7258/test_bk7258_vision_record.c b/tests/host/bk7258/test_bk7258_vision_record.c
+index 3fd6fff..ab3fe04 100644
+--- a/tests/host/bk7258/test_bk7258_vision_record.c
++++ b/tests/host/bk7258/test_bk7258_vision_record.c
+@@ -58,6 +58,82 @@ static uint8_t *read_image(int fd, size_t *length)
+   return image;
+ }
+ 
++static void test_record_timing_sequence(void)
++{
++  struct bkvision_record_timing_s timing = {0};
++  struct timeval timestamp = { .tv_sec = 9, .tv_usec = 950000 };
++
++  bkvision_record_timing_observe(&timing, UINT32_MAX - 1, &timestamp);
++  assert(timing.first_us == 9950000 && timing.last_us == timing.first_us);
++  assert(timing.timed_frames == 1 && timing.gap_count == 0);
++  assert(timing.max_gap_us == 0 && timing.seq_missing == 0);
++  assert(timing.seq_repeats == 0 && timing.seq_backwards == 0);
++
++  timestamp.tv_usec = 990000;
++  bkvision_record_timing_observe(&timing, UINT32_MAX, &timestamp);
++  timestamp.tv_sec = 10;
++  timestamp.tv_usec = 20000;
++  bkvision_record_timing_observe(&timing, 0, &timestamp);
++  assert(timing.seq_missing == 0 && timing.seq_backwards == 0);
++
++  timestamp.tv_usec = 140000;
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  timestamp.tv_usec = 200000;
++  bkvision_record_timing_observe(&timing, 2, &timestamp);
++  assert(timing.timed_frames == 6 && timing.gap_count == 5);
++  assert(timing.last_us - timing.first_us == 250000);
++  assert(timing.max_gap_us == 120000 && timing.timestamp_errors == 0);
++  assert(timing.seq_missing == 2 && timing.seq_repeats == 1);
++  assert(timing.seq_backwards == 1);
++
++  bkvision_record_timing_observe(&timing, UINT32_MAX - 1, &timestamp);
++  bkvision_record_timing_observe(&timing, 1, &timestamp);
++  bkvision_record_timing_observe(&timing, UINT32_C(0x80000001), &timestamp);
++  assert(timing.seq_missing == 4 && timing.seq_backwards == 3);
++}
++
++static void test_record_timing_timestamp_errors(void)
++{
++  struct bkvision_record_timing_s timing = {0};
++  struct timeval timestamp = { .tv_usec = -1 };
++
++  bkvision_record_timing_observe(&timing, 1, &timestamp);
++  assert(timing.timed_frames == 0 && timing.timestamp_errors == 1);
++  timestamp.tv_usec = 0;
++  bkvision_record_timing_observe(&timing, 2, &timestamp);
++  assert(timing.first_us == 0 && timing.timed_frames == 1);
++  timestamp.tv_usec = 50000;
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  timestamp.tv_usec = 40000;
++  bkvision_record_timing_observe(&timing, 4, &timestamp);
++  assert(timing.last_us == 50000 && timing.timestamp_errors == 2);
++  timestamp.tv_usec = 1000000;
++  bkvision_record_timing_observe(&timing, 5, &timestamp);
++  timestamp.tv_sec = 1;
++  timestamp.tv_usec = 0;
++  bkvision_record_timing_observe(&timing, 6, &timestamp);
++  assert(timing.last_us - timing.first_us == 1000000);
++  assert(timing.gap_count == 1 && timing.max_gap_us == 50000);
++  bkvision_record_timing_observe(&timing, 7, &timestamp);
++  timestamp.tv_sec = -1;
++  bkvision_record_timing_observe(&timing, 8, &timestamp);
++  assert(timing.last_us == 1000000 && timing.timed_frames == 4);
++  assert(timing.timestamp_errors == 4 && timing.gap_count == 2);
++  assert(timing.seq_missing == 0 && timing.seq_backwards == 0);
++
++  if (sizeof(timestamp.tv_sec) >= sizeof(int64_t))
++    {
++      timestamp.tv_sec = (time_t)(UINT64_MAX / 1000000u);
++      timestamp.tv_usec = (long)(UINT64_MAX % 1000000u + 1);
++      bkvision_record_timing_observe(&timing, 9, &timestamp);
++      timestamp.tv_sec++;
++      timestamp.tv_usec = 0;
++      bkvision_record_timing_observe(&timing, 10, &timestamp);
++      assert(timing.last_us == 1000000 && timing.timestamp_errors == 6);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+   struct bkvision_record_s r;
+@@ -65,6 +141,10 @@ int main(int argc, char **argv)
+   uint8_t bytes[256];
+   char path[] = "/tmp/bkvision-avi-XXXXXX";
+   int fd = mkstemp(path);
++
++  test_record_timing_sequence();
++  test_record_timing_timestamp_errors();
++
+   assert(fd >= 0);
+   unlink(path);
+   assert(bkvision_record_begin(&r, fd, 0, 480) == -EINVAL);
+diff --git a/app/bk7258/bk7258_capture_wav.c b/app/bk7258/bk7258_capture_wav.c
+new file mode 100755
+index 0000000..3792feb
+--- /dev/null
++++ b/app/bk7258/bk7258_capture_wav.c
+@@ -0,0 +1,133 @@
++/****************************************************************************
++ * app/bk7258/bk7258_capture_wav.c
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ ****************************************************************************/
++
++/****************************************************************************
++ * Included Files
++ ****************************************************************************/
++
++#include <errno.h>
++#include <string.h>
++#include <unistd.h>
++
++#include "bk7258_capture_wav.h"
++
++/****************************************************************************
++ * Pre-processor Definitions
++ ****************************************************************************/
++
++#define WAV_HEADER_BYTES 44u
++#define WAV_SAMPLE_BYTES 2u
++#define WAV_BLOCK_SAMPLES 128u
++
++/****************************************************************************
++ * Private Functions
++ ****************************************************************************/
++
++static void put_le16(uint8_t *bytes, uint16_t value)
++{
++  bytes[0] = (uint8_t)value;
++  bytes[1] = (uint8_t)(value >> 8);
++}
++
++static void put_le32(uint8_t *bytes, uint32_t value)
++{
++  put_le16(bytes, (uint16_t)value);
++  put_le16(bytes + 2, (uint16_t)(value >> 16));
++}
++
++static int write_all(int fd, const uint8_t *bytes, size_t count)
++{
++  ssize_t written;
++
++  while (count != 0)
++    {
++      written = write(fd, bytes, count);
++      if (written < 0)
++        {
++          if (errno == EINTR)
++            {
++              continue;
++            }
++
++          return -errno;
++        }
++
++      if (written == 0)
++        {
++          return -EIO;
++        }
++
++      bytes += written;
++      count -= written;
++    }
++
++  return 0;
++}
++
++/****************************************************************************
++ * Public Functions
++ ****************************************************************************/
++
++int bk7258_capture_wav_write(int fd, const int16_t *samples, size_t count)
++{
++  uint8_t header[WAV_HEADER_BYTES];
++  uint8_t block[WAV_BLOCK_SAMPLES * WAV_SAMPLE_BYTES];
++  uint32_t data_bytes;
++  size_t block_samples;
++  size_t i;
++  int ret;
++
++  if (samples == NULL || count == 0 ||
++      count > BK7258_CAPTURE_WAV_MAX_SAMPLES)
++    {
++      return -EINVAL;
++    }
++
++  data_bytes = (uint32_t)(count * WAV_SAMPLE_BYTES);
++  memcpy(header, "RIFF", 4);
++  put_le32(header + 4, WAV_HEADER_BYTES - 8 + data_bytes);
++  memcpy(header + 8, "WAVEfmt ", 8);
++  put_le32(header + 16, 16); /* PCM format chunk size */
++  put_le16(header + 20, 1);  /* PCM */
++  put_le16(header + 22, 1);  /* Mono */
++  put_le32(header + 24, BK7258_CAPTURE_WAV_RATE);
++  put_le32(header + 28, BK7258_CAPTURE_WAV_RATE * WAV_SAMPLE_BYTES);
++  put_le16(header + 32, WAV_SAMPLE_BYTES);
++  put_le16(header + 34, 16); /* Bits per sample */
++  memcpy(header + 36, "data", 4);
++  put_le32(header + 40, data_bytes);
++
++  ret = write_all(fd, header, sizeof(header));
++  if (ret < 0)
++    {
++      return ret;
++    }
++
++  while (count != 0)
++    {
++      block_samples = count;
++      if (block_samples > WAV_BLOCK_SAMPLES)
++        {
++          block_samples = WAV_BLOCK_SAMPLES;
++        }
++
++      for (i = 0; i < block_samples; i++)
++        {
++          put_le16(block + i * WAV_SAMPLE_BYTES, (uint16_t)samples[i]);
++        }
++
++      ret = write_all(fd, block, block_samples * WAV_SAMPLE_BYTES);
++      if (ret < 0)
++        {
++          return ret;
++        }
++
++      samples += block_samples;
++      count -= block_samples;
++    }
++
++  return 0;
++}
+diff --git a/app/bk7258/bk7258_capture_wav.h b/app/bk7258/bk7258_capture_wav.h
+new file mode 100755
+index 0000000..65cc850
+--- /dev/null
++++ b/app/bk7258/bk7258_capture_wav.h
+@@ -0,0 +1,35 @@
++/****************************************************************************
++ * app/bk7258/bk7258_capture_wav.h
++ *
++ * SPDX-License-Identifier: Apache-2.0
++ ****************************************************************************/
++
++#ifndef __APP_BK7258_BK7258_CAPTURE_WAV_H
++#define __APP_BK7258_BK7258_CAPTURE_WAV_H
++
++/****************************************************************************
++ * Included Files
++ ****************************************************************************/
++
++#include <stddef.h>
++#include <stdint.h>
++
++/****************************************************************************
++ * Pre-processor Definitions
++ ****************************************************************************/
++
++#define BK7258_CAPTURE_WAV_RATE 16000u
++#define BK7258_CAPTURE_WAV_MAX_SAMPLES BK7258_CAPTURE_WAV_RATE
++
++/****************************************************************************
++ * Public Function Prototypes
++ ****************************************************************************/
++
++/* Encode 1 to BK7258_CAPTURE_WAV_MAX_SAMPLES of mono 16-bit PCM at the
++ * current file position. Return zero or a negative errno. The caller owns
++ * the descriptor, including sync, close, and cleanup of any partial WAV.
++ */
++
++int bk7258_capture_wav_write(int fd, const int16_t *samples, size_t count);
++
++#endif /* __APP_BK7258_BK7258_CAPTURE_WAV_H */
+diff --git a/app/bk7258/bk7258_capture_wav_sd.c b/app/bk7258/bk7258_capture_wav_sd.c
+new file mode 100755
+index 0000000..f18c9f4
+--- /dev/null
++++ b/app/bk7258/bk7258_capture_wav_sd.c
+@@ -0,0 +1,211 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++#include "bk7258_capture_wav.h"
++#include "bk7258_capture_wav_sd.h"
++#include "bk7258_media_volume.h"
++
++#include <errno.h>
++#include <fcntl.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <sys/mount.h>
++#include <sys/stat.h>
++#include <syslog.h>
++#include <unistd.h>
++
++#define PCM_MOUNT "/mnt/sdnand"
++#define PCM_DIRECTORY PCM_MOUNT "/recordings"
++
++static bool g_pcm_mounted;
++static bool g_pcm_leased;
++
++static int pcm_errno(void)
++{
++  return errno > 0 ? -errno : -EIO;
++}
++
++static int pcm_volume_close(void)
++{
++  if (g_pcm_mounted)
++    {
++      if (umount(PCM_MOUNT) < 0)
++        {
++          return pcm_errno();
++        }
++
++      g_pcm_mounted = false;
++    }
++
++  if (g_pcm_leased)
++    {
++      int result = bk7258_media_volume_release(BK7258_MEDIA_VOLUME_CAPTURE);
++      if (result < 0)
++        {
++          return result;
++        }
++
++      g_pcm_leased = false;
++    }
++
++  return 0;
++}
++
++static int pcm_mkdir(const char *path)
++{
++  struct stat info;
++  if (mkdir(path, 0777) == 0)
++    {
++      return 0;
++    }
++
++  if (errno != EEXIST || stat(path, &info) < 0)
++    {
++      return pcm_errno();
++    }
++
++  return S_ISDIR(info.st_mode) ? 0 : -ENOTDIR;
++}
++
++static int pcm_volume_open(void)
++{
++  int result = pcm_volume_close();
++  if (result < 0)
++    {
++      return result;
++    }
++
++  result = bk7258_media_volume_acquire(BK7258_MEDIA_VOLUME_CAPTURE);
++  if (result < 0)
++    {
++      return result;
++    }
++
++  g_pcm_leased = true;
++  result = pcm_mkdir("/mnt");
++  if (result == 0)
++    {
++      result = pcm_mkdir(PCM_MOUNT);
++    }
++
++  if (result == 0)
++    {
++      if (mount("/dev/mmcsd0", PCM_MOUNT, "vfat", 0, NULL) < 0)
++        {
++          result = pcm_errno();
++        }
++      else
++        {
++          g_pcm_mounted = true;
++          result = pcm_mkdir(PCM_DIRECTORY);
++        }
++    }
++
++  return result;
++}
++
++/* Board services share the lease, and MSC stays detached during publication.
++ * Files have bounded, persistent slot names so a reset or a stale partial
++ * file cannot cause an earlier complete recording to be replaced.
++ */
++
++#define PCM_FILE_SLOTS 1024u
++#define PCM_FILENAME_SIZE sizeof(PCM_DIRECTORY "/pcm-0000.part")
++
++static int pcm_open_file(char *temporary, char *final)
++{
++  struct stat info;
++
++  for (unsigned int slot = 0; slot < PCM_FILE_SLOTS; slot++)
++    {
++      snprintf(final, PCM_FILENAME_SIZE, PCM_DIRECTORY "/pcm-%04u.wav",
++               slot);
++      if (stat(final, &info) == 0)
++        {
++          continue;
++        }
++
++      if (errno != ENOENT)
++        {
++          return pcm_errno();
++        }
++
++      snprintf(temporary, PCM_FILENAME_SIZE, PCM_DIRECTORY "/pcm-%04u.part",
++               slot);
++      int fd = open(temporary, O_WRONLY | O_CREAT | O_EXCL, 0600);
++      if (fd >= 0)
++        {
++          return fd;
++        }
++
++      if (errno != EEXIST)
++        {
++          return pcm_errno();
++        }
++    }
++
++  return -ENOSPC;
++}
++
++int bk7258_capture_wav_sd_store(const int16_t *samples, size_t count,
++                               unsigned int session)
++{
++  char temporary[PCM_FILENAME_SIZE];
++  char final[PCM_FILENAME_SIZE];
++  int result = pcm_volume_open();
++  bool published = false;
++
++  if (result == 0)
++    {
++      int fd = pcm_open_file(temporary, final);
++      if (fd < 0)
++        {
++          result = fd;
++        }
++      else
++        {
++          result = bk7258_capture_wav_write(fd, samples, count);
++          if (result == 0 && fsync(fd) < 0)
++            {
++              result = pcm_errno();
++            }
++
++          if (close(fd) < 0 && result == 0)
++            {
++              result = pcm_errno();
++            }
++
++          if (result == 0)
++            {
++              if (rename(temporary, final) < 0)
++                {
++                  result = pcm_errno();
++                }
++              else
++                {
++                  published = true;
++                }
++            }
++
++          if (!published && unlink(temporary) < 0)
++            {
++              syslog(LOG_WARNING, "BKWAV temp cleanup result=%d\n",
++                     pcm_errno());
++            }
++        }
++    }
++
++  int cleanup = pcm_volume_close();
++  if (cleanup < 0)
++    {
++      syslog(LOG_WARNING, "BKWAV volume cleanup retained result=%d\n",
++             cleanup);
++    }
++
++  if (published)
++    {
++      syslog(LOG_NOTICE, "BKWAV session=%u samples=%zu file=%s volume=%d\n",
++             session, count, final + sizeof(PCM_MOUNT) - 1, cleanup);
++    }
++
++  return result < 0 ? result : cleanup;
++}
+diff --git a/app/bk7258/bk7258_capture_wav_sd.h b/app/bk7258/bk7258_capture_wav_sd.h
+new file mode 100755
+index 0000000..f633dae
+--- /dev/null
++++ b/app/bk7258/bk7258_capture_wav_sd.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++#ifndef __APP_BK7258_CAPTURE_WAV_SD_H
++#define __APP_BK7258_CAPTURE_WAV_SD_H
++#include <stddef.h>
++#include <stdint.h>
++
++int bk7258_capture_wav_sd_store(const int16_t *samples, size_t count,
++                               unsigned int session);
++#endif
+diff --git a/tests/host/bk7258/test_bk7258_capture_wav.c b/tests/host/bk7258/test_bk7258_capture_wav.c
+new file mode 100644
+index 0000000..c5b7736
+--- /dev/null
++++ b/tests/host/bk7258/test_bk7258_capture_wav.c
+@@ -0,0 +1,164 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++
++#include <assert.h>
++#include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include "bk7258_capture_wav.h"
++
++static const int16_t g_pcm_pattern[] = {INT16_MIN, -1, 0, 1, INT16_MAX};
++static const uint8_t g_wav_pattern[] =
++{
++  0x00, 0x80, 0xff, 0xff, 0x00, 0x00, 0x01, 0x00, 0xff, 0x7f
++};
++
++static size_t g_written;
++static size_t g_fail_after = SIZE_MAX;
++static int g_write_errno;
++static int g_interrupt;
++
++ssize_t __real_write(int fd, const void *data, size_t size);
++
++ssize_t __wrap_write(int fd, const void *data, size_t size)
++{
++  ssize_t written;
++
++  if (g_interrupt)
++    {
++      g_interrupt = 0;
++      errno = EINTR;
++      return -1;
++    }
++
++  if (g_written == g_fail_after)
++    {
++      if (g_write_errno == 0)
++        {
++          return 0;
++        }
++
++      errno = g_write_errno;
++      return -1;
++    }
++
++  /* Use an odd limit to split PCM samples across short writes. */
++
++  if (size > 17)
++    {
++      size = 17;
++    }
++
++  if (size > g_fail_after - g_written)
++    {
++      size = g_fail_after - g_written;
++    }
++
++  written = __real_write(fd, data, size);
++  if (written > 0)
++    {
++      g_written += (size_t)written;
++    }
++
++  return written;
++}
++
++static int open_temp(void)
++{
++  char path[] = "/tmp/bk7258-capture-wav-XXXXXX";
++  int fd = mkstemp(path);
++
++  assert(fd >= 0);
++  assert(unlink(path) == 0);
++  g_written = 0;
++  g_fail_after = SIZE_MAX;
++  g_write_errno = 0;
++  g_interrupt = 0;
++  return fd;
++}
++
++static uint32_t read_le32(const uint8_t *bytes)
++{
++  return (uint32_t)bytes[0] | (uint32_t)bytes[1] << 8 |
++         (uint32_t)bytes[2] << 16 | (uint32_t)bytes[3] << 24;
++}
++
++static void test_format(size_t count)
++{
++  const uint8_t expected_format[] =
++  {
++    'W', 'A', 'V', 'E', 'f', 'm', 't', ' ',
++    0x10, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00,
++    0x80, 0x3e, 0x00, 0x00, 0x00, 0x7d, 0x00, 0x00,
++    0x02, 0x00, 0x10, 0x00, 'd', 'a', 't', 'a'
++  };
++  int16_t *samples = malloc(count * sizeof(*samples));
++  size_t size = 44 + count * 2;
++  uint8_t *image = malloc(size);
++  size_t i;
++  int fd = open_temp();
++
++  assert(samples != NULL && image != NULL);
++  for (i = 0; i < count; i++)
++    {
++      samples[i] = g_pcm_pattern[i % 5];
++    }
++
++  g_interrupt = 1;
++  assert(bk7258_capture_wav_write(fd, samples, count) == 0);
++  assert(g_interrupt == 0);
++  assert(lseek(fd, 0, SEEK_END) == (off_t)size);
++  assert(pread(fd, image, size, 0) == (ssize_t)size);
++  assert(memcmp(image, "RIFF", 4) == 0);
++  assert(read_le32(image + 4) == size - 8);
++  assert(memcmp(image + 8, expected_format, sizeof(expected_format)) == 0);
++  assert(read_le32(image + 40) == count * 2);
++  for (i = 0; i < count * 2; i++)
++    {
++      assert(image[44 + i] == g_wav_pattern[i % sizeof(g_wav_pattern)]);
++    }
++
++  assert(close(fd) == 0);
++  free(samples);
++  free(image);
++}
++
++static void test_bad_arguments(void)
++{
++  int fd = open_temp();
++
++  assert(bk7258_capture_wav_write(fd, NULL, 1) == -EINVAL);
++  assert(bk7258_capture_wav_write(fd, g_pcm_pattern, 0) == -EINVAL);
++  assert(bk7258_capture_wav_write(fd, g_pcm_pattern,
++                                 BK7258_CAPTURE_WAV_MAX_SAMPLES + 1) ==
++         -EINVAL);
++  assert(lseek(fd, 0, SEEK_END) == 0);
++  assert(close(fd) == 0);
++  assert(bk7258_capture_wav_write(-1, g_pcm_pattern, 1) == -EBADF);
++}
++
++static void test_write_failure(size_t after, int error, int expected)
++{
++  int fd = open_temp();
++
++  g_fail_after = after;
++  g_write_errno = error;
++  assert(bk7258_capture_wav_write(fd, g_pcm_pattern, 5) == expected);
++  assert(lseek(fd, 0, SEEK_END) == (off_t)after);
++  assert(close(fd) == 0);
++}
++
++int main(void)
++{
++  test_format(1);
++  test_format(3200);
++  test_format(BK7258_CAPTURE_WAV_MAX_SAMPLES);
++  test_bad_arguments();
++  test_write_failure(0, 0, -EIO);
++  test_write_failure(19, ENOSPC, -ENOSPC);
++  test_write_failure(47, ENOSPC, -ENOSPC);
++  puts("BK7258 capture WAV tests passed");
++  return 0;
++}

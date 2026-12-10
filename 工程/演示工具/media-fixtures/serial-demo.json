@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "origin": "fixture",
+  "verdict": "pass",
+  "check_record_requested": true,
+  "record": {
+    "path": "/recordings/video-0000002a-00000007.avi",
+    "session": 42,
+    "sequence": 7,
+    "width": 640,
+    "height": 480,
+    "frames": 40,
+    "bytes": 81418
+  },
+  "check_record": {
+    "path": "/recordings/video-0000002a-00000007.avi",
+    "session": 42,
+    "sequence": 7,
+    "width": 640,
+    "height": 480,
+    "header_frames": 40,
+    "bytes": 81418,
+    "fnv1a32": "e8042125",
+    "mount": "read-only"
+  }
+}

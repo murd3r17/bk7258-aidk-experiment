@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "origin": "fixture",
+  "verdict": "pass",
+  "session_end": "commands_complete",
+  "end_detail": null,
+  "started_utc": "2026-12-08T18:02:32.3223063Z",
+  "ended_utc": "2026-12-08T18:02:32.3418853Z",
+  "port": {
+    "hardware": "USB VID_1A86 PID_7523",
+    "port": "COM37",
+    "name": "Synthetic CH340 (COM37)"
+  },
+  "target": "aidk_ai_toy_nuttx",
+  "settings": {
+    "stop_bits": 1,
+    "parity": "none",
+    "baud": 115200,
+    "rts": false,
+    "dtr": false,
+    "flow_control": "none",
+    "data_bits": 8
+  },
+  "first_boot": {
+    "image_sha256_operator_supplied": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "file": "D:\\work\\bk7258-serial-demo-staging\\combined-synthetic-fixture\\first-boot\\acceptance.json",
+    "raw_sha256": "d5091a8b948514593df6628d4dd5089a5d2b54b00e195001060710c198f55d05",
+    "sha256": "848ab18031f596c5de98c763a1f47b1c0ad593f658daf1af1057c852bb8f505e"
+  },
+  "ap_status": {
+    "AP": {
+      "state": "READY",
+      "generation": 1
+    },
+    "RPTUN": {
+      "state": "CONNECTED",
+      "generation": 1
+    },
+    "CPU2": {
+      "state": "SCHEDULER_ONLINE",
+      "generation": 1
+    }
+  },
+  "record_seconds": 2,
+  "check_record_requested": true,
+  "snapshot": {
+    "width": 640,
+    "height": 480,
+    "fourcc": "4745504a",
+    "bytes_used": 20487,
+    "capture_sequence": 0,
+    "soi": "yes",
+    "eoi": "yes",
+    "v4l2_error": "no",
+    "privacy": "metadata-only",
+    "storage": "disabled"
+  },
+  "record": {
+    "path": "/recordings/video-0000002a-00000007.avi",
+    "session": 42,
+    "sequence": 7,
+    "bytes": 81418,
+    "width": 640,
+    "height": 480,
+    "frames": 40,
+    "elapsed_ms": 2007,
+    "audio": "none"
+  },
+  "record_timing": null,
+  "check_record": {
+    "path": "/recordings/video-0000002a-00000007.avi",
+    "session": 42,
+    "sequence": 7,
+    "bytes": 81418,
+    "width": 640,
+    "height": 480,
+    "header_frames": 40,
+    "fnv1a32": "e8042125",
+    "mount": "read-only"
+  },
+  "raw": {
+    "file": "serial.raw",
+    "bytes": 836,
+    "sha256": "0f2dd75fbc3e24c035bf5635c2d2fd96951dce810bd5ea237e76389e83d53315"
+  },
+  "events": "events.jsonl",
+  "frames": [
+    {
+      "name": "identity",
+      "command": "uname -a",
+      "start_ms": 1650,
+      "start_offset": 5,
+      "prompt_offset": 0,
+      "deadline_ms": 6650,
+      "echo_offset": 5,
+      "end_ms": 1725,
+      "end_offset": 85,
+      "response_end_offset": 80,
+      "complete": true,
+      "lines": [
+        "NuttX 12.10.0 99aabbcc Dec 3 2026 17:01:43 arm aidk_ai_toy"
+      ]
+    },
+    {
+      "name": "ap_status",
+      "command": "apctl status",
+      "start_ms": 1850,
+      "start_offset": 85,
+      "prompt_offset": 80,
+      "deadline_ms": 9850,
+      "echo_offset": 85,
+      "end_ms": 1925,
+      "end_offset": 292,
+      "response_end_offset": 287,
+      "complete": true,
+      "lines": [
+        "AP state=READY(2) error=0 generation=1 heartbeat=300",
+        "RPTUN state=CONNECTED(4) error=0 generation=1 flags=00000003",
+        "CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=298"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "command": "bkvision snapshot",
+      "start_ms": 2050,
+      "start_offset": 292,
+      "prompt_offset": 287,
+      "deadline_ms": 32050,
+      "echo_offset": 292,
+      "end_ms": 2125,
+      "end_offset": 482,
+      "response_end_offset": 477,
+      "complete": true,
+      "lines": [
+        "BKVISION SNAPSHOT width=640 height=480 fourcc=4745504a bytes_used=20487 capture_sequence=0 soi=yes eoi=yes v4l2_error=no privacy=metadata-only storage=disabled"
+      ]
+    },
+    {
+      "name": "record",
+      "command": "bkvision record 2",
+      "start_ms": 2250,
+      "start_offset": 482,
+      "prompt_offset": 477,
+      "deadline_ms": 36250,
+      "echo_offset": 482,
+      "end_ms": 5350,
+      "end_offset": 643,
+      "response_end_offset": 638,
+      "complete": true,
+      "lines": [
+        "BKVISION RECORD frames=40 elapsed_ms=2007 bytes=81418 width=640 height=480 file=/recordings/video-0000002a-00000007.avi audio=none"
+      ]
+    },
+    {
+      "name": "check_record",
+      "command": "bkvision check-record 0000002a 00000007",
+      "start_ms": 5475,
+      "start_offset": 643,
+      "prompt_offset": 638,
+      "deadline_ms": 375475,
+      "echo_offset": 643,
+      "end_ms": 5550,
+      "end_offset": 836,
+      "response_end_offset": 831,
+      "complete": true,
+      "lines": [
+        "BKVISION CHECK bytes=81418 header_frames=40 fnv1a=e8042125 width=640 height=480 file=/recordings/video-0000002a-00000007.avi mount=read-only"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+ÆÒki¿o¹oˆ·aŸ#¯FŸ+åú
+nsh: €ð: command not found
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kusbmode status
+mode=msc blockdev=/dev/mmcsd0
+nsh> [Kusbmode cdc
+usbmode: safely eject the host MSC disk before switching to CDC
+mode=cdc
+nsh> [K[26/07/26 00:17:05.941469] [CPU0] [10] [  INFO] [ap] BK7258 USBCDC: ready consumer=/dev/ttyGS0 vid=1209 pid=0001
+[26/07/26 00:17:05.941875] [CPU0] [10] [  INFO] [ap] BK7258 USBMODE: msc -> cdc
+[26/07/26 00:17:06.936063] [CPU0] [110] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=14/153 
+[26/07/26 00:17:07.328000] [CPU0] [110] [  INFO] [ap] BKVOICE KWS windows=34 scores=988/11/0 max_wake=7 features=274/634 clipped=0
+usbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [K

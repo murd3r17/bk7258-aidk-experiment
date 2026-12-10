@@ -1,0 +1,36 @@
+Python 3.10.22
+Collecting click==8.1.8
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 181.9 kB/s eta 0:00:00
+Collecting click-option-group==0.5.9
+  Downloading click_option_group-0.5.9-py3-none-any.whl (11 kB)
+Collecting cryptography==44.0.0
+  Downloading cryptography-44.0.0-cp39-abi3-manylinux_2_28_x86_64.whl (4.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 323.6 kB/s eta 0:00:00
+Collecting cffi==2.1.1
+  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.7/218.7 kB 380.2 kB/s eta 0:00:00
+Collecting pycparser==3.0
+  Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.2/48.2 kB 508.1 kB/s eta 0:00:00
+Collecting pycryptodome==3.23.0
+  Downloading pycryptodome-3.23.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 310.8 kB/s eta 0:00:00
+Collecting openpyxl==3.1.5
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 323.8 kB/s eta 0:00:00
+Collecting et-xmlfile==2.0.0
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Collecting intelhex==2.3.0
+  Downloading intelhex-2.3.0-py2.py3-none-any.whl (50 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.9/50.9 kB 205.8 kB/s eta 0:00:00
+Collecting cbor2==5.9.0
+  Downloading cbor2-5.9.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (255 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 255.5/255.5 kB 196.9 kB/s eta 0:00:00
+Collecting PyYAML==6.0.2
+  Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (751 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 751.2/751.2 kB 302.6 kB/s eta 0:00:00
+Installing collected packages: intelhex, PyYAML, pycryptodome, pycparser, et-xmlfile, click, cbor2, openpyxl, click-option-group, cffi, cryptography
+Successfully installed PyYAML-6.0.2 cbor2-5.9.0 cffi-2.1.1 click-8.1.8 click-option-group-0.5.9 cryptography-44.0.0 et-xmlfile-2.0.0 intelhex-2.3.0 openpyxl-3.1.5 pycparser-3.0 pycryptodome-3.23.0
+No broken requirements found.
+8cae63e4ed18c1c4eaeae31bd762aafac447bc2596e9e921fe440feb36e71eb3  /home/murd3r17/bk7258-aidk-first-20261203/downloads/sdk-python-requirements.txt

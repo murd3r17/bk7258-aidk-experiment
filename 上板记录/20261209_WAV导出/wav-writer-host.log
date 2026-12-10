@@ -1,0 +1,22 @@
+make: Entering directory '/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/tests/host/bk7258'
+Package cmocka was not found in the pkg-config search path.
+Perhaps you should add the directory containing `cmocka.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'cmocka', required by 'virtual:world', not found
+cc -std=gnu11 -Wall -Wextra -Werror -O2 test_bk7258_capture_wav.c \
+	/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258/bk7258_capture_wav.c \
+	-Wl,--wrap=write \
+	-I /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258 -o build/test_bk7258_capture_wav
+./build/test_bk7258_capture_wav
+BK7258 capture WAV tests passed
+cc -std=gnu11 -Wall -Wextra -Werror -O2 -DCONFIG_BK7258_USBMODE -DCONFIG_BK7258_AP_CORE \
+	-DCONFIG_BK7258_OTA_SOURCE_FILE -DCONFIG_BK7258_OTA_MANAGER \
+	-DCONFIG_BK7258_USBMODE_BLOCKDEV=\"/dev/mmcsd0\" \
+	-I mocks -I /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/chips/bk7258/include -I /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258 \
+	-include /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/chips/bk7258/include/bk7258_usbmode.h \
+	-include mocks/bk7258_usbmode_lease.h \
+	test_bk7258_media_volume.c /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258/bk7258_media_volume.c \
+	/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/chips/bk7258/ap/bk7258_ota_source_file.c -o build/test_bk7258_media_volume
+./build/test_bk7258_media_volume
+BKVISION_VOLUME_HOST_TEST_PASS
+make: Leaving directory '/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/tests/host/bk7258'

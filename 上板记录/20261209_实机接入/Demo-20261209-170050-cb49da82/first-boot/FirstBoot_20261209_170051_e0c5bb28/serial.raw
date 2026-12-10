@@ -1,0 +1,56 @@
+
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kapctl status
+AP state=READY(2) error=0 generation=1 heartbeat=386
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/0000005c
+AP heap=2808c680..280967fc test=2808d9a8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=162/386 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=2466/2383
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=384/394 age=0/0 ms transport seq/age=0/0 ms healthy/sample=41880/230 ms sample_sequence=165
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=396
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808cc10..2808d3e8 ready=1 online=00000003 calls=3130 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=1169/1169 cpu1=1961/1961 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=1961/1169 cpu1=1169/1961 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=1169/1169 cpu1=1961/1961 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=4347/0 sleep enter/return=386/385
+nsh> [Kapctl health
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=387/396 age=0/0 ms transport seq/age=0/0 ms healthy/sample=42140/240 ms sample_sequence=166
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+nsh> [K[26/07/26 00:00:46.944594] [CPU0] [110] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=14/608 
+apctl health
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=420/429 age=0/0 ms transport seq/age=0/0 ms healthy/sample=45780/160 ms sample_sequence=180
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [Kbkota status e0c5bb2889a342fd
+bkota-status-begin request=e0c5bb2889a342fd generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=424
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3310916462 error=1023018157 hfsr=c5c5aaed cfsr=6fcdeaaa pc=c7d29bfc lr=bb539121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=434 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=179/424
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=46300 sample=40 sequence=182 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=e0c5bb2889a342fd generation=1
+nsh> [Kbkdata status
+BKDATA STATUS data=mounted type=0a732923 littlefs=yes
+nsh> [K[26/07/26 00:00:48.131750] [CPU0] [110] [  INFO] [ap] BKVOICE KWS windows=34 scores=996/0/0 max_wake=0 features=258/643 clipped=0

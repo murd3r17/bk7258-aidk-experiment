@@ -1,0 +1,177 @@
+{
+  "mode": "apply",
+  "scoped_names": [
+    "AUDIO004/catalog.sig",
+    "AUDIO004/images",
+    "AUDIO004/images/ap",
+    "AUDIO004/images/cp",
+    "AUDIO004/images/ap/ap.bin",
+    "AUDIO004/images/cp/cp.bin"
+  ],
+  "before": {
+    "AUDIO004": {
+      "short_name": "AUDIO004",
+      "long_name": null,
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": []
+    },
+    "AUDIO004/catalog.json": {
+      "short_name": "CATALO~1.JSO",
+      "long_name": "catalog.json",
+      "nt_case": 0,
+      "size": 607,
+      "lfn_offsets": [
+        16877632
+      ]
+    },
+    "AUDIO004/catalog.sig": {
+      "short_name": "CATALOG.SIG",
+      "long_name": "cAtalog.sig",
+      "nt_case": 0,
+      "size": 70,
+      "lfn_offsets": [
+        16877696
+      ]
+    },
+    "AUDIO004/images": {
+      "short_name": "IMAGES",
+      "long_name": "iMages",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16877760
+      ]
+    },
+    "AUDIO004/images/ap": {
+      "short_name": "AP",
+      "long_name": "aP",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16883776
+      ]
+    },
+    "AUDIO004/images/cp": {
+      "short_name": "CP",
+      "long_name": "cP",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16883840
+      ]
+    },
+    "AUDIO004/images/ap/ap.bin": {
+      "short_name": "AP.BIN",
+      "long_name": "aP.bin",
+      "nt_case": 0,
+      "size": 2158592,
+      "lfn_offsets": [
+        16885824
+      ]
+    },
+    "AUDIO004/images/cp/cp.bin": {
+      "short_name": "CP.BIN",
+      "long_name": "cP.bin",
+      "nt_case": 0,
+      "size": 1253376,
+      "lfn_offsets": [
+        19046464
+      ]
+    }
+  },
+  "after": {
+    "AUDIO004": {
+      "short_name": "AUDIO004",
+      "long_name": null,
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": []
+    },
+    "AUDIO004/catalog.json": {
+      "short_name": "CATALO~1.JSO",
+      "long_name": "catalog.json",
+      "nt_case": 0,
+      "size": 607,
+      "lfn_offsets": [
+        16877632
+      ]
+    },
+    "AUDIO004/catalog.sig": {
+      "short_name": "CATALOG.SIG",
+      "long_name": "catalog.sig",
+      "nt_case": 0,
+      "size": 70,
+      "lfn_offsets": [
+        16877696
+      ]
+    },
+    "AUDIO004/images": {
+      "short_name": "IMAGES",
+      "long_name": "images",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16877760
+      ]
+    },
+    "AUDIO004/images/ap": {
+      "short_name": "AP",
+      "long_name": "ap",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16883776
+      ]
+    },
+    "AUDIO004/images/cp": {
+      "short_name": "CP",
+      "long_name": "cp",
+      "nt_case": 0,
+      "size": 0,
+      "lfn_offsets": [
+        16883840
+      ]
+    },
+    "AUDIO004/images/ap/ap.bin": {
+      "short_name": "AP.BIN",
+      "long_name": "ap.bin",
+      "nt_case": 0,
+      "size": 2158592,
+      "lfn_offsets": [
+        16885824
+      ]
+    },
+    "AUDIO004/images/cp/cp.bin": {
+      "short_name": "CP.BIN",
+      "long_name": "cp.bin",
+      "nt_case": 0,
+      "size": 1253376,
+      "lfn_offsets": [
+        19046464
+      ]
+    }
+  },
+  "sectors": [
+    {
+      "offset": 16877568,
+      "before_sha256": "6f8a4de5e0458a836fd05374c8d90ad42148d5c0cb5403aebabe027b4c22c4ab",
+      "after_sha256": "28d205a7fb45f09def9b0c20845c2e4df7ac8b15796824772f5596d274c5719e"
+    },
+    {
+      "offset": 16883712,
+      "before_sha256": "54819aa9fa58574fe73230e747dcc0d023085376018d227ea3f9417954b7ce25",
+      "after_sha256": "e110e2908ffb3774b9bc4b583677f8c8509d22959777d6e984e0cca1242a80b1"
+    },
+    {
+      "offset": 16885760,
+      "before_sha256": "f927c1589be210ed6c9651710316ecaa27fc4ce74039455c425c0ac90d2f22a2",
+      "after_sha256": "de3eaa4f9c73f3e43b7ab27b1590b6e584863f75e27231af09aa67e1089509ca"
+    },
+    {
+      "offset": 19046400,
+      "before_sha256": "5cdd40d73721ac34420e146c9ef457fe7b606854aff905ac7fdb242836fab057",
+      "after_sha256": "7e43125121ff52e2290eb83ec7d86bad6ee7e92478c2fa469173eaebf65b0991"
+    }
+  ]
+}

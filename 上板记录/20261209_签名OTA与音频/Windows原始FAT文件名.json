@@ -1,0 +1,50 @@
+{
+  "AUDIO002": {
+    "short_name": "AUDIO002",
+    "long_name": null,
+    "nt_case": 0,
+    "size": 0
+  },
+  "AUDIO002/catalog.json": {
+    "short_name": "CATALO~1.JSO",
+    "long_name": "catalog.json",
+    "nt_case": 0,
+    "size": 607
+  },
+  "AUDIO002/catalog.sig": {
+    "short_name": "CATALOG.SIG",
+    "long_name": null,
+    "nt_case": 24,
+    "size": 71
+  },
+  "AUDIO002/images": {
+    "short_name": "IMAGES",
+    "long_name": null,
+    "nt_case": 8,
+    "size": 0
+  },
+  "AUDIO002/images/ap": {
+    "short_name": "AP",
+    "long_name": null,
+    "nt_case": 8,
+    "size": 0
+  },
+  "AUDIO002/images/cp": {
+    "short_name": "CP",
+    "long_name": null,
+    "nt_case": 8,
+    "size": 0
+  },
+  "AUDIO002/images/ap/ap.bin": {
+    "short_name": "AP.BIN",
+    "long_name": null,
+    "nt_case": 24,
+    "size": 2158592
+  },
+  "AUDIO002/images/cp/cp.bin": {
+    "short_name": "CP.BIN",
+    "long_name": null,
+    "nt_case": 24,
+    "size": 1253376
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "time": "2026-12-04T01:06:27+08:00",
+  "source_commit": "e34ee013e2fdfc57cab9cce63da01aa631c2fce8",
+  "hardware_checks": "NOT_RUN",
+  "official_loader": "NOT_AVAILABLE_NOT_EXECUTED",
+  "com_evidence": "COM9 label from 2026-12-03 dual-USB record; no enumeration or device connection from this test.",
+  "executed_operations": [
+    "profiles",
+    "preflight",
+    "wslpath -w"
+  ],
+  "software_test_input": "An owner-read-only temporary plain text file exercised the loader file-existence prerequisite. The preflight never launched it. Temporary file and directory were removed.",
+  "loader_missing": {
+    "exit_code": 2,
+    "diagnostic": "BK Loader does not exist"
+  },
+  "candidate_wrong_sha256": {
+    "exit_code": 2,
+    "diagnostic": "image SHA256 mismatch"
+  },
+  "profile": {
+    "format": 1,
+    "profile": "aidk_ai_toy",
+    "label": "AIDK AI Toy",
+    "aliases": [
+      "aidk",
+      "aidk-ai-toy"
+    ],
+    "download": {
+      "allowed_transports": [
+        "single",
+        "multi"
+      ],
+      "default_transport": "single",
+      "allowed_artifact_kinds": [
+        "direct-full",
+        "device-bound-full",
+        "signed-segments"
+      ],
+      "single_image_size": 8388608,
+      "require_segment_bounds": true,
+      "require_segment_sha256": true,
+      "multi_emit_reset_options": true,
+      "baud": 460800,
+      "start": "0x0",
+      "reset_command": "reset reboot",
+      "hard_reset": 0,
+      "reboot": 1,
+      "uart_type": "CH340",
+      "fast_link": 1,
+      "reset_strategy": "loader-software-reboot",
+      "port_role": "CH340 UART0 console and BK Loader control",
+      "entry": "BK Loader owns the atomic software reboot and Boot ROM window; RESET/CEN is the manual fallback, not a product volume key"
+    },
+    "debug": {
+      "console_baud": 115200,
+      "port_topology": "same-console-and-download-port",
+      "default_action": "capture",
+      "allowed_actions": [
+        "capture",
+        "manual-reset"
+      ],
+      "rts_dtr_policy": "forbidden: CH340 RTS/CTS are not connected to CEN",
+      "reset_port_required": false,
+      "pulse_mode": null,
+      "pulse_active_level": null,
+      "pulse_ms": null,
+      "jlink_device": null,
+      "jlink_speed": null
+    },
+    "sources": [
+      "boards/bk7258/aidk_ai_toy/AGENTS.md",
+      "docs/platforms/bk7258/nuttx-port/bk7258-build-flash-debug-sop.md"
+    ]
+  },
+  "candidate": {
+    "status": "software-arguments-only",
+    "board_profile": "aidk_ai_toy",
+    "board_label": "AIDK AI Toy",
+    "profile_file": "/home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/tools/bk7258-hil-download/references/board-profiles.json",
+    "profile_sources": [
+      "boards/bk7258/aidk_ai_toy/AGENTS.md",
+      "docs/platforms/bk7258/nuttx-port/bk7258-build-flash-debug-sop.md"
+    ],
+    "artifact_kind_claim": "device-bound-full",
+    "artifact_trust_verified_by_helper": false,
+    "transport": "single",
+    "artifacts": [
+      {
+        "image": "/home/murd3r17/bk7258-aidk-first-20261203/private-install-20261203.Hpb7rU/release/flash/shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-unit01-first-install-20261203-full-factory.bin",
+        "image_size": 8388608,
+        "image_sha256": "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+        "expected_sha256": "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+        "offset": 0,
+        "offset_hex": "0x0",
+        "length": 8388608,
+        "length_hex": "0x800000",
+        "end": 8388608
+      }
+    ],
+    "operator_authorized_write_bounds": [],
+    "port": "COM9",
+    "port_role": "CH340 UART0 console and BK Loader control",
+    "loader_values": {
+      "baud": 460800,
+      "start": "0x0",
+      "reset_command": "reset reboot",
+      "uart_type": "CH340",
+      "fast_link": 1,
+      "hard_reset": 0,
+      "reboot": 1
+    },
+    "reset_strategy": "loader-software-reboot",
+    "profile_overrides": [],
+    "invariants": {
+      "target_and_port_are_caller_supplied": true,
+      "automatic_retry": false,
+      "generic_debug_tool_owns_capture_and_target_control": true,
+      "rts_dtr_reset_policy": "forbidden: CH340 RTS/CTS are not connected to CEN",
+      "download_entry": "BK Loader owns the atomic software reboot and Boot ROM window; RESET/CEN is the manual fallback, not a product volume key"
+    },
+    "windows_image_path": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\murd3r17\\bk7258-aidk-first-20261203\\private-install-20261203.Hpb7rU\\release\\flash\\shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-unit01-first-install-20261203-full-factory.bin",
+    "generated_parameters": [
+      "download",
+      "-p",
+      "9",
+      "-b",
+      "460800",
+      "-s",
+      "0x0",
+      "-i",
+      "<image>",
+      "--swrst",
+      "reset reboot",
+      "--hard-reset",
+      "0",
+      "--uart-type",
+      "CH340",
+      "--reboot",
+      "1",
+      "--fast-link",
+      "1"
+    ],
+    "exit_code": 0
+  },
+  "nor_rollback_input": {
+    "status": "software-arguments-only",
+    "board_profile": "aidk_ai_toy",
+    "board_label": "AIDK AI Toy",
+    "profile_file": "/home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/tools/bk7258-hil-download/references/board-profiles.json",
+    "profile_sources": [
+      "boards/bk7258/aidk_ai_toy/AGENTS.md",
+      "docs/platforms/bk7258/nuttx-port/bk7258-build-flash-debug-sop.md"
+    ],
+    "artifact_kind_claim": "direct-full",
+    "artifact_trust_verified_by_helper": false,
+    "transport": "single",
+    "artifacts": [
+      {
+        "image": "/mnt/d/吴佳锴/资料/2026秋季学期/嵌入式操作系统/大实验/上板记录/20261203_首次启动/本板私有备份/backups/readResult_BK7258_QIO_Genie_A_20261203_161912_2026-03-12-16-21-40.bin",
+        "image_size": 8388608,
+        "image_sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+        "expected_sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+        "offset": 0,
+        "offset_hex": "0x0",
+        "length": 8388608,
+        "length_hex": "0x800000",
+        "end": 8388608
+      }
+    ],
+    "operator_authorized_write_bounds": [],
+    "port": "COM9",
+    "port_role": "CH340 UART0 console and BK Loader control",
+    "loader_values": {
+      "baud": 460800,
+      "start": "0x0",
+      "reset_command": "reset reboot",
+      "uart_type": "CH340",
+      "fast_link": 1,
+      "hard_reset": 0,
+      "reboot": 1
+    },
+    "reset_strategy": "loader-software-reboot",
+    "profile_overrides": [],
+    "invariants": {
+      "target_and_port_are_caller_supplied": true,
+      "automatic_retry": false,
+      "generic_debug_tool_owns_capture_and_target_control": true,
+      "rts_dtr_reset_policy": "forbidden: CH340 RTS/CTS are not connected to CEN",
+      "download_entry": "BK Loader owns the atomic software reboot and Boot ROM window; RESET/CEN is the manual fallback, not a product volume key"
+    },
+    "windows_image_path": "D:\\吴佳锴\\资料\\2026秋季学期\\嵌入式操作系统\\大实验\\上板记录\\20261203_首次启动\\本板私有备份\\backups\\readResult_BK7258_QIO_Genie_A_20261203_161912_2026-03-12-16-21-40.bin",
+    "generated_parameters": [
+      "download",
+      "-p",
+      "9",
+      "-b",
+      "460800",
+      "-s",
+      "0x0",
+      "-i",
+      "<image>",
+      "--swrst",
+      "reset reboot",
+      "--hard-reset",
+      "0",
+      "--uart-type",
+      "CH340",
+      "--reboot",
+      "1",
+      "--fast-link",
+      "1"
+    ],
+    "exit_code": 0
+  }
+}

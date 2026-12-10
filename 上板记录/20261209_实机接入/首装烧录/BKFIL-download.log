@@ -1,0 +1,701 @@
+2026-12-09 16:52:55,264 WARNING COM7 # 4.1.9.347
+2026-12-09 16:52:55,264 WARNING COM7 # comport: COM7
+2026-12-09 16:52:55,264 WARNING COM7 # link type: LINKCHECK.BOOTROM
+2026-12-09 16:52:55,264 WARNING COM7 # reset type: RESET_TYPE.CMD_ASCII
+2026-12-09 16:52:55,264 WARNING COM7 # getbus times: 240
+2026-12-09 16:52:55,264 WARNING COM7 # reboot: True
+2026-12-09 16:52:55,264 WARNING COM7 # link key: None
+2026-12-09 16:52:55,264 WARNING COM7 # work baudrate: 460800
+2026-12-09 16:52:55,264 WARNING COM7 # erase all: False
+2026-12-09 16:52:55,264 WARNING COM7 # control byte: None
+2026-12-09 16:52:55,264 WARNING COM7 # DEVICE: BK, Status: Getting Bus, Progress: 1
+2026-12-09 16:52:55,264 INFO    COM7 # Getting bus v2,specified LINKCHECK.BOOTROM...
+2026-12-09 16:52:55,682 INFO    COM7 # Get bus success, type: LINKCHECK.BOOTROM
+2026-12-09 16:52:55,786 WARNING COM7 # DEVICE: BK, Status: Getting Bus, Progress: 6
+2026-12-09 16:52:55,855 INFO    COM7 # parse flash info...
+2026-12-09 16:52:55,860 INFO    COM7 # flash mid is 0x1765c8
+2026-12-09 16:52:55,860 INFO    COM7 # check BKAESRDM words in flash...
+2026-12-09 16:52:55,865 INFO    COM7 # check BKAESRDM words  in flash OK.
+2026-12-09 16:52:55,865 WARNING COM7 # DEVICE: BK, Status: Downloading, Progress: 11
+2026-12-09 16:52:55,865 INFO    COM7 # unprotect flash...
+2026-12-09 16:52:55,925 INFO    COM7 # unprotect flash OK.
+2026-12-09 16:52:55,925 INFO    COM7 # align start/end address...
+2026-12-09 16:52:55,925 INFO    COM7 # [bin0] align to 4K: original [0x0, 0x800000), len 0x800000
+2026-12-09 16:52:55,925 INFO    COM7 # [bin0] already 4K-aligned, skip
+2026-12-09 16:52:55,925 INFO    COM7 # set baudrate to 460800...
+2026-12-09 16:52:56,038 INFO    COM7 # [0] write flash.
+2026-12-09 16:52:56,038 INFO    COM7 # [0] start: 0x0.
+2026-12-09 16:52:56,038 INFO    COM7 # [0] length: 0x800000.
+2026-12-09 16:52:56,038 INFO    COM7 # ignore baudrate switch
+2026-12-09 16:52:56,038 INFO    COM7 # write flash start @0x0, length: 0x800000
+2026-12-09 16:52:56,440 ERROR   COM7 # Check CRC32 @0x0, len: 0x4000 fail.
+2026-12-09 16:52:56,440 INFO    COM7 # chunk crc verify fail @0x0-0x4000, recover per 4K
+2026-12-09 16:52:57,678 ERROR   COM7 # Check CRC32 @0x4000, len: 0x4000 fail.
+2026-12-09 16:52:57,678 INFO    COM7 # chunk crc verify fail @0x4000-0x8000, recover per 4K
+2026-12-09 16:52:58,922 ERROR   COM7 # Check CRC32 @0x8000, len: 0x4000 fail.
+2026-12-09 16:52:58,922 INFO    COM7 # chunk crc verify fail @0x8000-0xc000, recover per 4K
+2026-12-09 16:53:00,182 ERROR   COM7 # Check CRC32 @0xc000, len: 0x4000 fail.
+2026-12-09 16:53:00,182 INFO    COM7 # chunk crc verify fail @0xc000-0x10000, recover per 4K
+2026-12-09 16:53:01,431 ERROR   COM7 # Check CRC32 @0x10000, len: 0x4000 fail.
+2026-12-09 16:53:01,431 INFO    COM7 # chunk crc verify fail @0x10000-0x14000, recover per 4K
+2026-12-09 16:53:02,689 ERROR   COM7 # Check CRC32 @0x14000, len: 0x4000 fail.
+2026-12-09 16:53:02,689 INFO    COM7 # chunk crc verify fail @0x14000-0x18000, recover per 4K
+2026-12-09 16:53:03,966 ERROR   COM7 # Check CRC32 @0x18000, len: 0x4000 fail.
+2026-12-09 16:53:03,966 INFO    COM7 # chunk crc verify fail @0x18000-0x1c000, recover per 4K
+2026-12-09 16:53:05,219 ERROR   COM7 # Check CRC32 @0x1c000, len: 0x4000 fail.
+2026-12-09 16:53:05,219 INFO    COM7 # chunk crc verify fail @0x1c000-0x20000, recover per 4K
+2026-12-09 16:53:06,460 ERROR   COM7 # Check CRC32 @0x20000, len: 0x4000 fail.
+2026-12-09 16:53:06,461 INFO    COM7 # chunk crc verify fail @0x20000-0x24000, recover per 4K
+2026-12-09 16:53:07,694 ERROR   COM7 # Check CRC32 @0x24000, len: 0x4000 fail.
+2026-12-09 16:53:07,694 INFO    COM7 # chunk crc verify fail @0x24000-0x28000, recover per 4K
+2026-12-09 16:53:08,539 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 12
+2026-12-09 16:53:08,939 ERROR   COM7 # Check CRC32 @0x28000, len: 0x4000 fail.
+2026-12-09 16:53:10,390 INFO    COM7 # chunk crc verify fail @0x28000-0x2c000, recover per 4K
+2026-12-09 16:53:11,668 ERROR   COM7 # Check CRC32 @0x2c000, len: 0x4000 fail.
+2026-12-09 16:53:11,668 INFO    COM7 # chunk crc verify fail @0x2c000-0x30000, recover per 4K
+2026-12-09 16:53:12,936 ERROR   COM7 # Check CRC32 @0x30000, len: 0x4000 fail.
+2026-12-09 16:53:12,957 INFO    COM7 # chunk crc verify fail @0x30000-0x34000, recover per 4K
+2026-12-09 16:53:14,227 ERROR   COM7 # Check CRC32 @0x34000, len: 0x4000 fail.
+2026-12-09 16:53:14,227 INFO    COM7 # chunk crc verify fail @0x34000-0x38000, recover per 4K
+2026-12-09 16:53:15,503 ERROR   COM7 # Check CRC32 @0x38000, len: 0x4000 fail.
+2026-12-09 16:53:15,503 INFO    COM7 # chunk crc verify fail @0x38000-0x3c000, recover per 4K
+2026-12-09 16:53:16,757 ERROR   COM7 # Check CRC32 @0x3c000, len: 0x4000 fail.
+2026-12-09 16:53:16,757 INFO    COM7 # chunk crc verify fail @0x3c000-0x40000, recover per 4K
+2026-12-09 16:53:18,015 ERROR   COM7 # Check CRC32 @0x40000, len: 0x4000 fail.
+2026-12-09 16:53:18,015 INFO    COM7 # chunk crc verify fail @0x40000-0x44000, recover per 4K
+2026-12-09 16:53:19,257 ERROR   COM7 # Check CRC32 @0x44000, len: 0x4000 fail.
+2026-12-09 16:53:19,257 INFO    COM7 # chunk crc verify fail @0x44000-0x48000, recover per 4K
+2026-12-09 16:53:20,508 ERROR   COM7 # Check CRC32 @0x48000, len: 0x4000 fail.
+2026-12-09 16:53:20,508 INFO    COM7 # chunk crc verify fail @0x48000-0x4c000, recover per 4K
+2026-12-09 16:53:21,786 ERROR   COM7 # Check CRC32 @0x4c000, len: 0x4000 fail.
+2026-12-09 16:53:21,786 INFO    COM7 # chunk crc verify fail @0x4c000-0x50000, recover per 4K
+2026-12-09 16:53:22,657 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 14
+2026-12-09 16:53:23,056 ERROR   COM7 # Check CRC32 @0x50000, len: 0x4000 fail.
+2026-12-09 16:53:23,056 INFO    COM7 # chunk crc verify fail @0x50000-0x54000, recover per 4K
+2026-12-09 16:53:24,327 ERROR   COM7 # Check CRC32 @0x54000, len: 0x4000 fail.
+2026-12-09 16:53:24,327 INFO    COM7 # chunk crc verify fail @0x54000-0x58000, recover per 4K
+2026-12-09 16:53:25,590 ERROR   COM7 # Check CRC32 @0x58000, len: 0x4000 fail.
+2026-12-09 16:53:25,590 INFO    COM7 # chunk crc verify fail @0x58000-0x5c000, recover per 4K
+2026-12-09 16:53:26,857 ERROR   COM7 # Check CRC32 @0x5c000, len: 0x4000 fail.
+2026-12-09 16:53:26,857 INFO    COM7 # chunk crc verify fail @0x5c000-0x60000, recover per 4K
+2026-12-09 16:53:28,099 ERROR   COM7 # Check CRC32 @0x60000, len: 0x4000 fail.
+2026-12-09 16:53:28,099 INFO    COM7 # chunk crc verify fail @0x60000-0x64000, recover per 4K
+2026-12-09 16:53:29,339 ERROR   COM7 # Check CRC32 @0x64000, len: 0x4000 fail.
+2026-12-09 16:53:29,340 INFO    COM7 # chunk crc verify fail @0x64000-0x68000, recover per 4K
+2026-12-09 16:53:30,590 ERROR   COM7 # Check CRC32 @0x68000, len: 0x4000 fail.
+2026-12-09 16:53:30,590 INFO    COM7 # chunk crc verify fail @0x68000-0x6c000, recover per 4K
+2026-12-09 16:53:31,852 ERROR   COM7 # Check CRC32 @0x6c000, len: 0x4000 fail.
+2026-12-09 16:53:31,852 INFO    COM7 # chunk crc verify fail @0x6c000-0x70000, recover per 4K
+2026-12-09 16:53:33,121 ERROR   COM7 # Check CRC32 @0x70000, len: 0x4000 fail.
+2026-12-09 16:53:33,122 INFO    COM7 # chunk crc verify fail @0x70000-0x74000, recover per 4K
+2026-12-09 16:53:34,389 ERROR   COM7 # Check CRC32 @0x74000, len: 0x4000 fail.
+2026-12-09 16:53:34,389 INFO    COM7 # chunk crc verify fail @0x74000-0x78000, recover per 4K
+2026-12-09 16:53:35,251 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 15
+2026-12-09 16:53:35,654 ERROR   COM7 # Check CRC32 @0x78000, len: 0x4000 fail.
+2026-12-09 16:53:35,654 INFO    COM7 # chunk crc verify fail @0x78000-0x7c000, recover per 4K
+2026-12-09 16:53:36,915 ERROR   COM7 # Check CRC32 @0x7c000, len: 0x4000 fail.
+2026-12-09 16:53:36,915 INFO    COM7 # chunk crc verify fail @0x7c000-0x80000, recover per 4K
+2026-12-09 16:53:38,161 ERROR   COM7 # Check CRC32 @0x80000, len: 0x4000 fail.
+2026-12-09 16:53:38,161 INFO    COM7 # chunk crc verify fail @0x80000-0x84000, recover per 4K
+2026-12-09 16:53:39,408 ERROR   COM7 # Check CRC32 @0x84000, len: 0x4000 fail.
+2026-12-09 16:53:39,408 INFO    COM7 # chunk crc verify fail @0x84000-0x88000, recover per 4K
+2026-12-09 16:53:40,670 ERROR   COM7 # Check CRC32 @0x88000, len: 0x4000 fail.
+2026-12-09 16:53:40,670 INFO    COM7 # chunk crc verify fail @0x88000-0x8c000, recover per 4K
+2026-12-09 16:53:41,938 ERROR   COM7 # Check CRC32 @0x8c000, len: 0x4000 fail.
+2026-12-09 16:53:41,938 INFO    COM7 # chunk crc verify fail @0x8c000-0x90000, recover per 4K
+2026-12-09 16:53:43,215 ERROR   COM7 # Check CRC32 @0x90000, len: 0x4000 fail.
+2026-12-09 16:53:43,215 INFO    COM7 # chunk crc verify fail @0x90000-0x94000, recover per 4K
+2026-12-09 16:53:44,477 ERROR   COM7 # Check CRC32 @0x94000, len: 0x4000 fail.
+2026-12-09 16:53:44,477 INFO    COM7 # chunk crc verify fail @0x94000-0x98000, recover per 4K
+2026-12-09 16:53:45,748 ERROR   COM7 # Check CRC32 @0x98000, len: 0x4000 fail.
+2026-12-09 16:53:45,748 INFO    COM7 # chunk crc verify fail @0x98000-0x9c000, recover per 4K
+2026-12-09 16:53:47,004 ERROR   COM7 # Check CRC32 @0x9c000, len: 0x4000 fail.
+2026-12-09 16:53:47,039 INFO    COM7 # chunk crc verify fail @0x9c000-0xa0000, recover per 4K
+2026-12-09 16:53:47,885 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 17
+2026-12-09 16:53:48,291 ERROR   COM7 # Check CRC32 @0xa0000, len: 0x4000 fail.
+2026-12-09 16:53:48,291 INFO    COM7 # chunk crc verify fail @0xa0000-0xa4000, recover per 4K
+2026-12-09 16:53:49,545 ERROR   COM7 # Check CRC32 @0xa4000, len: 0x4000 fail.
+2026-12-09 16:53:49,545 INFO    COM7 # chunk crc verify fail @0xa4000-0xa8000, recover per 4K
+2026-12-09 16:53:50,799 ERROR   COM7 # Check CRC32 @0xa8000, len: 0x4000 fail.
+2026-12-09 16:53:50,799 INFO    COM7 # chunk crc verify fail @0xa8000-0xac000, recover per 4K
+2026-12-09 16:53:52,070 ERROR   COM7 # Check CRC32 @0xac000, len: 0x4000 fail.
+2026-12-09 16:53:52,070 INFO    COM7 # chunk crc verify fail @0xac000-0xb0000, recover per 4K
+2026-12-09 16:53:53,338 ERROR   COM7 # Check CRC32 @0xb0000, len: 0x4000 fail.
+2026-12-09 16:53:53,338 INFO    COM7 # chunk crc verify fail @0xb0000-0xb4000, recover per 4K
+2026-12-09 16:53:54,617 ERROR   COM7 # Check CRC32 @0xb4000, len: 0x4000 fail.
+2026-12-09 16:53:54,617 INFO    COM7 # chunk crc verify fail @0xb4000-0xb8000, recover per 4K
+2026-12-09 16:53:55,871 ERROR   COM7 # Check CRC32 @0xb8000, len: 0x4000 fail.
+2026-12-09 16:53:55,871 INFO    COM7 # chunk crc verify fail @0xb8000-0xbc000, recover per 4K
+2026-12-09 16:53:57,135 ERROR   COM7 # Check CRC32 @0xbc000, len: 0x4000 fail.
+2026-12-09 16:53:57,135 INFO    COM7 # chunk crc verify fail @0xbc000-0xc0000, recover per 4K
+2026-12-09 16:53:58,373 ERROR   COM7 # Check CRC32 @0xc0000, len: 0x4000 fail.
+2026-12-09 16:53:58,373 INFO    COM7 # chunk crc verify fail @0xc0000-0xc4000, recover per 4K
+2026-12-09 16:53:59,610 ERROR   COM7 # Check CRC32 @0xc4000, len: 0x4000 fail.
+2026-12-09 16:53:59,610 INFO    COM7 # chunk crc verify fail @0xc4000-0xc8000, recover per 4K
+2026-12-09 16:54:00,469 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 18
+2026-12-09 16:54:00,874 ERROR   COM7 # Check CRC32 @0xc8000, len: 0x4000 fail.
+2026-12-09 16:54:00,874 INFO    COM7 # chunk crc verify fail @0xc8000-0xcc000, recover per 4K
+2026-12-09 16:54:02,136 ERROR   COM7 # Check CRC32 @0xcc000, len: 0x4000 fail.
+2026-12-09 16:54:02,136 INFO    COM7 # chunk crc verify fail @0xcc000-0xd0000, recover per 4K
+2026-12-09 16:54:03,411 ERROR   COM7 # Check CRC32 @0xd0000, len: 0x4000 fail.
+2026-12-09 16:54:03,411 INFO    COM7 # chunk crc verify fail @0xd0000-0xd4000, recover per 4K
+2026-12-09 16:54:04,677 ERROR   COM7 # Check CRC32 @0xd4000, len: 0x4000 fail.
+2026-12-09 16:54:04,677 INFO    COM7 # chunk crc verify fail @0xd4000-0xd8000, recover per 4K
+2026-12-09 16:54:05,946 ERROR   COM7 # Check CRC32 @0xd8000, len: 0x4000 fail.
+2026-12-09 16:54:05,946 INFO    COM7 # chunk crc verify fail @0xd8000-0xdc000, recover per 4K
+2026-12-09 16:54:07,202 ERROR   COM7 # Check CRC32 @0xdc000, len: 0x4000 fail.
+2026-12-09 16:54:07,202 INFO    COM7 # chunk crc verify fail @0xdc000-0xe0000, recover per 4K
+2026-12-09 16:54:08,438 ERROR   COM7 # Check CRC32 @0xe0000, len: 0x4000 fail.
+2026-12-09 16:54:08,438 INFO    COM7 # chunk crc verify fail @0xe0000-0xe4000, recover per 4K
+2026-12-09 16:54:09,684 ERROR   COM7 # Check CRC32 @0xe4000, len: 0x4000 fail.
+2026-12-09 16:54:09,684 INFO    COM7 # chunk crc verify fail @0xe4000-0xe8000, recover per 4K
+2026-12-09 16:54:10,924 ERROR   COM7 # Check CRC32 @0xe8000, len: 0x4000 fail.
+2026-12-09 16:54:10,924 INFO    COM7 # chunk crc verify fail @0xe8000-0xec000, recover per 4K
+2026-12-09 16:54:12,194 ERROR   COM7 # Check CRC32 @0xec000, len: 0x4000 fail.
+2026-12-09 16:54:12,194 INFO    COM7 # chunk crc verify fail @0xec000-0xf0000, recover per 4K
+2026-12-09 16:54:13,064 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 20
+2026-12-09 16:54:13,461 ERROR   COM7 # Check CRC32 @0xf0000, len: 0x4000 fail.
+2026-12-09 16:54:13,461 INFO    COM7 # chunk crc verify fail @0xf0000-0xf4000, recover per 4K
+2026-12-09 16:54:14,737 ERROR   COM7 # Check CRC32 @0xf4000, len: 0x4000 fail.
+2026-12-09 16:54:14,738 INFO    COM7 # chunk crc verify fail @0xf4000-0xf8000, recover per 4K
+2026-12-09 16:54:16,006 ERROR   COM7 # Check CRC32 @0xf8000, len: 0x4000 fail.
+2026-12-09 16:54:16,006 INFO    COM7 # chunk crc verify fail @0xf8000-0xfc000, recover per 4K
+2026-12-09 16:54:17,257 ERROR   COM7 # Check CRC32 @0xfc000, len: 0x4000 fail.
+2026-12-09 16:54:17,257 INFO    COM7 # chunk crc verify fail @0xfc000-0x100000, recover per 4K
+2026-12-09 16:54:18,490 ERROR   COM7 # Check CRC32 @0x100000, len: 0x4000 fail.
+2026-12-09 16:54:18,490 INFO    COM7 # chunk crc verify fail @0x100000-0x104000, recover per 4K
+2026-12-09 16:54:19,738 ERROR   COM7 # Check CRC32 @0x104000, len: 0x4000 fail.
+2026-12-09 16:54:19,755 INFO    COM7 # chunk crc verify fail @0x104000-0x108000, recover per 4K
+2026-12-09 16:54:21,003 ERROR   COM7 # Check CRC32 @0x108000, len: 0x4000 fail.
+2026-12-09 16:54:21,003 INFO    COM7 # chunk crc verify fail @0x108000-0x10c000, recover per 4K
+2026-12-09 16:54:22,265 ERROR   COM7 # Check CRC32 @0x10c000, len: 0x4000 fail.
+2026-12-09 16:54:22,265 INFO    COM7 # chunk crc verify fail @0x10c000-0x110000, recover per 4K
+2026-12-09 16:54:23,536 ERROR   COM7 # Check CRC32 @0x110000, len: 0x4000 fail.
+2026-12-09 16:54:23,540 INFO    COM7 # chunk crc verify fail @0x110000-0x114000, recover per 4K
+2026-12-09 16:54:24,798 ERROR   COM7 # Check CRC32 @0x114000, len: 0x4000 fail.
+2026-12-09 16:54:24,806 INFO    COM7 # chunk crc verify fail @0x114000-0x118000, recover per 4K
+2026-12-09 16:54:25,672 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 21
+2026-12-09 16:54:26,077 ERROR   COM7 # Check CRC32 @0x118000, len: 0x4000 fail.
+2026-12-09 16:54:26,077 INFO    COM7 # chunk crc verify fail @0x118000-0x11c000, recover per 4K
+2026-12-09 16:54:27,327 ERROR   COM7 # Check CRC32 @0x11c000, len: 0x4000 fail.
+2026-12-09 16:54:27,327 INFO    COM7 # chunk crc verify fail @0x11c000-0x120000, recover per 4K
+2026-12-09 16:54:28,575 ERROR   COM7 # Check CRC32 @0x120000, len: 0x4000 fail.
+2026-12-09 16:54:28,575 INFO    COM7 # chunk crc verify fail @0x120000-0x124000, recover per 4K
+2026-12-09 16:54:29,817 ERROR   COM7 # Check CRC32 @0x124000, len: 0x4000 fail.
+2026-12-09 16:54:29,817 INFO    COM7 # chunk crc verify fail @0x124000-0x128000, recover per 4K
+2026-12-09 16:54:31,059 ERROR   COM7 # Check CRC32 @0x128000, len: 0x4000 fail.
+2026-12-09 16:54:31,060 INFO    COM7 # chunk crc verify fail @0x128000-0x12c000, recover per 4K
+2026-12-09 16:54:32,319 ERROR   COM7 # Check CRC32 @0x12c000, len: 0x4000 fail.
+2026-12-09 16:54:32,319 INFO    COM7 # chunk crc verify fail @0x12c000-0x130000, recover per 4K
+2026-12-09 16:54:33,573 ERROR   COM7 # Check CRC32 @0x130000, len: 0x4000 fail.
+2026-12-09 16:54:33,573 INFO    COM7 # chunk crc verify fail @0x130000-0x134000, recover per 4K
+2026-12-09 16:54:34,831 ERROR   COM7 # Check CRC32 @0x134000, len: 0x4000 fail.
+2026-12-09 16:54:34,831 INFO    COM7 # chunk crc verify fail @0x134000-0x138000, recover per 4K
+2026-12-09 16:54:36,098 ERROR   COM7 # Check CRC32 @0x138000, len: 0x4000 fail.
+2026-12-09 16:54:36,110 INFO    COM7 # chunk crc verify fail @0x138000-0x13c000, recover per 4K
+2026-12-09 16:54:37,365 ERROR   COM7 # Check CRC32 @0x13c000, len: 0x4000 fail.
+2026-12-09 16:54:37,365 INFO    COM7 # chunk crc verify fail @0x13c000-0x140000, recover per 4K
+2026-12-09 16:54:38,198 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 23
+2026-12-09 16:54:38,593 ERROR   COM7 # Check CRC32 @0x140000, len: 0x4000 fail.
+2026-12-09 16:54:38,593 INFO    COM7 # chunk crc verify fail @0x140000-0x144000, recover per 4K
+2026-12-09 16:54:39,842 ERROR   COM7 # Check CRC32 @0x144000, len: 0x4000 fail.
+2026-12-09 16:54:39,842 INFO    COM7 # chunk crc verify fail @0x144000-0x148000, recover per 4K
+2026-12-09 16:54:41,090 ERROR   COM7 # Check CRC32 @0x148000, len: 0x4000 fail.
+2026-12-09 16:54:41,090 INFO    COM7 # chunk crc verify fail @0x148000-0x14c000, recover per 4K
+2026-12-09 16:54:42,353 ERROR   COM7 # Check CRC32 @0x14c000, len: 0x4000 fail.
+2026-12-09 16:54:42,354 INFO    COM7 # chunk crc verify fail @0x14c000-0x150000, recover per 4K
+2026-12-09 16:54:43,620 ERROR   COM7 # Check CRC32 @0x150000, len: 0x4000 fail.
+2026-12-09 16:54:43,620 INFO    COM7 # chunk crc verify fail @0x150000-0x154000, recover per 4K
+2026-12-09 16:54:44,896 ERROR   COM7 # Check CRC32 @0x154000, len: 0x4000 fail.
+2026-12-09 16:54:44,896 INFO    COM7 # chunk crc verify fail @0x154000-0x158000, recover per 4K
+2026-12-09 16:54:46,168 ERROR   COM7 # Check CRC32 @0x158000, len: 0x4000 fail.
+2026-12-09 16:54:46,169 INFO    COM7 # chunk crc verify fail @0x158000-0x15c000, recover per 4K
+2026-12-09 16:54:47,419 ERROR   COM7 # Check CRC32 @0x15c000, len: 0x4000 fail.
+2026-12-09 16:54:47,419 INFO    COM7 # chunk crc verify fail @0x15c000-0x160000, recover per 4K
+2026-12-09 16:54:48,656 ERROR   COM7 # Check CRC32 @0x160000, len: 0x4000 fail.
+2026-12-09 16:54:48,656 INFO    COM7 # chunk crc verify fail @0x160000-0x164000, recover per 4K
+2026-12-09 16:54:49,910 ERROR   COM7 # Check CRC32 @0x164000, len: 0x4000 fail.
+2026-12-09 16:54:49,910 INFO    COM7 # chunk crc verify fail @0x164000-0x168000, recover per 4K
+2026-12-09 16:54:50,752 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 25
+2026-12-09 16:54:51,154 ERROR   COM7 # Check CRC32 @0x168000, len: 0x4000 fail.
+2026-12-09 16:54:51,155 INFO    COM7 # chunk crc verify fail @0x168000-0x16c000, recover per 4K
+2026-12-09 16:54:52,419 ERROR   COM7 # Check CRC32 @0x16c000, len: 0x4000 fail.
+2026-12-09 16:54:52,419 INFO    COM7 # chunk crc verify fail @0x16c000-0x170000, recover per 4K
+2026-12-09 16:54:53,684 ERROR   COM7 # Check CRC32 @0x170000, len: 0x4000 fail.
+2026-12-09 16:54:53,684 INFO    COM7 # chunk crc verify fail @0x170000-0x174000, recover per 4K
+2026-12-09 16:54:54,949 ERROR   COM7 # Check CRC32 @0x174000, len: 0x4000 fail.
+2026-12-09 16:54:54,949 INFO    COM7 # chunk crc verify fail @0x174000-0x178000, recover per 4K
+2026-12-09 16:54:56,211 ERROR   COM7 # Check CRC32 @0x178000, len: 0x4000 fail.
+2026-12-09 16:54:56,211 INFO    COM7 # chunk crc verify fail @0x178000-0x17c000, recover per 4K
+2026-12-09 16:54:57,456 ERROR   COM7 # Check CRC32 @0x17c000, len: 0x4000 fail.
+2026-12-09 16:54:57,456 INFO    COM7 # chunk crc verify fail @0x17c000-0x180000, recover per 4K
+2026-12-09 16:54:58,705 ERROR   COM7 # Check CRC32 @0x180000, len: 0x4000 fail.
+2026-12-09 16:54:58,705 INFO    COM7 # chunk crc verify fail @0x180000-0x184000, recover per 4K
+2026-12-09 16:54:59,948 ERROR   COM7 # Check CRC32 @0x184000, len: 0x4000 fail.
+2026-12-09 16:54:59,948 INFO    COM7 # chunk crc verify fail @0x184000-0x188000, recover per 4K
+2026-12-09 16:55:01,211 ERROR   COM7 # Check CRC32 @0x188000, len: 0x4000 fail.
+2026-12-09 16:55:01,211 INFO    COM7 # chunk crc verify fail @0x188000-0x18c000, recover per 4K
+2026-12-09 16:55:02,490 ERROR   COM7 # Check CRC32 @0x18c000, len: 0x4000 fail.
+2026-12-09 16:55:02,490 INFO    COM7 # chunk crc verify fail @0x18c000-0x190000, recover per 4K
+2026-12-09 16:55:03,358 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 26
+2026-12-09 16:55:03,785 ERROR   COM7 # Check CRC32 @0x190000, len: 0x4000 fail.
+2026-12-09 16:55:03,785 INFO    COM7 # chunk crc verify fail @0x190000-0x194000, recover per 4K
+2026-12-09 16:55:05,053 ERROR   COM7 # Check CRC32 @0x194000, len: 0x4000 fail.
+2026-12-09 16:55:05,053 INFO    COM7 # chunk crc verify fail @0x194000-0x198000, recover per 4K
+2026-12-09 16:55:06,318 ERROR   COM7 # Check CRC32 @0x198000, len: 0x4000 fail.
+2026-12-09 16:55:06,318 INFO    COM7 # chunk crc verify fail @0x198000-0x19c000, recover per 4K
+2026-12-09 16:55:07,585 ERROR   COM7 # Check CRC32 @0x19c000, len: 0x4000 fail.
+2026-12-09 16:55:07,587 INFO    COM7 # chunk crc verify fail @0x19c000-0x1a0000, recover per 4K
+2026-12-09 16:55:08,831 ERROR   COM7 # Check CRC32 @0x1a0000, len: 0x4000 fail.
+2026-12-09 16:55:08,835 INFO    COM7 # chunk crc verify fail @0x1a0000-0x1a4000, recover per 4K
+2026-12-09 16:55:10,056 ERROR   COM7 # Check CRC32 @0x1a4000, len: 0x4000 fail.
+2026-12-09 16:55:10,056 INFO    COM7 # chunk crc verify fail @0x1a4000-0x1a8000, recover per 4K
+2026-12-09 16:55:11,311 ERROR   COM7 # Check CRC32 @0x1a8000, len: 0x4000 fail.
+2026-12-09 16:55:11,311 INFO    COM7 # chunk crc verify fail @0x1a8000-0x1ac000, recover per 4K
+2026-12-09 16:55:12,581 ERROR   COM7 # Check CRC32 @0x1ac000, len: 0x4000 fail.
+2026-12-09 16:55:12,581 INFO    COM7 # chunk crc verify fail @0x1ac000-0x1b0000, recover per 4K
+2026-12-09 16:55:13,844 ERROR   COM7 # Check CRC32 @0x1b0000, len: 0x4000 fail.
+2026-12-09 16:55:13,844 INFO    COM7 # chunk crc verify fail @0x1b0000-0x1b4000, recover per 4K
+2026-12-09 16:55:15,115 ERROR   COM7 # Check CRC32 @0x1b4000, len: 0x4000 fail.
+2026-12-09 16:55:15,115 INFO    COM7 # chunk crc verify fail @0x1b4000-0x1b8000, recover per 4K
+2026-12-09 16:55:15,978 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 28
+2026-12-09 16:55:16,384 ERROR   COM7 # Check CRC32 @0x1b8000, len: 0x4000 fail.
+2026-12-09 16:55:16,384 INFO    COM7 # chunk crc verify fail @0x1b8000-0x1bc000, recover per 4K
+2026-12-09 16:55:17,633 ERROR   COM7 # Check CRC32 @0x1bc000, len: 0x4000 fail.
+2026-12-09 16:55:17,633 INFO    COM7 # chunk crc verify fail @0x1bc000-0x1c0000, recover per 4K
+2026-12-09 16:55:18,878 ERROR   COM7 # Check CRC32 @0x1c0000, len: 0x4000 fail.
+2026-12-09 16:55:18,878 INFO    COM7 # chunk crc verify fail @0x1c0000-0x1c4000, recover per 4K
+2026-12-09 16:55:20,119 ERROR   COM7 # Check CRC32 @0x1c4000, len: 0x4000 fail.
+2026-12-09 16:55:20,120 INFO    COM7 # chunk crc verify fail @0x1c4000-0x1c8000, recover per 4K
+2026-12-09 16:55:21,364 ERROR   COM7 # Check CRC32 @0x1c8000, len: 0x4000 fail.
+2026-12-09 16:55:21,364 INFO    COM7 # chunk crc verify fail @0x1c8000-0x1cc000, recover per 4K
+2026-12-09 16:55:22,645 ERROR   COM7 # Check CRC32 @0x1cc000, len: 0x4000 fail.
+2026-12-09 16:55:22,645 INFO    COM7 # chunk crc verify fail @0x1cc000-0x1d0000, recover per 4K
+2026-12-09 16:55:23,909 ERROR   COM7 # Check CRC32 @0x1d0000, len: 0x4000 fail.
+2026-12-09 16:55:23,909 INFO    COM7 # chunk crc verify fail @0x1d0000-0x1d4000, recover per 4K
+2026-12-09 16:55:25,168 ERROR   COM7 # Check CRC32 @0x1d4000, len: 0x4000 fail.
+2026-12-09 16:55:25,193 INFO    COM7 # chunk crc verify fail @0x1d4000-0x1d8000, recover per 4K
+2026-12-09 16:55:26,464 ERROR   COM7 # Check CRC32 @0x1d8000, len: 0x4000 fail.
+2026-12-09 16:55:26,464 INFO    COM7 # chunk crc verify fail @0x1d8000-0x1dc000, recover per 4K
+2026-12-09 16:55:27,719 ERROR   COM7 # Check CRC32 @0x1dc000, len: 0x4000 fail.
+2026-12-09 16:55:27,719 INFO    COM7 # chunk crc verify fail @0x1dc000-0x1e0000, recover per 4K
+2026-12-09 16:55:28,553 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 29
+2026-12-09 16:55:28,956 ERROR   COM7 # Check CRC32 @0x1e0000, len: 0x4000 fail.
+2026-12-09 16:55:28,956 INFO    COM7 # chunk crc verify fail @0x1e0000-0x1e4000, recover per 4K
+2026-12-09 16:55:30,191 ERROR   COM7 # Check CRC32 @0x1e4000, len: 0x4000 fail.
+2026-12-09 16:55:30,191 INFO    COM7 # chunk crc verify fail @0x1e4000-0x1e8000, recover per 4K
+2026-12-09 16:55:31,438 ERROR   COM7 # Check CRC32 @0x1e8000, len: 0x4000 fail.
+2026-12-09 16:55:31,438 INFO    COM7 # chunk crc verify fail @0x1e8000-0x1ec000, recover per 4K
+2026-12-09 16:55:32,706 ERROR   COM7 # Check CRC32 @0x1ec000, len: 0x4000 fail.
+2026-12-09 16:55:32,707 INFO    COM7 # chunk crc verify fail @0x1ec000-0x1f0000, recover per 4K
+2026-12-09 16:55:33,965 ERROR   COM7 # Check CRC32 @0x1f0000, len: 0x4000 fail.
+2026-12-09 16:55:33,965 INFO    COM7 # chunk crc verify fail @0x1f0000-0x1f4000, recover per 4K
+2026-12-09 16:55:35,249 ERROR   COM7 # Check CRC32 @0x1f4000, len: 0x4000 fail.
+2026-12-09 16:55:35,249 INFO    COM7 # chunk crc verify fail @0x1f4000-0x1f8000, recover per 4K
+2026-12-09 16:55:36,510 ERROR   COM7 # Check CRC32 @0x1f8000, len: 0x4000 fail.
+2026-12-09 16:55:36,510 INFO    COM7 # chunk crc verify fail @0x1f8000-0x1fc000, recover per 4K
+2026-12-09 16:55:37,774 ERROR   COM7 # Check CRC32 @0x1fc000, len: 0x4000 fail.
+2026-12-09 16:55:37,774 INFO    COM7 # chunk crc verify fail @0x1fc000-0x200000, recover per 4K
+2026-12-09 16:55:39,017 ERROR   COM7 # Check CRC32 @0x200000, len: 0x4000 fail.
+2026-12-09 16:55:39,017 INFO    COM7 # chunk crc verify fail @0x200000-0x204000, recover per 4K
+2026-12-09 16:55:40,256 ERROR   COM7 # Check CRC32 @0x204000, len: 0x4000 fail.
+2026-12-09 16:55:40,256 INFO    COM7 # chunk crc verify fail @0x204000-0x208000, recover per 4K
+2026-12-09 16:55:41,098 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 31
+2026-12-09 16:55:41,498 ERROR   COM7 # Check CRC32 @0x208000, len: 0x4000 fail.
+2026-12-09 16:55:41,498 INFO    COM7 # chunk crc verify fail @0x208000-0x20c000, recover per 4K
+2026-12-09 16:55:42,764 ERROR   COM7 # Check CRC32 @0x20c000, len: 0x4000 fail.
+2026-12-09 16:55:42,764 INFO    COM7 # chunk crc verify fail @0x20c000-0x210000, recover per 4K
+2026-12-09 16:55:44,049 ERROR   COM7 # Check CRC32 @0x210000, len: 0x4000 fail.
+2026-12-09 16:55:44,049 INFO    COM7 # chunk crc verify fail @0x210000-0x214000, recover per 4K
+2026-12-09 16:55:45,316 ERROR   COM7 # Check CRC32 @0x214000, len: 0x4000 fail.
+2026-12-09 16:55:45,316 INFO    COM7 # chunk crc verify fail @0x214000-0x218000, recover per 4K
+2026-12-09 16:55:46,577 ERROR   COM7 # Check CRC32 @0x218000, len: 0x4000 fail.
+2026-12-09 16:55:46,577 INFO    COM7 # chunk crc verify fail @0x218000-0x21c000, recover per 4K
+2026-12-09 16:55:47,831 ERROR   COM7 # Check CRC32 @0x21c000, len: 0x4000 fail.
+2026-12-09 16:55:47,831 INFO    COM7 # chunk crc verify fail @0x21c000-0x220000, recover per 4K
+2026-12-09 16:55:49,090 ERROR   COM7 # Check CRC32 @0x220000, len: 0x4000 fail.
+2026-12-09 16:55:49,090 INFO    COM7 # chunk crc verify fail @0x220000-0x224000, recover per 4K
+2026-12-09 16:55:50,326 ERROR   COM7 # Check CRC32 @0x224000, len: 0x4000 fail.
+2026-12-09 16:55:50,326 INFO    COM7 # chunk crc verify fail @0x224000-0x228000, recover per 4K
+2026-12-09 16:55:51,563 ERROR   COM7 # Check CRC32 @0x228000, len: 0x4000 fail.
+2026-12-09 16:55:51,563 INFO    COM7 # chunk crc verify fail @0x228000-0x22c000, recover per 4K
+2026-12-09 16:55:52,832 ERROR   COM7 # Check CRC32 @0x22c000, len: 0x4000 fail.
+2026-12-09 16:55:52,832 INFO    COM7 # chunk crc verify fail @0x22c000-0x230000, recover per 4K
+2026-12-09 16:55:53,695 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 32
+2026-12-09 16:55:54,105 ERROR   COM7 # Check CRC32 @0x230000, len: 0x4000 fail.
+2026-12-09 16:55:54,106 INFO    COM7 # chunk crc verify fail @0x230000-0x234000, recover per 4K
+2026-12-09 16:55:55,368 ERROR   COM7 # Check CRC32 @0x234000, len: 0x4000 fail.
+2026-12-09 16:55:55,368 INFO    COM7 # chunk crc verify fail @0x234000-0x238000, recover per 4K
+2026-12-09 16:55:56,634 ERROR   COM7 # Check CRC32 @0x238000, len: 0x4000 fail.
+2026-12-09 16:55:56,635 INFO    COM7 # chunk crc verify fail @0x238000-0x23c000, recover per 4K
+2026-12-09 16:55:57,885 ERROR   COM7 # Check CRC32 @0x23c000, len: 0x4000 fail.
+2026-12-09 16:55:57,907 INFO    COM7 # chunk crc verify fail @0x23c000-0x240000, recover per 4K
+2026-12-09 16:55:59,138 ERROR   COM7 # Check CRC32 @0x240000, len: 0x4000 fail.
+2026-12-09 16:55:59,138 INFO    COM7 # chunk crc verify fail @0x240000-0x244000, recover per 4K
+2026-12-09 16:56:00,389 ERROR   COM7 # Check CRC32 @0x244000, len: 0x4000 fail.
+2026-12-09 16:56:00,389 INFO    COM7 # chunk crc verify fail @0x244000-0x248000, recover per 4K
+2026-12-09 16:56:01,631 ERROR   COM7 # Check CRC32 @0x248000, len: 0x4000 fail.
+2026-12-09 16:56:01,631 INFO    COM7 # chunk crc verify fail @0x248000-0x24c000, recover per 4K
+2026-12-09 16:56:02,902 ERROR   COM7 # Check CRC32 @0x24c000, len: 0x4000 fail.
+2026-12-09 16:56:02,902 INFO    COM7 # chunk crc verify fail @0x24c000-0x250000, recover per 4K
+2026-12-09 16:56:04,156 ERROR   COM7 # Check CRC32 @0x250000, len: 0x4000 fail.
+2026-12-09 16:56:04,156 INFO    COM7 # chunk crc verify fail @0x250000-0x254000, recover per 4K
+2026-12-09 16:56:05,429 ERROR   COM7 # Check CRC32 @0x254000, len: 0x4000 fail.
+2026-12-09 16:56:05,429 INFO    COM7 # chunk crc verify fail @0x254000-0x258000, recover per 4K
+2026-12-09 16:56:06,292 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 34
+2026-12-09 16:56:06,689 ERROR   COM7 # Check CRC32 @0x258000, len: 0x4000 fail.
+2026-12-09 16:56:06,689 INFO    COM7 # chunk crc verify fail @0x258000-0x25c000, recover per 4K
+2026-12-09 16:56:07,951 ERROR   COM7 # Check CRC32 @0x25c000, len: 0x4000 fail.
+2026-12-09 16:56:07,951 INFO    COM7 # chunk crc verify fail @0x25c000-0x260000, recover per 4K
+2026-12-09 16:56:09,181 ERROR   COM7 # Check CRC32 @0x260000, len: 0x4000 fail.
+2026-12-09 16:56:09,181 INFO    COM7 # chunk crc verify fail @0x260000-0x264000, recover per 4K
+2026-12-09 16:56:10,422 ERROR   COM7 # Check CRC32 @0x264000, len: 0x4000 fail.
+2026-12-09 16:56:10,422 INFO    COM7 # chunk crc verify fail @0x264000-0x268000, recover per 4K
+2026-12-09 16:56:11,668 ERROR   COM7 # Check CRC32 @0x268000, len: 0x4000 fail.
+2026-12-09 16:56:11,668 INFO    COM7 # chunk crc verify fail @0x268000-0x26c000, recover per 4K
+2026-12-09 16:56:12,931 ERROR   COM7 # Check CRC32 @0x26c000, len: 0x4000 fail.
+2026-12-09 16:56:12,931 INFO    COM7 # chunk crc verify fail @0x26c000-0x270000, recover per 4K
+2026-12-09 16:56:14,198 ERROR   COM7 # Check CRC32 @0x270000, len: 0x4000 fail.
+2026-12-09 16:56:14,198 INFO    COM7 # chunk crc verify fail @0x270000-0x274000, recover per 4K
+2026-12-09 16:56:15,452 ERROR   COM7 # Check CRC32 @0x274000, len: 0x4000 fail.
+2026-12-09 16:56:15,452 INFO    COM7 # chunk crc verify fail @0x274000-0x278000, recover per 4K
+2026-12-09 16:56:16,709 ERROR   COM7 # Check CRC32 @0x278000, len: 0x4000 fail.
+2026-12-09 16:56:16,709 INFO    COM7 # chunk crc verify fail @0x278000-0x27c000, recover per 4K
+2026-12-09 16:56:17,962 ERROR   COM7 # Check CRC32 @0x27c000, len: 0x4000 fail.
+2026-12-09 16:56:17,962 INFO    COM7 # chunk crc verify fail @0x27c000-0x280000, recover per 4K
+2026-12-09 16:56:18,798 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 36
+2026-12-09 16:56:19,201 ERROR   COM7 # Check CRC32 @0x280000, len: 0x4000 fail.
+2026-12-09 16:56:19,202 INFO    COM7 # chunk crc verify fail @0x280000-0x284000, recover per 4K
+2026-12-09 16:56:20,438 ERROR   COM7 # Check CRC32 @0x284000, len: 0x4000 fail.
+2026-12-09 16:56:20,438 INFO    COM7 # chunk crc verify fail @0x284000-0x288000, recover per 4K
+2026-12-09 16:56:21,681 ERROR   COM7 # Check CRC32 @0x288000, len: 0x4000 fail.
+2026-12-09 16:56:21,681 INFO    COM7 # chunk crc verify fail @0x288000-0x28c000, recover per 4K
+2026-12-09 16:56:22,949 ERROR   COM7 # Check CRC32 @0x28c000, len: 0x4000 fail.
+2026-12-09 16:56:22,949 INFO    COM7 # chunk crc verify fail @0x28c000-0x290000, recover per 4K
+2026-12-09 16:56:24,223 ERROR   COM7 # Check CRC32 @0x290000, len: 0x4000 fail.
+2026-12-09 16:56:24,223 INFO    COM7 # chunk crc verify fail @0x290000-0x294000, recover per 4K
+2026-12-09 16:56:25,491 ERROR   COM7 # Check CRC32 @0x294000, len: 0x4000 fail.
+2026-12-09 16:56:25,491 INFO    COM7 # chunk crc verify fail @0x294000-0x298000, recover per 4K
+2026-12-09 16:56:26,764 ERROR   COM7 # Check CRC32 @0x298000, len: 0x4000 fail.
+2026-12-09 16:56:26,764 INFO    COM7 # chunk crc verify fail @0x298000-0x29c000, recover per 4K
+2026-12-09 16:56:28,025 ERROR   COM7 # Check CRC32 @0x29c000, len: 0x4000 fail.
+2026-12-09 16:56:28,025 INFO    COM7 # chunk crc verify fail @0x29c000-0x2a0000, recover per 4K
+2026-12-09 16:56:29,265 ERROR   COM7 # Check CRC32 @0x2a0000, len: 0x4000 fail.
+2026-12-09 16:56:29,265 INFO    COM7 # chunk crc verify fail @0x2a0000-0x2a4000, recover per 4K
+2026-12-09 16:56:30,510 ERROR   COM7 # Check CRC32 @0x2a4000, len: 0x4000 fail.
+2026-12-09 16:56:30,510 INFO    COM7 # chunk crc verify fail @0x2a4000-0x2a8000, recover per 4K
+2026-12-09 16:56:31,348 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 37
+2026-12-09 16:56:31,751 ERROR   COM7 # Check CRC32 @0x2a8000, len: 0x4000 fail.
+2026-12-09 16:56:31,752 INFO    COM7 # chunk crc verify fail @0x2a8000-0x2ac000, recover per 4K
+2026-12-09 16:56:33,024 ERROR   COM7 # Check CRC32 @0x2ac000, len: 0x4000 fail.
+2026-12-09 16:56:33,024 INFO    COM7 # chunk crc verify fail @0x2ac000-0x2b0000, recover per 4K
+2026-12-09 16:56:34,302 ERROR   COM7 # Check CRC32 @0x2b0000, len: 0x4000 fail.
+2026-12-09 16:56:34,302 INFO    COM7 # chunk crc verify fail @0x2b0000-0x2b4000, recover per 4K
+2026-12-09 16:56:35,564 ERROR   COM7 # Check CRC32 @0x2b4000, len: 0x4000 fail.
+2026-12-09 16:56:35,564 INFO    COM7 # chunk crc verify fail @0x2b4000-0x2b8000, recover per 4K
+2026-12-09 16:56:36,833 ERROR   COM7 # Check CRC32 @0x2b8000, len: 0x4000 fail.
+2026-12-09 16:56:36,833 INFO    COM7 # chunk crc verify fail @0x2b8000-0x2bc000, recover per 4K
+2026-12-09 16:56:38,084 ERROR   COM7 # Check CRC32 @0x2bc000, len: 0x4000 fail.
+2026-12-09 16:56:38,084 INFO    COM7 # chunk crc verify fail @0x2bc000-0x2c0000, recover per 4K
+2026-12-09 16:56:39,327 ERROR   COM7 # Check CRC32 @0x2c0000, len: 0x4000 fail.
+2026-12-09 16:56:39,328 INFO    COM7 # chunk crc verify fail @0x2c0000-0x2c4000, recover per 4K
+2026-12-09 16:56:40,564 ERROR   COM7 # Check CRC32 @0x2c4000, len: 0x4000 fail.
+2026-12-09 16:56:40,564 INFO    COM7 # chunk crc verify fail @0x2c4000-0x2c8000, recover per 4K
+2026-12-09 16:56:41,803 ERROR   COM7 # Check CRC32 @0x2c8000, len: 0x4000 fail.
+2026-12-09 16:56:41,803 INFO    COM7 # chunk crc verify fail @0x2c8000-0x2cc000, recover per 4K
+2026-12-09 16:56:43,056 ERROR   COM7 # Check CRC32 @0x2cc000, len: 0x4000 fail.
+2026-12-09 16:56:43,056 INFO    COM7 # chunk crc verify fail @0x2cc000-0x2d0000, recover per 4K
+2026-12-09 16:56:43,923 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 39
+2026-12-09 16:56:44,338 ERROR   COM7 # Check CRC32 @0x2d0000, len: 0x4000 fail.
+2026-12-09 16:56:44,338 INFO    COM7 # chunk crc verify fail @0x2d0000-0x2d4000, recover per 4K
+2026-12-09 16:56:45,586 ERROR   COM7 # Check CRC32 @0x2d4000, len: 0x4000 fail.
+2026-12-09 16:56:45,617 INFO    COM7 # chunk crc verify fail @0x2d4000-0x2d8000, recover per 4K
+2026-12-09 16:56:46,883 ERROR   COM7 # Check CRC32 @0x2d8000, len: 0x4000 fail.
+2026-12-09 16:56:46,883 INFO    COM7 # chunk crc verify fail @0x2d8000-0x2dc000, recover per 4K
+2026-12-09 16:56:48,130 ERROR   COM7 # Check CRC32 @0x2dc000, len: 0x4000 fail.
+2026-12-09 16:56:48,131 INFO    COM7 # chunk crc verify fail @0x2dc000-0x2e0000, recover per 4K
+2026-12-09 16:56:49,368 ERROR   COM7 # Check CRC32 @0x2e0000, len: 0x4000 fail.
+2026-12-09 16:56:49,368 INFO    COM7 # chunk crc verify fail @0x2e0000-0x2e4000, recover per 4K
+2026-12-09 16:56:50,605 ERROR   COM7 # Check CRC32 @0x2e4000, len: 0x4000 fail.
+2026-12-09 16:56:50,605 INFO    COM7 # chunk crc verify fail @0x2e4000-0x2e8000, recover per 4K
+2026-12-09 16:56:51,851 ERROR   COM7 # Check CRC32 @0x2e8000, len: 0x4000 fail.
+2026-12-09 16:56:51,852 INFO    COM7 # chunk crc verify fail @0x2e8000-0x2ec000, recover per 4K
+2026-12-09 16:56:53,115 ERROR   COM7 # Check CRC32 @0x2ec000, len: 0x4000 fail.
+2026-12-09 16:56:53,115 INFO    COM7 # chunk crc verify fail @0x2ec000-0x2f0000, recover per 4K
+2026-12-09 16:56:54,369 ERROR   COM7 # Check CRC32 @0x2f0000, len: 0x4000 fail.
+2026-12-09 16:56:54,369 INFO    COM7 # chunk crc verify fail @0x2f0000-0x2f4000, recover per 4K
+2026-12-09 16:56:55,622 ERROR   COM7 # Check CRC32 @0x2f4000, len: 0x4000 fail.
+2026-12-09 16:56:55,622 INFO    COM7 # chunk crc verify fail @0x2f4000-0x2f8000, recover per 4K
+2026-12-09 16:56:56,483 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 40
+2026-12-09 16:56:56,918 ERROR   COM7 # Check CRC32 @0x2f8000, len: 0x4000 fail.
+2026-12-09 16:56:56,918 INFO    COM7 # chunk crc verify fail @0x2f8000-0x2fc000, recover per 4K
+2026-12-09 16:56:58,171 ERROR   COM7 # Check CRC32 @0x2fc000, len: 0x4000 fail.
+2026-12-09 16:56:58,171 INFO    COM7 # chunk crc verify fail @0x2fc000-0x300000, recover per 4K
+2026-12-09 16:56:59,403 ERROR   COM7 # Check CRC32 @0x300000, len: 0x4000 fail.
+2026-12-09 16:56:59,403 INFO    COM7 # chunk crc verify fail @0x300000-0x304000, recover per 4K
+2026-12-09 16:57:00,643 ERROR   COM7 # Check CRC32 @0x304000, len: 0x4000 fail.
+2026-12-09 16:57:00,644 INFO    COM7 # chunk crc verify fail @0x304000-0x308000, recover per 4K
+2026-12-09 16:57:01,883 ERROR   COM7 # Check CRC32 @0x308000, len: 0x4000 fail.
+2026-12-09 16:57:01,883 INFO    COM7 # chunk crc verify fail @0x308000-0x30c000, recover per 4K
+2026-12-09 16:57:03,152 ERROR   COM7 # Check CRC32 @0x30c000, len: 0x4000 fail.
+2026-12-09 16:57:03,152 INFO    COM7 # chunk crc verify fail @0x30c000-0x310000, recover per 4K
+2026-12-09 16:57:04,410 ERROR   COM7 # Check CRC32 @0x310000, len: 0x4000 fail.
+2026-12-09 16:57:04,410 INFO    COM7 # chunk crc verify fail @0x310000-0x314000, recover per 4K
+2026-12-09 16:57:05,671 ERROR   COM7 # Check CRC32 @0x314000, len: 0x4000 fail.
+2026-12-09 16:57:05,671 INFO    COM7 # chunk crc verify fail @0x314000-0x318000, recover per 4K
+2026-12-09 16:57:06,931 ERROR   COM7 # Check CRC32 @0x318000, len: 0x4000 fail.
+2026-12-09 16:57:06,931 INFO    COM7 # chunk crc verify fail @0x318000-0x31c000, recover per 4K
+2026-12-09 16:57:08,190 ERROR   COM7 # Check CRC32 @0x31c000, len: 0x4000 fail.
+2026-12-09 16:57:08,190 INFO    COM7 # chunk crc verify fail @0x31c000-0x320000, recover per 4K
+2026-12-09 16:57:09,022 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 42
+2026-12-09 16:57:09,426 ERROR   COM7 # Check CRC32 @0x320000, len: 0x4000 fail.
+2026-12-09 16:57:09,426 INFO    COM7 # chunk crc verify fail @0x320000-0x324000, recover per 4K
+2026-12-09 16:57:10,656 ERROR   COM7 # Check CRC32 @0x324000, len: 0x4000 fail.
+2026-12-09 16:57:10,656 INFO    COM7 # chunk crc verify fail @0x324000-0x328000, recover per 4K
+2026-12-09 16:57:11,897 ERROR   COM7 # Check CRC32 @0x328000, len: 0x4000 fail.
+2026-12-09 16:57:11,897 INFO    COM7 # chunk crc verify fail @0x328000-0x32c000, recover per 4K
+2026-12-09 16:57:13,165 ERROR   COM7 # Check CRC32 @0x32c000, len: 0x4000 fail.
+2026-12-09 16:57:13,165 INFO    COM7 # chunk crc verify fail @0x32c000-0x330000, recover per 4K
+2026-12-09 16:57:14,418 ERROR   COM7 # Check CRC32 @0x330000, len: 0x4000 fail.
+2026-12-09 16:57:14,418 INFO    COM7 # chunk crc verify fail @0x330000-0x334000, recover per 4K
+2026-12-09 16:57:15,674 ERROR   COM7 # Check CRC32 @0x334000, len: 0x4000 fail.
+2026-12-09 16:57:15,674 INFO    COM7 # chunk crc verify fail @0x334000-0x338000, recover per 4K
+2026-12-09 16:57:16,932 ERROR   COM7 # Check CRC32 @0x338000, len: 0x4000 fail.
+2026-12-09 16:57:16,932 INFO    COM7 # chunk crc verify fail @0x338000-0x33c000, recover per 4K
+2026-12-09 16:57:18,193 ERROR   COM7 # Check CRC32 @0x33c000, len: 0x4000 fail.
+2026-12-09 16:57:18,193 INFO    COM7 # chunk crc verify fail @0x33c000-0x340000, recover per 4K
+2026-12-09 16:57:19,429 ERROR   COM7 # Check CRC32 @0x340000, len: 0x4000 fail.
+2026-12-09 16:57:19,429 INFO    COM7 # chunk crc verify fail @0x340000-0x344000, recover per 4K
+2026-12-09 16:57:20,656 ERROR   COM7 # Check CRC32 @0x344000, len: 0x4000 fail.
+2026-12-09 16:57:20,656 INFO    COM7 # chunk crc verify fail @0x344000-0x348000, recover per 4K
+2026-12-09 16:57:21,501 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 43
+2026-12-09 16:57:21,905 ERROR   COM7 # Check CRC32 @0x348000, len: 0x4000 fail.
+2026-12-09 16:57:21,905 INFO    COM7 # chunk crc verify fail @0x348000-0x34c000, recover per 4K
+2026-12-09 16:57:23,164 ERROR   COM7 # Check CRC32 @0x34c000, len: 0x4000 fail.
+2026-12-09 16:57:23,164 INFO    COM7 # chunk crc verify fail @0x34c000-0x350000, recover per 4K
+2026-12-09 16:57:24,424 ERROR   COM7 # Check CRC32 @0x350000, len: 0x4000 fail.
+2026-12-09 16:57:24,424 INFO    COM7 # chunk crc verify fail @0x350000-0x354000, recover per 4K
+2026-12-09 16:57:25,689 ERROR   COM7 # Check CRC32 @0x354000, len: 0x4000 fail.
+2026-12-09 16:57:25,689 INFO    COM7 # chunk crc verify fail @0x354000-0x358000, recover per 4K
+2026-12-09 16:57:26,951 ERROR   COM7 # Check CRC32 @0x358000, len: 0x4000 fail.
+2026-12-09 16:57:26,951 INFO    COM7 # chunk crc verify fail @0x358000-0x35c000, recover per 4K
+2026-12-09 16:57:28,206 ERROR   COM7 # Check CRC32 @0x35c000, len: 0x4000 fail.
+2026-12-09 16:57:28,206 INFO    COM7 # chunk crc verify fail @0x35c000-0x360000, recover per 4K
+2026-12-09 16:57:29,443 ERROR   COM7 # Check CRC32 @0x360000, len: 0x4000 fail.
+2026-12-09 16:57:29,443 INFO    COM7 # chunk crc verify fail @0x360000-0x364000, recover per 4K
+2026-12-09 16:57:30,685 ERROR   COM7 # Check CRC32 @0x364000, len: 0x4000 fail.
+2026-12-09 16:57:30,685 INFO    COM7 # chunk crc verify fail @0x364000-0x368000, recover per 4K
+2026-12-09 16:57:31,922 ERROR   COM7 # Check CRC32 @0x368000, len: 0x4000 fail.
+2026-12-09 16:57:31,955 INFO    COM7 # chunk crc verify fail @0x368000-0x36c000, recover per 4K
+2026-12-09 16:57:33,232 ERROR   COM7 # Check CRC32 @0x36c000, len: 0x4000 fail.
+2026-12-09 16:57:33,232 INFO    COM7 # chunk crc verify fail @0x36c000-0x370000, recover per 4K
+2026-12-09 16:57:34,101 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 45
+2026-12-09 16:57:34,505 ERROR   COM7 # Check CRC32 @0x370000, len: 0x4000 fail.
+2026-12-09 16:57:34,505 INFO    COM7 # chunk crc verify fail @0x370000-0x374000, recover per 4K
+2026-12-09 16:57:35,764 ERROR   COM7 # Check CRC32 @0x374000, len: 0x4000 fail.
+2026-12-09 16:57:35,764 INFO    COM7 # chunk crc verify fail @0x374000-0x378000, recover per 4K
+2026-12-09 16:57:37,039 ERROR   COM7 # Check CRC32 @0x378000, len: 0x4000 fail.
+2026-12-09 16:57:37,039 INFO    COM7 # chunk crc verify fail @0x378000-0x37c000, recover per 4K
+2026-12-09 16:57:38,300 ERROR   COM7 # Check CRC32 @0x37c000, len: 0x4000 fail.
+2026-12-09 16:57:38,300 INFO    COM7 # chunk crc verify fail @0x37c000-0x380000, recover per 4K
+2026-12-09 16:57:39,543 ERROR   COM7 # Check CRC32 @0x380000, len: 0x4000 fail.
+2026-12-09 16:57:39,543 INFO    COM7 # chunk crc verify fail @0x380000-0x384000, recover per 4K
+2026-12-09 16:57:40,779 ERROR   COM7 # Check CRC32 @0x384000, len: 0x4000 fail.
+2026-12-09 16:57:40,779 INFO    COM7 # chunk crc verify fail @0x384000-0x388000, recover per 4K
+2026-12-09 16:57:42,022 ERROR   COM7 # Check CRC32 @0x388000, len: 0x4000 fail.
+2026-12-09 16:57:42,022 INFO    COM7 # chunk crc verify fail @0x388000-0x38c000, recover per 4K
+2026-12-09 16:57:43,290 ERROR   COM7 # Check CRC32 @0x38c000, len: 0x4000 fail.
+2026-12-09 16:57:43,290 INFO    COM7 # chunk crc verify fail @0x38c000-0x390000, recover per 4K
+2026-12-09 16:57:44,562 ERROR   COM7 # Check CRC32 @0x390000, len: 0x4000 fail.
+2026-12-09 16:57:44,562 INFO    COM7 # chunk crc verify fail @0x390000-0x394000, recover per 4K
+2026-12-09 16:57:45,824 ERROR   COM7 # Check CRC32 @0x394000, len: 0x4000 fail.
+2026-12-09 16:57:45,824 INFO    COM7 # chunk crc verify fail @0x394000-0x398000, recover per 4K
+2026-12-09 16:57:46,689 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 46
+2026-12-09 16:57:47,095 ERROR   COM7 # Check CRC32 @0x398000, len: 0x4000 fail.
+2026-12-09 16:57:47,095 INFO    COM7 # chunk crc verify fail @0x398000-0x39c000, recover per 4K
+2026-12-09 16:57:48,360 ERROR   COM7 # Check CRC32 @0x39c000, len: 0x4000 fail.
+2026-12-09 16:57:48,360 INFO    COM7 # chunk crc verify fail @0x39c000-0x3a0000, recover per 4K
+2026-12-09 16:57:49,601 ERROR   COM7 # Check CRC32 @0x3a0000, len: 0x4000 fail.
+2026-12-09 16:57:49,601 INFO    COM7 # chunk crc verify fail @0x3a0000-0x3a4000, recover per 4K
+2026-12-09 16:57:50,831 ERROR   COM7 # Check CRC32 @0x3a4000, len: 0x4000 fail.
+2026-12-09 16:57:50,831 INFO    COM7 # chunk crc verify fail @0x3a4000-0x3a8000, recover per 4K
+2026-12-09 16:57:52,089 ERROR   COM7 # Check CRC32 @0x3a8000, len: 0x4000 fail.
+2026-12-09 16:57:52,089 INFO    COM7 # chunk crc verify fail @0x3a8000-0x3ac000, recover per 4K
+2026-12-09 16:57:53,356 ERROR   COM7 # Check CRC32 @0x3ac000, len: 0x4000 fail.
+2026-12-09 16:57:53,356 INFO    COM7 # chunk crc verify fail @0x3ac000-0x3b0000, recover per 4K
+2026-12-09 16:57:54,618 ERROR   COM7 # Check CRC32 @0x3b0000, len: 0x4000 fail.
+2026-12-09 16:57:54,618 INFO    COM7 # chunk crc verify fail @0x3b0000-0x3b4000, recover per 4K
+2026-12-09 16:57:55,888 ERROR   COM7 # Check CRC32 @0x3b4000, len: 0x4000 fail.
+2026-12-09 16:57:55,888 INFO    COM7 # chunk crc verify fail @0x3b4000-0x3b8000, recover per 4K
+2026-12-09 16:57:57,157 ERROR   COM7 # Check CRC32 @0x3b8000, len: 0x4000 fail.
+2026-12-09 16:57:57,157 INFO    COM7 # chunk crc verify fail @0x3b8000-0x3bc000, recover per 4K
+2026-12-09 16:57:58,406 ERROR   COM7 # Check CRC32 @0x3bc000, len: 0x4000 fail.
+2026-12-09 16:57:58,406 INFO    COM7 # chunk crc verify fail @0x3bc000-0x3c0000, recover per 4K
+2026-12-09 16:57:59,256 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 48
+2026-12-09 16:57:59,659 ERROR   COM7 # Check CRC32 @0x3c0000, len: 0x4000 fail.
+2026-12-09 16:57:59,659 INFO    COM7 # chunk crc verify fail @0x3c0000-0x3c4000, recover per 4K
+2026-12-09 16:58:00,899 ERROR   COM7 # Check CRC32 @0x3c4000, len: 0x4000 fail.
+2026-12-09 16:58:00,899 INFO    COM7 # chunk crc verify fail @0x3c4000-0x3c8000, recover per 4K
+2026-12-09 16:58:02,158 ERROR   COM7 # Check CRC32 @0x3c8000, len: 0x4000 fail.
+2026-12-09 16:58:02,158 INFO    COM7 # chunk crc verify fail @0x3c8000-0x3cc000, recover per 4K
+2026-12-09 16:58:03,423 ERROR   COM7 # Check CRC32 @0x3cc000, len: 0x4000 fail.
+2026-12-09 16:58:03,423 INFO    COM7 # chunk crc verify fail @0x3cc000-0x3d0000, recover per 4K
+2026-12-09 16:58:04,691 ERROR   COM7 # Check CRC32 @0x3d0000, len: 0x4000 fail.
+2026-12-09 16:58:04,691 INFO    COM7 # chunk crc verify fail @0x3d0000-0x3d4000, recover per 4K
+2026-12-09 16:58:05,952 ERROR   COM7 # Check CRC32 @0x3d4000, len: 0x4000 fail.
+2026-12-09 16:58:05,952 INFO    COM7 # chunk crc verify fail @0x3d4000-0x3d8000, recover per 4K
+2026-12-09 16:58:07,222 ERROR   COM7 # Check CRC32 @0x3d8000, len: 0x4000 fail.
+2026-12-09 16:58:07,222 INFO    COM7 # chunk crc verify fail @0x3d8000-0x3dc000, recover per 4K
+2026-12-09 16:58:08,485 ERROR   COM7 # Check CRC32 @0x3dc000, len: 0x4000 fail.
+2026-12-09 16:58:08,485 INFO    COM7 # chunk crc verify fail @0x3dc000-0x3e0000, recover per 4K
+2026-12-09 16:58:09,727 ERROR   COM7 # Check CRC32 @0x3e0000, len: 0x4000 fail.
+2026-12-09 16:58:09,727 INFO    COM7 # chunk crc verify fail @0x3e0000-0x3e4000, recover per 4K
+2026-12-09 16:58:10,963 ERROR   COM7 # Check CRC32 @0x3e4000, len: 0x4000 fail.
+2026-12-09 16:58:10,963 INFO    COM7 # chunk crc verify fail @0x3e4000-0x3e8000, recover per 4K
+2026-12-09 16:58:11,796 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 50
+2026-12-09 16:58:12,201 ERROR   COM7 # Check CRC32 @0x3e8000, len: 0x4000 fail.
+2026-12-09 16:58:12,201 INFO    COM7 # chunk crc verify fail @0x3e8000-0x3ec000, recover per 4K
+2026-12-09 16:58:13,472 ERROR   COM7 # Check CRC32 @0x3ec000, len: 0x4000 fail.
+2026-12-09 16:58:13,472 INFO    COM7 # chunk crc verify fail @0x3ec000-0x3f0000, recover per 4K
+2026-12-09 16:58:14,738 ERROR   COM7 # Check CRC32 @0x3f0000, len: 0x4000 fail.
+2026-12-09 16:58:14,738 INFO    COM7 # chunk crc verify fail @0x3f0000-0x3f4000, recover per 4K
+2026-12-09 16:58:16,014 ERROR   COM7 # Check CRC32 @0x3f4000, len: 0x4000 fail.
+2026-12-09 16:58:16,014 INFO    COM7 # chunk crc verify fail @0x3f4000-0x3f8000, recover per 4K
+2026-12-09 16:58:17,271 ERROR   COM7 # Check CRC32 @0x3f8000, len: 0x4000 fail.
+2026-12-09 16:58:17,271 INFO    COM7 # chunk crc verify fail @0x3f8000-0x3fc000, recover per 4K
+2026-12-09 16:58:18,525 ERROR   COM7 # Check CRC32 @0x3fc000, len: 0x4000 fail.
+2026-12-09 16:58:18,528 INFO    COM7 # chunk crc verify fail @0x3fc000-0x400000, recover per 4K
+2026-12-09 16:58:19,756 ERROR   COM7 # Check CRC32 @0x400000, len: 0x4000 fail.
+2026-12-09 16:58:19,756 INFO    COM7 # chunk crc verify fail @0x400000-0x404000, recover per 4K
+2026-12-09 16:58:20,950 ERROR   COM7 # Check CRC32 @0x404000, len: 0x4000 fail.
+2026-12-09 16:58:20,950 INFO    COM7 # chunk crc verify fail @0x404000-0x408000, recover per 4K
+2026-12-09 16:58:22,139 ERROR   COM7 # Check CRC32 @0x408000, len: 0x4000 fail.
+2026-12-09 16:58:22,139 INFO    COM7 # chunk crc verify fail @0x408000-0x40c000, recover per 4K
+2026-12-09 16:58:23,352 ERROR   COM7 # Check CRC32 @0x40c000, len: 0x4000 fail.
+2026-12-09 16:58:23,352 INFO    COM7 # chunk crc verify fail @0x40c000-0x410000, recover per 4K
+2026-12-09 16:58:24,172 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 51
+2026-12-09 16:58:24,575 ERROR   COM7 # Check CRC32 @0x410000, len: 0x4000 fail.
+2026-12-09 16:58:24,576 INFO    COM7 # chunk crc verify fail @0x410000-0x414000, recover per 4K
+2026-12-09 16:58:25,789 ERROR   COM7 # Check CRC32 @0x414000, len: 0x4000 fail.
+2026-12-09 16:58:25,789 INFO    COM7 # chunk crc verify fail @0x414000-0x418000, recover per 4K
+2026-12-09 16:58:27,016 ERROR   COM7 # Check CRC32 @0x418000, len: 0x4000 fail.
+2026-12-09 16:58:27,016 INFO    COM7 # chunk crc verify fail @0x418000-0x41c000, recover per 4K
+2026-12-09 16:58:28,216 ERROR   COM7 # Check CRC32 @0x41c000, len: 0x4000 fail.
+2026-12-09 16:58:28,216 INFO    COM7 # chunk crc verify fail @0x41c000-0x420000, recover per 4K
+2026-12-09 16:58:29,406 ERROR   COM7 # Check CRC32 @0x420000, len: 0x4000 fail.
+2026-12-09 16:58:29,407 INFO    COM7 # chunk crc verify fail @0x420000-0x424000, recover per 4K
+2026-12-09 16:58:30,600 ERROR   COM7 # Check CRC32 @0x424000, len: 0x4000 fail.
+2026-12-09 16:58:30,600 INFO    COM7 # chunk crc verify fail @0x424000-0x428000, recover per 4K
+2026-12-09 16:58:31,797 ERROR   COM7 # Check CRC32 @0x428000, len: 0x4000 fail.
+2026-12-09 16:58:31,797 INFO    COM7 # chunk crc verify fail @0x428000-0x42c000, recover per 4K
+2026-12-09 16:58:33,014 ERROR   COM7 # Check CRC32 @0x42c000, len: 0x4000 fail.
+2026-12-09 16:58:33,014 INFO    COM7 # chunk crc verify fail @0x42c000-0x430000, recover per 4K
+2026-12-09 16:58:34,228 ERROR   COM7 # Check CRC32 @0x430000, len: 0x4000 fail.
+2026-12-09 16:58:34,228 INFO    COM7 # chunk crc verify fail @0x430000-0x434000, recover per 4K
+2026-12-09 16:58:35,447 ERROR   COM7 # Check CRC32 @0x434000, len: 0x4000 fail.
+2026-12-09 16:58:35,447 INFO    COM7 # chunk crc verify fail @0x434000-0x438000, recover per 4K
+2026-12-09 16:58:36,257 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 53
+2026-12-09 16:58:36,655 ERROR   COM7 # Check CRC32 @0x438000, len: 0x4000 fail.
+2026-12-09 16:58:36,655 INFO    COM7 # chunk crc verify fail @0x438000-0x43c000, recover per 4K
+2026-12-09 16:58:37,876 ERROR   COM7 # Check CRC32 @0x43c000, len: 0x4000 fail.
+2026-12-09 16:58:37,876 INFO    COM7 # chunk crc verify fail @0x43c000-0x440000, recover per 4K
+2026-12-09 16:58:39,066 ERROR   COM7 # Check CRC32 @0x440000, len: 0x4000 fail.
+2026-12-09 16:58:39,066 INFO    COM7 # chunk crc verify fail @0x440000-0x444000, recover per 4K
+2026-12-09 16:58:40,252 ERROR   COM7 # Check CRC32 @0x444000, len: 0x4000 fail.
+2026-12-09 16:58:40,252 INFO    COM7 # chunk crc verify fail @0x444000-0x448000, recover per 4K
+2026-12-09 16:58:41,451 ERROR   COM7 # Check CRC32 @0x448000, len: 0x4000 fail.
+2026-12-09 16:58:41,483 INFO    COM7 # chunk crc verify fail @0x448000-0x44c000, recover per 4K
+2026-12-09 16:58:42,699 ERROR   COM7 # Check CRC32 @0x44c000, len: 0x4000 fail.
+2026-12-09 16:58:42,699 INFO    COM7 # chunk crc verify fail @0x44c000-0x450000, recover per 4K
+2026-12-09 16:58:43,917 ERROR   COM7 # Check CRC32 @0x450000, len: 0x4000 fail.
+2026-12-09 16:58:43,917 INFO    COM7 # chunk crc verify fail @0x450000-0x454000, recover per 4K
+2026-12-09 16:58:45,134 ERROR   COM7 # Check CRC32 @0x454000, len: 0x4000 fail.
+2026-12-09 16:58:45,134 INFO    COM7 # chunk crc verify fail @0x454000-0x458000, recover per 4K
+2026-12-09 16:58:46,350 ERROR   COM7 # Check CRC32 @0x458000, len: 0x4000 fail.
+2026-12-09 16:58:46,350 INFO    COM7 # chunk crc verify fail @0x458000-0x45c000, recover per 4K
+2026-12-09 16:58:47,559 ERROR   COM7 # Check CRC32 @0x45c000, len: 0x4000 fail.
+2026-12-09 16:58:47,560 INFO    COM7 # chunk crc verify fail @0x45c000-0x460000, recover per 4K
+2026-12-09 16:58:48,334 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 54
+2026-12-09 16:58:48,743 ERROR   COM7 # Check CRC32 @0x460000, len: 0x4000 fail.
+2026-12-09 16:58:48,743 INFO    COM7 # chunk crc verify fail @0x460000-0x464000, recover per 4K
+2026-12-09 16:58:49,941 ERROR   COM7 # Check CRC32 @0x464000, len: 0x4000 fail.
+2026-12-09 16:58:49,941 INFO    COM7 # chunk crc verify fail @0x464000-0x468000, recover per 4K
+2026-12-09 16:58:51,131 ERROR   COM7 # Check CRC32 @0x468000, len: 0x4000 fail.
+2026-12-09 16:58:51,131 INFO    COM7 # chunk crc verify fail @0x468000-0x46c000, recover per 4K
+2026-12-09 16:58:52,322 ERROR   COM7 # Check CRC32 @0x46c000, len: 0x4000 fail.
+2026-12-09 16:58:52,322 INFO    COM7 # chunk crc verify fail @0x46c000-0x470000, recover per 4K
+2026-12-09 16:58:53,543 ERROR   COM7 # Check CRC32 @0x470000, len: 0x4000 fail.
+2026-12-09 16:58:53,543 INFO    COM7 # chunk crc verify fail @0x470000-0x474000, recover per 4K
+2026-12-09 16:58:54,753 ERROR   COM7 # Check CRC32 @0x474000, len: 0x4000 fail.
+2026-12-09 16:58:54,753 INFO    COM7 # chunk crc verify fail @0x474000-0x478000, recover per 4K
+2026-12-09 16:58:55,968 ERROR   COM7 # Check CRC32 @0x478000, len: 0x4000 fail.
+2026-12-09 16:58:55,968 INFO    COM7 # chunk crc verify fail @0x478000-0x47c000, recover per 4K
+2026-12-09 16:58:57,164 ERROR   COM7 # Check CRC32 @0x47c000, len: 0x4000 fail.
+2026-12-09 16:58:57,164 INFO    COM7 # chunk crc verify fail @0x47c000-0x480000, recover per 4K
+2026-12-09 16:58:58,349 ERROR   COM7 # Check CRC32 @0x480000, len: 0x4000 fail.
+2026-12-09 16:58:58,349 INFO    COM7 # chunk crc verify fail @0x480000-0x484000, recover per 4K
+2026-12-09 16:58:59,530 ERROR   COM7 # Check CRC32 @0x484000, len: 0x4000 fail.
+2026-12-09 16:58:59,530 INFO    COM7 # chunk crc verify fail @0x484000-0x488000, recover per 4K
+2026-12-09 16:59:00,342 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 56
+2026-12-09 16:59:00,743 ERROR   COM7 # Check CRC32 @0x488000, len: 0x4000 fail.
+2026-12-09 16:59:00,743 INFO    COM7 # chunk crc verify fail @0x488000-0x48c000, recover per 4K
+2026-12-09 16:59:01,969 ERROR   COM7 # Check CRC32 @0x48c000, len: 0x4000 fail.
+2026-12-09 16:59:01,969 INFO    COM7 # chunk crc verify fail @0x48c000-0x490000, recover per 4K
+2026-12-09 16:59:03,184 ERROR   COM7 # Check CRC32 @0x490000, len: 0x4000 fail.
+2026-12-09 16:59:03,184 INFO    COM7 # chunk crc verify fail @0x490000-0x494000, recover per 4K
+2026-12-09 16:59:04,395 ERROR   COM7 # Check CRC32 @0x494000, len: 0x4000 fail.
+2026-12-09 16:59:04,395 INFO    COM7 # chunk crc verify fail @0x494000-0x498000, recover per 4K
+2026-12-09 16:59:05,604 ERROR   COM7 # Check CRC32 @0x498000, len: 0x4000 fail.
+2026-12-09 16:59:05,604 INFO    COM7 # chunk crc verify fail @0x498000-0x49c000, recover per 4K
+2026-12-09 16:59:06,812 ERROR   COM7 # Check CRC32 @0x49c000, len: 0x4000 fail.
+2026-12-09 16:59:06,812 INFO    COM7 # chunk crc verify fail @0x49c000-0x4a0000, recover per 4K
+2026-12-09 16:59:07,984 ERROR   COM7 # Check CRC32 @0x4a0000, len: 0x4000 fail.
+2026-12-09 16:59:07,986 INFO    COM7 # chunk crc verify fail @0x4a0000-0x4a4000, recover per 4K
+2026-12-09 16:59:09,163 ERROR   COM7 # Check CRC32 @0x4a4000, len: 0x4000 fail.
+2026-12-09 16:59:09,163 INFO    COM7 # chunk crc verify fail @0x4a4000-0x4a8000, recover per 4K
+2026-12-09 16:59:10,361 ERROR   COM7 # Check CRC32 @0x4a8000, len: 0x4000 fail.
+2026-12-09 16:59:10,361 INFO    COM7 # chunk crc verify fail @0x4a8000-0x4ac000, recover per 4K
+2026-12-09 16:59:11,576 ERROR   COM7 # Check CRC32 @0x4ac000, len: 0x4000 fail.
+2026-12-09 16:59:11,576 INFO    COM7 # chunk crc verify fail @0x4ac000-0x4b0000, recover per 4K
+2026-12-09 16:59:12,389 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 57
+2026-12-09 16:59:12,794 ERROR   COM7 # Check CRC32 @0x4b0000, len: 0x4000 fail.
+2026-12-09 16:59:12,824 INFO    COM7 # chunk crc verify fail @0x4b0000-0x4b4000, recover per 4K
+2026-12-09 16:59:14,035 ERROR   COM7 # Check CRC32 @0x4b4000, len: 0x4000 fail.
+2026-12-09 16:59:14,035 INFO    COM7 # chunk crc verify fail @0x4b4000-0x4b8000, recover per 4K
+2026-12-09 16:59:15,249 ERROR   COM7 # Check CRC32 @0x4b8000, len: 0x4000 fail.
+2026-12-09 16:59:15,249 INFO    COM7 # chunk crc verify fail @0x4b8000-0x4bc000, recover per 4K
+2026-12-09 16:59:16,447 ERROR   COM7 # Check CRC32 @0x4bc000, len: 0x4000 fail.
+2026-12-09 16:59:16,451 INFO    COM7 # chunk crc verify fail @0x4bc000-0x4c0000, recover per 4K
+2026-12-09 16:59:17,628 ERROR   COM7 # Check CRC32 @0x4c0000, len: 0x4000 fail.
+2026-12-09 16:59:17,628 INFO    COM7 # chunk crc verify fail @0x4c0000-0x4c4000, recover per 4K
+2026-12-09 16:59:20,438 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 59
+2026-12-09 16:59:24,471 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 61
+2026-12-09 16:59:28,507 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 62
+2026-12-09 16:59:32,539 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 64
+2026-12-09 16:59:36,576 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 65
+2026-12-09 16:59:40,614 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 67
+2026-12-09 16:59:44,651 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 68
+2026-12-09 16:59:48,688 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 70
+2026-12-09 16:59:52,722 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 71
+2026-12-09 16:59:56,755 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 73
+2026-12-09 17:00:00,790 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 75
+2026-12-09 17:00:04,816 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 76
+2026-12-09 17:00:05,995 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 78
+2026-12-09 17:00:06,717 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 79
+2026-12-09 17:00:07,055 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 81
+2026-12-09 17:00:07,422 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 82
+2026-12-09 17:00:07,776 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 84
+2026-12-09 17:00:08,122 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 86
+2026-12-09 17:00:08,481 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 87
+2026-12-09 17:00:08,834 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 89
+2026-12-09 17:00:09,188 WARNING COM7 # DEVICE: BK, Status: Writing Flash, Progress: 90
+2026-12-09 17:00:09,713 WARNING COM7 # Write flash done.
+2026-12-09 17:00:09,713 INFO    COM7 # protect flash...
+2026-12-09 17:00:09,751 INFO    COM7 # protect flash OK.
+2026-12-09 17:00:09,751 WARNING COM7 # DEVICE: BK, Status: Downloading, Progress: 96
+2026-12-09 17:00:09,751 WARNING COM7 # DEVICE: BK, Status: Downloading, Progress: 100
+2026-12-09 17:00:09,751 INFO    COM7 # do reboot from bootrom.
+2026-12-09 17:00:09,751 WARNING COM7 # Download complete, all pass.
+2026-12-09 17:00:09,751 WARNING COM7 # done.
+2026-12-09 17:00:09,751 INFO    COM7 # Elapse time: 434.486799 seconds.
+

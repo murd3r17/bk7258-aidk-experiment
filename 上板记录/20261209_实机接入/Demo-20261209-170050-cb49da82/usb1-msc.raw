@@ -1,0 +1,15 @@
+
+nsh> [K[26/07/26 00:05:23.527156] [CPU0] [110] [  INFO] [ap] BKVOICE KWS windows=34 scores=890/109/0 max_wake=0 features=318/643 clipped=0
+uname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [Kusbmode msc
+usbmode: exporting /dev/mmcsd0; keep it unmounted on AP while MSC is active
+mode=msc
+nsh> [K[26/07/26 00:05:26.932188] [CPU0] [10] [  INFO] [ap] BK7258 USBMSC: ready blockdev=/dev/mmcsd0 sectors=247808 size=512
+[26/07/26 00:05:26.932563] [CPU0] [10] [  INFO] [ap] BK7258 USBMODE: cdc -> msc
+[26/07/26 00:05:26.937063] [CPU0] [110] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=24/155 
+usbmode status
+mode=msc blockdev=/dev/mmcsd0
+nsh> [K

@@ -1,0 +1,61 @@
+
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Khelp
+help usage:  help [-v] [<cmd>]
+
+    .             dd            hexdump       pwd           true          
+    [             df            kill          reboot        truncate      
+    ?             dmesg         pkill         resetcause    uname         
+    alias         echo          ls            rm            umount        
+    unalias       env           mkdir         rmdir         unset         
+    basename      exec          mkrd          rpmsg         uptime        
+    break         exit          mount         rptun         usleep        
+    cat           expr          mv            set           watch         
+    cd            false         pidof         sleep         xd            
+    cp            fdinfo        pmconfig      source        wait          
+    cmp           free          printf        test          
+    dirname       help          ps            time          
+
+Builtin Apps:
+    bkhaptic      bkmotion      usbmode       bkidentity    nsh           
+    bkkeys        bknfc         reset         bkprov        sh            
+    bkdisplay     bkvision      apctl         bkdata        setlogmask    
+    bkhealth      bkota         bkwifi        bkfactory     
+nsh> [Kls /dev
+/dev:
+ buttons
+ console
+ log
+ mtdblock0
+ note/
+ notectl
+ null
+ ram0
+ rpmsg/
+ rptun/
+ ttyS0
+ watchdog0
+ zero
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [K[26/07/26 01:04:33.252844] [CPU0] [237] [  INFO] [ap] BKVOICE KWS windows=34 scores=917/82/0 max_wake=0 features=322/678 clipped=0
+bkota status 21f939a016e647f9
+bkota-status-begin request=21f939a016e647f9 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=35209
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3310916462 error=1023018157 hfsr=c5c5aaed cfsr=6fcdeaaa pc=c7d29bfc lr=bb539121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=35219 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=14892/35209
+manager state=7 phase=0 image=0 operation=0 progress=0/0 error=-2
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=3872440 sample=240 sequence=14895 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=21f939a016e647f9 generation=1
+nsh> [Kbkvision check-record 28012eb5 00000004
+[26/07/26 01:04:35.766531] [CPU0] [237] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=19/360 
+BKVISION CHECK bytes=424072 header_frames=17 fnv1a=36f1dccf width=640 height=480 file=/recordings/video-28012eb5-00000004.avi mount=read-only
+nsh> [K[26/07/26 01:04:37.610813] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=poll result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 01:04:37.611344] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_begin result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 01:04:37.620750] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_end result=0 window=0 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000

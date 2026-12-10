@@ -1,0 +1,206 @@
+
+nsh> [K[26/07/26 00:03:01.911500] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+uname -a
+NuttX 0.0.0 892be7ba-dirty arm aidk_ai_toy
+nsh> [K[26/07/26 00:03:02.638875] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:02.676813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:02.710907] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:02.911250] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status bd600d2f553b4017
+bkota-status-begin request=bd600d2f553b4017 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+5 counter=5
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=1662
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3508401006 error=1023020204 hfsr=c5c5baed cfsr=67c9eeaa pc=c3d29bfc lr=bb539121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=1668 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=676/1663
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000011f age=20/20/0 healthy=181700 sample=10 sequence=678 faults=0 recoveries=0
+trial state=4 slot=0 version=0.7.0+5 counter=5 generation=1 sample=62 elapsed=18650 stable=10170 confirm=164260 worker=164260/164000 error=0
+bkota-status-end request=bd600d2f553b4017 generation=1
+nsh> [K[26/07/26 00:03:03.639344] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:03.675469] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:03.706500] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:03.901282] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:04.653688] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:04.685375] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:04.721188] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:04.921657] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkvision record-av 4
+[26/07/26 00:03:05.551063] [CPU0] [50] [  INFO] [ap] [hal] 
+[26/07/26 00:03:05.551407] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:03:05.621219] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:05.621594] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:05.621844] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:05.810657] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:06.107282] [CPU0] [50] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:03:06.118469] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:03:06.131344] [CPU0] [161] [  INFO] [ap] Pending command: link 0x2234369 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:03:06.133719] [CPU0] [50] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:03:06.150782] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:03:06.151094] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:03:06.151375] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:03:06.190032] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:03:06.193813] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:03:06.194344] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x2234369 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:03:06.204188] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60790480 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:03:06.621032] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:06.621469] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:06.621719] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:06.850657] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:07.620938] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:07.621375] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:07.621625] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:07.860938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:08.630750] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:08.631188] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:08.631469] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:08.861782] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:09.631594] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:09.632032] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:09.632282] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:09.861250] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:10.297969] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:03:10.299219] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60790480 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:03:10.300032] [CPU0] [161] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:03:10.313094] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:03:10.314063] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:03:10.315313] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:03:10.317219] [CPU0] [50] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,65920) count=65920 rms=1641 peak=32767 dc=117 clipped_permyriad=20 max_receive_interval_ms=25 stream_error=0 hardware_drop=unknown
+[26/07/26 00:03:10.318157] [CPU0] [50] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:03:10.332563] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:03:10.641875] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:10.643000] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:10.643375] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:10.880938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION RECORD_AV frames=33 elapsed_ms=4150 bytes=859172 width=640 height=480 video=/recordings/video-28012e04-00000006.avi audio=/recordings/audio-28012e04-00000006.wav
+nsh> [K[26/07/26 00:03:11.403782] [CPU0] [50] [  INFO] [ap] BKVISION RECORD session=28012e04 sequence=00000006 frames=33 timed_frames=33 first_us=186221063 last_us=189312157 span_us=3091094 gap_count=32 max_gap_us=240031 seq_missing=0 seq_repeats=1 seq_backwards=3 timestamp_errors=0
+[26/07/26 00:03:11.404532] [CPU0] [50] [NOTICE] [ap] BKVISION AV session=28012e04 sequence=00000006 samples=65920 rate=16000 first_batch=320 audio_first_delivery_us=186218032 audio_last_delivery_us=190286032 video_first_us=186221063 video_last_us=189312157
+[26/07/26 00:03:11.672125] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:11.704375] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:11.739750] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:11.941219] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:12.669657] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:12.706907] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:12.741250] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:12.941344] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:13.670532] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:13.704688] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:13.740938] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:13.941375] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:14.668250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:14.705625] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:14.741688] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:14.951438] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:15.678844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:15.715063] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+bkvision check-record 28012e04 00000006
+[26/07/26 00:03:15.746313] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:15.970750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:16.670782] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:16.671313] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:16.671657] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:16.900782] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=859172 header_frames=33 fnv1a=1cce68fe width=640 height=480 file=/recordings/video-28012e04-00000006.avi mount=read-only
+nsh> [K[26/07/26 00:03:17.723094] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:17.756782] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:17.788313] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:17.990719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:18.733563] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:18.765407] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:18.797625] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:19.000813] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:19.729469] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:19.765469] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:19.798063] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:20.000719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkvision record-av 3
+[26/07/26 00:03:20.711188] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:20.711625] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:20.711844] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:20.732313] [CPU0] [50] [  INFO] [ap] [hal] 
+[26/07/26 00:03:20.732625] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:03:20.912063] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:21.259844] [CPU0] [50] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:03:21.271125] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:03:21.282782] [CPU0] [167] [  INFO] [ap] Pending command: link 0x2234369 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:03:21.284938] [CPU0] [50] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:03:21.300469] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:03:21.300782] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:03:21.301063] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:03:21.340063] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:03:21.343969] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:03:21.344375] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x2234369 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:03:21.354532] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x6080a560 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:03:21.710938] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:21.711375] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:21.711657] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:21.940969] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:22.731782] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:22.732219] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:22.732469] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:22.961813] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:23.731782] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:23.732219] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:23.732469] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:23.951875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:24.369782] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:03:24.370719] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x6080a560 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:03:24.371407] [CPU0] [167] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:03:24.384000] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:03:24.389157] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:03:24.390375] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:03:24.391969] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:03:24.395219] [CPU0] [50] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,48640) count=48640 rms=1892 peak=32767 dc=158 clipped_permyriad=26 max_receive_interval_ms=28 stream_error=0 hardware_drop=unknown
+[26/07/26 00:03:24.396125] [CPU0] [50] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:03:24.511625] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:03:24.760782] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:03:24.761250] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:03:24.761594] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:03:24.991157] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION RECORD_AV frames=25 elapsed_ms=3070 bytes=647568 width=640 height=480 video=/recordings/video-28012e04-00000008.avi audio=/recordings/audio-28012e04-00000008.wav
+nsh> [K[26/07/26 00:03:25.282125] [CPU0] [50] [  INFO] [ap] BKVISION RECORD session=28012e04 sequence=00000008 frames=25 timed_frames=25 first_us=201371063 last_us=203461282 span_us=2090219 gap_count=24 max_gap_us=269562 seq_missing=0 seq_repeats=1 seq_backwards=2 timestamp_errors=0
+[26/07/26 00:03:25.282875] [CPU0] [50] [NOTICE] [ap] BKVISION AV session=28012e04 sequence=00000008 samples=48640 rate=16000 first_batch=320 audio_first_delivery_us=201368032 audio_last_delivery_us=204357094 video_first_us=201371063 video_last_us=203461282
+[26/07/26 00:03:25.811688] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:25.845969] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:25.882125] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:26.091219] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:26.821219] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:26.856282] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:26.891250] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:27.091219] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:27.818844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:27.855750] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:27.888344] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:28.091375] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:28.819532] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:28.855407] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:28.891219] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:29.091344] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:29.818500] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:29.854907] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:29.886000] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:30.081782] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:30.831375] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:30.863750] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+bkvision check-record 28012e04 00000008
+[26/07/26 00:03:30.896344] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:31.121063] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=647568 header_frames=25 fnv1a=2b082fcf width=640 height=480 file=/recordings/video-28012e04-00000008.avi mount=read-only
+nsh> [K[26/07/26 00:03:31.835250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:31.867594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:31.903375] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:32.101250] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:32.838719] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:32.877594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:32.909625] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:33.121782] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:33.840844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:33.876282] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:33.906688] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:34.101407] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:03:34.852032] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:03:34.884282] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:03:34.915657] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:03:35.120719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2

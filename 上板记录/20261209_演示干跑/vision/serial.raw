@@ -1,0 +1,13 @@
+nsh> nsh> uname -a
+NuttX 12.10.0 99aabbcc Dec 3 2026 17:01:43 arm aidk_ai_toy
+nsh> nsh> apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=300
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=00000003
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=298
+nsh> nsh> bkvision snapshot
+BKVISION SNAPSHOT width=640 height=480 fourcc=4745504a bytes_used=20487 capture_sequence=0 soi=yes eoi=yes v4l2_error=no privacy=metadata-only storage=disabled
+nsh> nsh> bkvision record 2
+BKVISION RECORD frames=40 elapsed_ms=2007 bytes=81418 width=640 height=480 file=/recordings/video-0000002a-00000007.avi audio=none
+nsh> nsh> bkvision check-record 0000002a 00000007
+BKVISION CHECK bytes=81418 header_frames=40 fnv1a=e8042125 width=640 height=480 file=/recordings/video-0000002a-00000007.avi mount=read-only
+nsh> 

@@ -1,0 +1,20 @@
+2026-12-09 16:49:09,975 WARNING COM7 # DEVICE: BK, Status: Getting Bus, Progress: 1
+2026-12-09 16:49:09,975 INFO    COM7 # Getting bus v2,alternating...
+2026-12-09 16:49:10,651 INFO    COM7 # Get bus success, type: LINKCHECK.BOOTROM
+2026-12-09 16:49:10,752 WARNING COM7 # DEVICE: BK, Status: Getting Bus, Progress: 6
+2026-12-09 16:49:10,820 INFO    COM7 # parse flash info...
+2026-12-09 16:49:10,825 INFO    COM7 # flash mid is 0x1765c8
+2026-12-09 16:49:10,825 INFO    COM7 # set baudrate to 460800...
+2026-12-09 16:49:10,932 WARNING COM7 # DEVICE: BK, Status: Dumping, Progress: 11
+2026-12-09 16:49:10,933 INFO    COM7 # start read flash ...
+2026-12-09 16:49:10,933 INFO    COM7 # [0] read flash path:D:\work\bk7258-aidk-first-20261203\live-check\Genie-BKFIL-probe-20261209_164909_0x0-0x1000_20261209164910.bin
+2026-12-09 16:49:10,956 INFO    COM7 # [0] start: 0x0
+2026-12-09 16:49:10,956 INFO    COM7 # [0] length: 0x1000
+2026-12-09 16:49:10,956 WARNING COM7 # DEVICE: BK, Status: Reading Flash, Progress: 0
+2026-12-09 16:49:11,071 INFO    COM7 # Read flash done.
+2026-12-09 16:49:11,071 WARNING COM7 # DEVICE: BK, Status: Dumping, Progress: 16
+2026-12-09 16:49:11,071 INFO    COM7 # do reboot from bootrom.
+2026-12-09 16:49:11,072 INFO    COM7 # Read complete, all pass.
+2026-12-09 16:49:11,072 INFO    COM7 # done.
+2026-12-09 16:49:11,072 INFO    COM7 # Elapse time: 1.098407 seconds.
+

@@ -1,0 +1,46 @@
+
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [Kbkota status 3cce6572b31f4d61
+bkota-status-begin request=3cce6572b31f4d61 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8265
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306992422 error=1023020205 hfsr=c5c5aae9 cfsr=67cdeaaa pc=455293fc lr=bb779129
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=8272 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3495/8265
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=908340 sample=110 sequence=3498 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=3cce6572b31f4d61 generation=1
+nsh> [Kbkwifi connect 25000
+SSID: 
+Password (empty for open network): BKWIFI RESULT operation=connect status=0 link=3 rssi=-30 ip=10.251.134.84 mask=255.255.255.0 router=10.251.134.214
+bkwifi status 5000
+BKWIFI RESULT operation=status status=0 link=3 rssi=-30 ip=10.251.134.84 mask=255.255.255.0 router=10.251.134.214
+nsh> [Kbkwifi ping 6000
+BKWIFI RESULT operation=ping status=0 link=3 rssi=-30 ip=10.251.134.84 mask=255.255.255.0 router=10.251.134.214
+nsh> [K[26/07/26 00:15:22.157781] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=972/27/0 max_wake=0 features=353/730 clipped=0
+bkota status 4e8071d94c664588
+bkota-status-begin request=4e8071d94c664588 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8385
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306992422 error=1023020205 hfsr=c5c5aae9 cfsr=67cdeaaa pc=455293fc lr=bb779129
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=8391 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3545/8385
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=921600 sample=10 sequence=3549 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=4e8071d94c664588 generation=1
+nsh> [K[26/07/26 00:15:23.766344] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/952 
+apctl health
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=8397/8403 age=0/0 ms transport seq/age=0/0 ms healthy/sample=922900/250 ms sample_sequence=3554
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+nsh> [K

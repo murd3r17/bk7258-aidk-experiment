@@ -1,0 +1,36 @@
+test_decoded_frame_mismatch (__main__.EvidenceTests.test_decoded_frame_mismatch) ... ok
+test_file_needs_board_readback (__main__.EvidenceTests.test_file_needs_board_readback) ... ok
+test_fixture_cannot_claim_hardware (__main__.EvidenceTests.test_fixture_cannot_claim_hardware) ... ok
+test_fixture_tag_and_pass (__main__.EvidenceTests.test_fixture_tag_and_pass) ... ok
+test_hardware_requires_image_sha (__main__.EvidenceTests.test_hardware_requires_image_sha) ... ok
+test_raw_file_modified (__main__.EvidenceTests.test_raw_file_modified) ... ok
+test_wrong_chain (__main__.EvidenceTests.test_wrong_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
+test_c_writer_avi_passes_and_preview_has_hash (__main__.ValidateDemoAviTest.test_c_writer_avi_passes_and_preview_has_hash) ... ok
+test_copied_avi_with_wrong_serial_frame_count_rejected (__main__.ValidateDemoAviTest.test_copied_avi_with_wrong_serial_frame_count_rejected) ... ok
+test_fixture_rejected_in_live_mode (__main__.ValidateDemoAviTest.test_fixture_rejected_in_live_mode) ... ok
+test_last_frame_jpeg_damage_rejected_without_board_hash (__main__.ValidateDemoAviTest.test_last_frame_jpeg_damage_rejected_without_board_hash) ... ok
+test_matching_avi_without_optional_check (__main__.ValidateDemoAviTest.test_matching_avi_without_optional_check) ... ok
+test_renamed_avi_rejected (__main__.ValidateDemoAviTest.test_renamed_avi_rejected) ... ok
+test_same_size_tampered_avi_rejected_by_board_hash (__main__.ValidateDemoAviTest.test_same_size_tampered_avi_rejected_by_board_hash) ... ok
+test_truncated_avi_rejected_from_actual_size (__main__.ValidateDemoAviTest.test_truncated_avi_rejected_from_actual_size) ... ok
+test_truncated_avi_with_modified_serial_size_rejected_by_riff_length (__main__.ValidateDemoAviTest.test_truncated_avi_with_modified_serial_size_rejected_by_riff_length) ... ok
+test_unpinned_decoder_rejected (__main__.ValidateDemoAviTest.test_unpinned_decoder_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.738s
+
+OK
+/mnt/d/work/bk7258-aidk-first-20261203/demo-preparation/final-fixture.Fz9OU6/result/media/media-demo.json
+FIXTURE: 0.7.0+1 COM37 · /recordings/video-0000002a-00000007.avi · 640x480 · 40 decoded frames
+Could not complete the demo evidence: wrong evidence origin
+PASS: fixture cannot produce hardware verdict
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 1.602s
+
+OK

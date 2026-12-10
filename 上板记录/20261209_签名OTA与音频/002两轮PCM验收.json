@@ -1,0 +1,61 @@
+{
+  "valid": true,
+  "format": "summary",
+  "pcm": {
+    "rate": 16000,
+    "channels": 1,
+    "bits": 16
+  },
+  "source_line": 151,
+  "validation_line": 255,
+  "target_3200_samples_met": true,
+  "sessions": [
+    {
+      "session": 0,
+      "lines": [
+        152,
+        204
+      ],
+      "reads": 10,
+      "samples": 3200,
+      "bytes": 6400,
+      "peak": 32767,
+      "summary": {
+        "rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "reads": 10,
+        "samples": 3200,
+        "elapsed_ms": 131,
+        "peak": 32767,
+        "dc": 2335,
+        "clipped_samples": 131
+      },
+      "target_3200_samples_met": true
+    },
+    {
+      "session": 1,
+      "lines": [
+        206,
+        253
+      ],
+      "reads": 10,
+      "samples": 3200,
+      "bytes": 6400,
+      "peak": 32767,
+      "summary": {
+        "rate": 16000,
+        "channels": 1,
+        "bits": 16,
+        "reads": 10,
+        "samples": 3200,
+        "elapsed_ms": 238,
+        "peak": 32767,
+        "dc": 2235,
+        "clipped_samples": 125
+      },
+      "target_3200_samples_met": true
+    }
+  ],
+  "accepted": true
+}

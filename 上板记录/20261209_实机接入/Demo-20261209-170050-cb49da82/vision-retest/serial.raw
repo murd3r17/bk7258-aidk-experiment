@@ -1,0 +1,40 @@
+
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kapctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1855
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/0000005c
+AP heap=2808c680..280967fc test=2808d9a8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=784/1855 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=10535/10369
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1854/1864 age=0/0 ms transport seq/age=0/0 ms healthy/sample=203600/60 ms sample_sequence=787
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1864
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808cc10..2808d3e8 ready=1 online=00000003 calls=15146 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=5567/5567 cpu1=9579/9579 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=9579/5567 cpu1=5567/9579 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=5567/5567 cpu1=9579/9579 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=20502/0 sleep enter/return=1855/1854
+nsh> [Kbkvision snapshot
+[26/07/26 00:03:25.720656] [CPU0] [50] [  INFO] [ap] [hal] 
+[26/07/26 00:03:25.721000] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:03:26.936156] [CPU0] [110] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=12/2046 
+BKVISION SNAPSHOT width=640 height=480 fourcc=4745504a bytes_used=23143 capture_sequence=0 soi=yes eoi=yes v4l2_error=no privacy=metadata-only storage=disabled
+nsh> [Kbkvision record 3
+[26/07/26 00:03:27.540406] [CPU0] [50] [  INFO] [ap] [hal] 
+[26/07/26 00:03:27.540719] [CPU0] [50] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:03:31.358250] [CPU0] [110] [  INFO] [ap] BKVOICE KWS windows=34 scores=996/0/0 max_wake=0 features=258/643 clipped=0
+BKVISION RECORD frames=17 elapsed_ms=3060 bytes=424072 width=640 height=480 file=/recordings/video-28012eb5-00000004.avi audio=none
+nsh> [Kbkvision check-record 28012eb5 00000004
+BKVISION CHECK bytes=424072 header_frames=17 fnv1a=36f1dccf width=640 height=480 file=/recordings/video-28012eb5-00000004.avi mount=read-only
+nsh> [K

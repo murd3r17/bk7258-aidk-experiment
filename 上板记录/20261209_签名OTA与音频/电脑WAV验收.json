@@ -1,0 +1,30 @@
+{
+  "verdict": "pass",
+  "wav_file_validation": true,
+  "sessions": [
+    {
+      "session": 0,
+      "name": "pcm-0000.wav",
+      "samples": 3200,
+      "bytes": 6444,
+      "duration_seconds": 0.2,
+      "rate_hz": 16000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "peak": 32767,
+      "sha256": "5e3a95029d0894819c6777689d95655234743c5da03dd58ecb13e8c0ec154fb0"
+    },
+    {
+      "session": 1,
+      "name": "pcm-0001.wav",
+      "samples": 3200,
+      "bytes": 6444,
+      "duration_seconds": 0.2,
+      "rate_hz": 16000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "peak": 32767,
+      "sha256": "c5b024dca1a91cf96f8ecf635d6356e920332964663a09634dffa03eb0f6169c"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "origin": "demo-summary",
+  "provenance": "hardware",
+  "verdict": "pass",
+  "boot_sha256": "1f87b3146c0b1d85870512b3016c42c4b2e02f15f911e378ffcacaeb9280db36",
+  "serial_sha256": "9ac02f54364bb039bcb52a6c230d8a1b4c140b8a93ff922d63a2578c05fa2837",
+  "media_sha256": "53862a2a4bee9aea47e30111157bb3bc67eb9c9cd250942795a549ed53b7caf6",
+  "image_sha256_operator_supplied": "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+  "version": "0.7.0+1",
+  "port": "COM7",
+  "checks": {
+    "identity": "pass",
+    "AP": "pass",
+    "RPTUN": "pass",
+    "CPU2": "pass",
+    "health": "pass",
+    "usb_rpmsg": "pass",
+    "ota_pair": "pass",
+    "ota_version": "pass",
+    "data_littlefs": "pass",
+    "same_boot_generation": "pass"
+  },
+  "record": {
+    "path": "/recordings/video-28012eb5-00000004.avi",
+    "frames": 17,
+    "width": 640,
+    "height": 480,
+    "bytes": 424072,
+    "fnv1a32": "36f1dccf",
+    "sha256": "adb86ac525dda4601cdc71807efe24a0e2dba0b44e178ccb2736c39d2daad6c3"
+  }
+}

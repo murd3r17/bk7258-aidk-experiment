@@ -1,0 +1,378 @@
+===== WSL: CP/AP build-artifact checks =====
+timestamp=2026-12-04T01:04:17+08:00
+team_head=e34ee013e2fdfc57cab9cce63da01aa631c2fce8
+team_status: clean
+nuttx_head=892be7ba7dc468f11f32eade4c553cc76b0219c3
+sdk_head=d6a9d1672534392e2f428751ba7c3b01920a2471
+wsl_build_manifest_sha256=8a7f375006af3b350e0651bc48aec681bc22c82c0c1c8f35f833ed4cad2692b3
+cp nuttx 11962384 9c3c9b1b86085525076c797c010979f231e2936971454f92761cca3a7e5c71e4 reference=9c3c9b1b86085525076c797c010979f231e2936971454f92761cca3a7e5c71e4 MATCH
+cp .config 59734 4ba3b3fe6c37689a85a82f6f22a492df52b76bcfe8c1ede48debdd59474c6966 reference=4ba3b3fe6c37689a85a82f6f22a492df52b76bcfe8c1ede48debdd59474c6966 MATCH
+cp nuttx.bin 1117560 6485e54da20d35dc5e6025e017fcdca07dd40e9867de59c815fc6a9bc910d7aa reference=None 
+ap nuttx 6954260 652eaa5db5f4dd7b373013563aa7260f6ceb2931e113bb17ac47fb8a6ac2ab4e reference=652eaa5db5f4dd7b373013563aa7260f6ceb2931e113bb17ac47fb8a6ac2ab4e MATCH
+ap .config 87934 42662870537667ce10ab38ba9f78b6a1b4fca77cbaa50f77dd7f3968c9a1a946 reference=42662870537667ce10ab38ba9f78b6a1b4fca77cbaa50f77dd7f3968c9a1a946 MATCH
+ap nuttx.bin 1935336 8561530f081682cece03776a6d6a3fae64d28565edfa5ca20e10579674ba1715 reference=None 
+GNU nm (GNU Arm Embedded Toolchain 10.3-2021.10) 2.36.1.20210621
+
+PROFILE ../out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/roles/mcuboot/ap/bk7258-role-b342fb7a432e3abd/cmake
+CONFIG_BK7258_AP_CORE=y
+CONFIG_BK7258_RPTUN_LAYOUT=y
+CONFIG_BK7258_RPTUN_MBOX=y
+CONFIG_BK7258_RPTUN=y
+CONFIG_BK7258_RPTUN_RX_PRIORITY=225
+CONFIG_BK7258_RPTUN_RX_STACKSIZE=2048
+CONFIG_BK7258_DVP=y
+CONFIG_BK7258_DVP_BOARD_GLUE=y
+CONFIG_BK7258_DVP_SENSOR_GC2145=y
+CONFIG_BK7258_AIDK_CAMERA=y
+# CONFIG_RPMSG_BOOTTIME is not set
+CONFIG_DRIVERS_VIDEO=y
+CONFIG_VIDEO_FB=y
+CONFIG_VIDEO_FB_NPOLLWAITERS=2
+CONFIG_VIDEO_STREAM=y
+CONFIG_VIDEO_REQBUFS_COUNT_MAX=8
+CONFIG_VIDEO_SCENE_BACKLIGHT=y
+CONFIG_VIDEO_SCENE_BEACHSNOW=y
+CONFIG_VIDEO_SCENE_CANDLELIGHT=y
+CONFIG_VIDEO_SCENE_DAWNDUSK=y
+CONFIG_VIDEO_SCENE_FALLCOLORS=y
+CONFIG_VIDEO_SCENE_FIREWORKS=y
+CONFIG_VIDEO_SCENE_LANDSCAPE=y
+CONFIG_VIDEO_SCENE_NIGHT=y
+CONFIG_VIDEO_SCENE_PARTYINDOOR=y
+CONFIG_VIDEO_SCENE_PORTRAIT=y
+CONFIG_VIDEO_SCENE_SPORTS=y
+CONFIG_VIDEO_SCENE_SUNSET=y
+CONFIG_VIDEO_SCENE_TEXT=y
+# CONFIG_VIDEO_MAX7456 is not set
+# CONFIG_VIDEO_ISX012 is not set
+# CONFIG_VIDEO_ISX019 is not set
+CONFIG_RPMSG=y
+# CONFIG_RPMSG_CHAR is not set
+# CONFIG_RPMSG_WQUEUE_GLOBAL is not set
+CONFIG_RPMSG_WQUEUE_PRIORITY=224
+CONFIG_RPMSG_WQUEUE_STACKSIZE=4096
+CONFIG_RPMSG_WQUEUE_NUMBER=1
+CONFIG_RPMSG_LOCAL_CPUNAME="ap"
+CONFIG_RPMSG_PING=y
+# CONFIG_RPMSG_TEST is not set
+# CONFIG_RPMSG_WAKELOCK is not set
+CONFIG_RPMSG_PROCFS=y
+CONFIG_RPMSG_POOL_COUNT=0
+CONFIG_RPMSG_PANIC_DUMP_VERBOSE=y
+# CONFIG_RPMSG_ROUTER is not set
+# CONFIG_RPMSG_PORT_SPI is not set
+# CONFIG_RPMSG_PORT_SPI_SLAVE is not set
+CONFIG_RPMSG_VIRTIO=y
+# CONFIG_RPMSG_VIRTIO_PM is not set
+# CONFIG_RPMSG_UART is not set
+CONFIG_VIDEO=y
+# CONFIG_VIDEO_EDID is not set
+CONFIG_NSH_WGET_USERAGENT="NuttX/6.xx.x (; http://www.nuttx.org/)"
+# CONFIG_NSH_LIBRARY is not set
+CONFIG_BK7258_VISION_SERVICE=y
+CONFIG_BK7258_VISION_DEVPATH="/dev/video0"
+CONFIG_BK7258_VISION_WIDTH=640
+CONFIG_BK7258_VISION_HEIGHT=480
+CONFIG_BK7258_VISION_FPS=30
+CONFIG_BK7258_VISION_JPEG_BUFFER_BYTES=102400
+CONFIG_BK7258_VISION_RECORD_BUFFERS=8
+CONFIG_BK7258_VISION_CAPTURE_TIMEOUT_MS=3000
+CONFIG_BK7258_VISION_RPC_PRIORITY=80
+CONFIG_BK7258_VISION_RPC_STACKSIZE=6144
+# CONFIG_SYSTEM_NSH is not set
+No generated apps/builtin/builtin_list.h
+0215138c T bk7258_aidk_camera_initialize
+0217c610 T bk7258_vision_service_start
+0217b75c t bkvision_ns_bind
+0217b828 t bkvision_ns_match
+0217c290 t bkvision_worker
+021c5b68 T video_register
+/dev/video0
+bkvision-v2
+
+PROFILE ../out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/roles/mcuboot/cp/bk7258-role-adedcd9a0d310ab7/cmake
+# CONFIG_BK7258_AP_CORE is not set
+CONFIG_BK7258_RPTUN_LAYOUT=y
+CONFIG_BK7258_RPTUN_MBOX=y
+CONFIG_BK7258_RPTUN=y
+CONFIG_BK7258_RPTUN_RX_PRIORITY=225
+CONFIG_BK7258_RPTUN_RX_STACKSIZE=2048
+# CONFIG_RPMSG_BOOTTIME is not set
+# CONFIG_DRIVERS_VIDEO is not set
+# CONFIG_RPMSGMTD is not set
+# CONFIG_RPMSGMTD_SERVER is not set
+CONFIG_RPMSG=y
+# CONFIG_RPMSG_CHAR is not set
+# CONFIG_RPMSG_WQUEUE_GLOBAL is not set
+CONFIG_RPMSG_WQUEUE_PRIORITY=224
+CONFIG_RPMSG_WQUEUE_STACKSIZE=4096
+CONFIG_RPMSG_WQUEUE_NUMBER=1
+# CONFIG_RPMSG_TRACE is not set
+CONFIG_RPMSG_LOCAL_CPUNAME=""
+CONFIG_RPMSG_PING=y
+# CONFIG_RPMSG_TEST is not set
+# CONFIG_RPMSG_WAKELOCK is not set
+CONFIG_RPMSG_POOL_COUNT=0
+CONFIG_RPMSG_PANIC_DUMP_VERBOSE=y
+# CONFIG_RPMSG_ROUTER is not set
+# CONFIG_RPMSG_PORT_SPI is not set
+# CONFIG_RPMSG_PORT_SPI_SLAVE is not set
+CONFIG_RPMSG_VIRTIO=y
+# CONFIG_RPMSG_VIRTIO_PM is not set
+# CONFIG_RPMSG_UART is not set
+CONFIG_NSH_LIBRARY=y
+# CONFIG_NSH_MOTD is not set
+CONFIG_NSH_PROMPT_STRING="nsh> "
+CONFIG_NSH_PROMPT_MAX=32
+CONFIG_NSH_PROMPT_ENV="PS1"
+CONFIG_NSH_PROMPT_SUFFIX="> "
+# CONFIG_NSH_DISABLE_ECHOBACK is not set
+CONFIG_NSH_READLINE=y
+# CONFIG_NSH_CLE is not set
+CONFIG_NSH_LINELEN=80
+# CONFIG_NSH_DISABLE_SEMICOLON is not set
+CONFIG_NSH_QUOTE=y
+CONFIG_NSH_MAXARGUMENTS=7
+CONFIG_NSH_ARGCAT=y
+CONFIG_NSH_NESTDEPTH=3
+# CONFIG_NSH_DISABLEBG is not set
+CONFIG_NSH_ALIAS=y
+CONFIG_NSH_ALIAS_MAX_AMOUNT=1
+CONFIG_NSH_BUILTIN_APPS=y
+# CONFIG_NSH_BUILTIN_AS_COMMAND is not set
+# CONFIG_NSH_DISABLE_BASENAME is not set
+# CONFIG_NSH_DISABLE_CAT is not set
+# CONFIG_NSH_DISABLE_CD is not set
+# CONFIG_NSH_DISABLE_CP is not set
+# CONFIG_NSH_DISABLE_CMP is not set
+CONFIG_NSH_DISABLE_DATE=y
+# CONFIG_NSH_DISABLE_DD is not set
+# CONFIG_NSH_DISABLE_DF is not set
+# CONFIG_NSH_DISABLE_DIRNAME is not set
+# CONFIG_NSH_DISABLE_DMESG is not set
+# CONFIG_NSH_DISABLE_ECHO is not set
+# CONFIG_NSH_DISABLE_ENV is not set
+# CONFIG_NSH_DISABLE_EXEC is not set
+# CONFIG_NSH_DISABLE_EXIT is not set
+# CONFIG_NSH_DISABLE_EXPR is not set
+# CONFIG_NSH_DISABLE_EXPORT is not set
+# CONFIG_NSH_DISABLE_FDINFO is not set
+# CONFIG_NSH_DISABLE_FREE is not set
+# CONFIG_NSH_DISABLE_GET is not set
+# CONFIG_NSH_DISABLE_HELP is not set
+# CONFIG_NSH_DISABLE_ERROR_PRINT is not set
+# CONFIG_NSH_DISABLE_HEXDUMP is not set
+# CONFIG_NSH_DISABLE_IFCONFIG is not set
+# CONFIG_NSH_DISABLE_VCONFIG is not set
+# CONFIG_NSH_DISABLE_IFUPDOWN is not set
+# CONFIG_NSH_DISABLE_KILL is not set
+# CONFIG_NSH_DISABLE_PKILL is not set
+# CONFIG_NSH_DISABLE_LOSETUP is not set
+CONFIG_NSH_DISABLE_LOSMART=y
+CONFIG_NSH_DISABLE_LOMTD=y
+# CONFIG_NSH_DISABLE_LS is not set
+CONFIG_NSH_DISABLE_MB=y
+# CONFIG_NSH_DISABLE_MKDIR is not set
+# CONFIG_NSH_DISABLE_MKRD is not set
+CONFIG_NSH_DISABLE_MH=y
+# CONFIG_NSH_DISABLE_MOUNT is not set
+# CONFIG_NSH_DISABLE_MV is not set
+CONFIG_NSH_DISABLE_MW=y
+# CONFIG_NSH_DISABLE_PIDOF is not set
+# CONFIG_NSH_DISABLE_PMCONFIG is not set
+# CONFIG_NSH_DISABLE_PRINTF is not set
+# CONFIG_NSH_DISABLE_PS is not set
+# CONFIG_NSH_DISABLE_PUT is not set
+# CONFIG_NSH_DISABLE_PWD is not set
+# CONFIG_NSH_DISABLE_REBOOT is not set
+# CONFIG_NSH_DISABLE_RM is not set
+# CONFIG_NSH_DISABLE_RMDIR is not set
+# CONFIG_NSH_DISABLE_RPMSG is not set
+# CONFIG_NSH_DISABLE_RPTUN is not set
+# CONFIG_NSH_DISABLE_SET is not set
+# CONFIG_NSH_DISABLE_SOURCE is not set
+CONFIG_NSH_DISABLE_SHUTDOWN=y
+# CONFIG_NSH_DISABLE_SLEEP is not set
+# CONFIG_NSH_DISABLE_TIME is not set
+CONFIG_NSH_DISABLE_TIMEDATECTL=y
+# CONFIG_NSH_DISABLE_TEST is not set
+# CONFIG_NSH_DISABLE_TOP is not set
+# CONFIG_NSH_DISABLE_TRUNCATE is not set
+# CONFIG_NSH_DISABLE_UMOUNT is not set
+# CONFIG_NSH_DISABLE_UNAME is not set
+# CONFIG_NSH_DISABLE_UNSET is not set
+# CONFIG_NSH_DISABLE_UPTIME is not set
+# CONFIG_NSH_DISABLE_USLEEP is not set
+# CONFIG_NSH_DISABLE_WGET is not set
+# CONFIG_NSH_DISABLE_XD is not set
+# CONFIG_NSH_DISABLE_RESET_CAUSE is not set
+# CONFIG_NSH_DISABLE_WAIT is not set
+# CONFIG_NSH_DISABLE_PRLIMIT is not set
+# CONFIG_NSH_DISABLE_WATCH is not set
+# CONFIG_NSH_VARS is not set
+# CONFIG_NSH_CMDOPT_DD_STATS is not set
+CONFIG_NSH_CODECS_BUFSIZE=128
+CONFIG_NSH_CMDOPT_HEXDUMP=y
+CONFIG_NSH_PROC_MOUNTPOINT="/proc"
+CONFIG_NSH_FILEIOSIZE=1024
+# CONFIG_NSH_DISABLESCRIPT is not set
+# CONFIG_NSH_DISABLE_ITEF is not set
+# CONFIG_NSH_DISABLE_LOOPS is not set
+# CONFIG_NSH_ROMFSRC is not set
+CONFIG_NSH_SYSINITSCRIPT="init.d/rc.sysinit"
+CONFIG_NSH_INITSCRIPT="init.d/rcS"
+CONFIG_NSH_SCRIPT_REDIRECT_PATH=""
+CONFIG_NSH_CONSOLE=y
+# CONFIG_NSH_ALTCONDEV is not set
+CONFIG_NSH_ARCHINIT=y
+# CONFIG_NSH_CONSOLE_LOGIN is not set
+CONFIG_SYSTEM_NSH=y
+CONFIG_SYSTEM_NSH_PRIORITY=100
+CONFIG_SYSTEM_NSH_STACKSIZE=2048
+CONFIG_SYSTEM_NSH_PROGNAME="nsh"
+../out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/roles/mcuboot/cp/bk7258-role-adedcd9a0d310ab7/cmake/apps/builtin/builtin_list.h
+../out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/roles/mcuboot/cp/bk7258-role-adedcd9a0d310ab7/cmake/apps/builtin/builtin_proto.h
+{ "bkvision", 100, 4096, bkvision_main },
+{ "nsh", 100, 2048, nsh_main },
+020ec2d8 T bkvision_main
+020ec888 T bkvision_rpc_exchange
+020b9be8 T nsh_consolemain
+020b8ff4 T nsh_main
+BKVISION SNAPSHOT width=%lu height=%lu fourcc=%08lx bytes_used=%lu capture_sequence=%lu soi=%s eoi=%s v4l2_error=%s privacy=metadata-only storage=disabled
+bkvision
+bkvision-v2
+
+===== WSL: selected CP/AP config, builtins and linked symbols =====
+CP role config and builtin:
+# CONFIG_BK7258_AP_CORE is not set
+CONFIG_BK7258_RPTUN=y
+CONFIG_BK7258_CP_GPIO_INPUT=y
+# CONFIG_DRIVERS_VIDEO is not set
+CONFIG_NSH_LIBRARY=y
+CONFIG_NSH_BUILTIN_APPS=y
+CONFIG_NSH_CONSOLE=y
+CONFIG_SYSTEM_NSH=y
+CONFIG_SYSTEM_NSH_PRIORITY=100
+CONFIG_SYSTEM_NSH_STACKSIZE=2048
+CONFIG_SYSTEM_NSH_PROGNAME="nsh"
+{ "bkvision", 100, 4096, bkvision_main },
+{ "apctl", 100, 2048, apctl_main },
+{ "nsh", 100, 2048, nsh_main },
+
+AP role config:
+CONFIG_BK7258_AP_CORE=y
+CONFIG_BK7258_RPTUN=y
+CONFIG_BK7258_DVP=y
+CONFIG_BK7258_DVP_BOARD_GLUE=y
+CONFIG_BK7258_DVP_SENSOR_GC2145=y
+CONFIG_BK7258_AIDK_CAMERA=y
+CONFIG_DRIVERS_VIDEO=y
+CONFIG_VIDEO_STREAM=y
+# CONFIG_NSH_LIBRARY is not set
+CONFIG_BK7258_VISION_SERVICE=y
+CONFIG_BK7258_VISION_DEVPATH="/dev/video0"
+CONFIG_BK7258_VISION_WIDTH=640
+CONFIG_BK7258_VISION_HEIGHT=480
+CONFIG_BK7258_VISION_FPS=30
+CONFIG_BK7258_VISION_JPEG_BUFFER_BYTES=102400
+CONFIG_BK7258_VISION_RECORD_BUFFERS=8
+CONFIG_BK7258_VISION_CAPTURE_TIMEOUT_MS=3000
+CONFIG_BK7258_VISION_RPC_PRIORITY=80
+CONFIG_BK7258_VISION_RPC_STACKSIZE=6144
+# CONFIG_SYSTEM_NSH is not set
+
+AP selected linked functions:
+021ad084 t bk7258_dvp_complete_worker
+021ac524 t bk7258_dvp_data_start_capture
+021acc4c t bk7258_dvp_data_stop_capture
+021ad374 T bk7258_dvp_initialize
+021ac238 t bk7258_dvp_is_current_worker
+021ac9ec t bk7258_dvp_stop_stream
+021ad5f8 T bk7258_dvp_uninitialize
+0217c610 T bk7258_vision_service_start
+0220c9f4 T bk_dvp_open
+0217ba08 t bkvision_capture
+0217b75c t bkvision_ns_bind
+0217b828 t bkvision_ns_match
+0217c290 t bkvision_worker
+02153394 T gc2145_read_register
+0215368c T gc2145_write_register
+021c5b68 T video_register
+
+AP interactive NSH / CP camera symbols:
+AP nsh_main/nsh_consolemain absent
+CP camera initialization/AP vision service entry absent
+
+===== WSL: exact CP vision config and pinned V4L2 stream sequence =====
+CONFIG_BK7258_APP_VISION=y
+CONFIG_BK7258_APP_VISION_PROGNAME="bkvision"
+CONFIG_BK7258_APP_VISION_PRIORITY=100
+CONFIG_BK7258_APP_VISION_STACKSIZE=4096
+CONFIG_BK7258_DVP_SENSOR_GC2145=y
+897:          cmng->capture_inf.seqnum = 0;
+2410:              type_inf->seqnum = 0;
+
+===== Windows: archived manifest, ELF and image hashes =====
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          8A7F375006AF3B350E0651BC48AEC681BC22C82C0C1C8F35F833ED4CAD2692B3       D:\吴佳锴\资料\2026秋季学期\嵌…
+
+
+Hash : 652EAA5DB5F4DD7B373013563AA7260F6CEB2931E113BB17AC47FB8A6AC2AB4E
+Path : D:\吴佳锴\资料\2026秋季学期\嵌入式操作系统\大实验\工程\固件产物\MCUboot\roles\mcuboot\ap\bk7258-role-b342fb7a432
+       e3abd\cmake\nuttx
+
+Hash : 8561530F081682CECE03776A6D6A3FAE64D28565EDFA5CA20E10579674BA1715
+Path : D:\吴佳锴\资料\2026秋季学期\嵌入式操作系统\大实验\工程\固件产物\MCUboot\roles\mcuboot\ap\bk7258-role-b342fb7a432
+       e3abd\cmake\nuttx.bin
+
+Hash : 9C3C9B1B86085525076C797C010979F231E2936971454F92761CCA3A7E5C71E4
+Path : D:\吴佳锴\资料\2026秋季学期\嵌入式操作系统\大实验\工程\固件产物\MCUboot\roles\mcuboot\cp\bk7258-role-adedcd9a0d3
+       10ab7\cmake\nuttx
+
+Hash : 6485E54DA20D35DC5E6025E017FCDCA07DD40E9867DE59C815FC6A9BC910D7AA
+Path : D:\吴佳锴\资料\2026秋季学期\嵌入式操作系统\大实验\工程\固件产物\MCUboot\roles\mcuboot\cp\bk7258-role-adedcd9a0d3
+       10ab7\cmake\nuttx.bin
+
+===== WSL: targeted upstream host checks =====
+timestamp=2026-12-04T01:04:15+08:00
+team_head=e34ee013e2fdfc57cab9cce63da01aa631c2fce8
+nuttx_head=892be7ba7dc468f11f32eade4c553cc76b0219c3
+sdk_head=d6a9d1672534392e2f428751ba7c3b01920a2471
+status_before:
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+GNU Make 4.3
+
+CHECK vision_core_build
+command: make --no-print-directory vision-core BUILD=/tmp/bk7258-camera-host.6Ccze5
+Package cmocka was not found in the pkg-config search path.
+Perhaps you should add the directory containing `cmocka.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'cmocka', required by 'virtual:world', not found
+cc -std=gnu11 -Wall -Wextra -Werror -O2 test_bk7258_vision_core.c \
+	/home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/app/bk7258/bk7258_vision_core.c \
+	-I /home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/app/bk7258 -o /tmp/bk7258-camera-host.6Ccze5/test_bk7258_vision_core
+EXIT vision_core_build 0
+
+CHECK vision_core
+command: /tmp/bk7258-camera-host.6Ccze5/test_bk7258_vision_core
+BKVISION_CORE_HOST_TEST_PASS
+EXIT vision_core 0
+
+CHECK v4l2_capture_error
+command: python3 ./test_v4l2_cap_error_propagation.py --nuttx /home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/../nuttx
+EXIT v4l2_capture_error 0
+
+CHECK dvp_stop_buffers
+command: python3 ./test_bk7258_dvp_stop_buffers.py
+EXIT dvp_stop_buffers 0
+
+CHECK dvp_register_errors
+command: python3 ./test_bk7258_dvp_register_errors.py --sdk /home/murd3r17/bk7258-aidk-first-20261203/workspace/contest2026_135_yongwangzhiqian/../vendor/beken/bk_avdk_smp
+PASS: GC2145 I2C read/write faults reach the caller; failed reads publish nothing; operations recover
+EXIT dvp_register_errors 0
+
+status_after:
+OVERALL_EXIT 0

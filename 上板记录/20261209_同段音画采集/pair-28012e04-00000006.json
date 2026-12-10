@@ -1,0 +1,19 @@
+{
+  "session": "28012e04",
+  "sequence": "00000006",
+  "frames": 33,
+  "video_bytes": 859172,
+  "video_fnv1a": "1cce68fe",
+  "width": 640,
+  "height": 480,
+  "elapsed_ms": 4150,
+  "audio_samples": 65920,
+  "audio_rate": 16000,
+  "audio_first_batch": 320,
+  "audio_first_delivery_us": 186218032,
+  "audio_last_delivery_us": 190286032,
+  "video_first_us": 186221063,
+  "video_last_us": 189312157,
+  "estimated_overlap_us": 3091094,
+  "estimated_audio_offset_us": -23031
+}

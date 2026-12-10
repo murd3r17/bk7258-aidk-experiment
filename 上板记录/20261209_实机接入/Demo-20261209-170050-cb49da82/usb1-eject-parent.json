@@ -1,0 +1,8 @@
+{
+  "parent": "USB\\VID_1209&PID_0002\\5&230b0289&0&7",
+  "veto": 0,
+  "status": 0,
+  "still_mounted": false,
+  "time": "2026-12-09T17:11:12.2192338+08:00",
+  "ejected": true
+}

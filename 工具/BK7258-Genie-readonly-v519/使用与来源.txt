@@ -1,0 +1,30 @@
+BK7258 原厂 Genie 固件只读备份工具
+
+工具为 openshwprojects/BK7231GUIFlashTool Windows build 519，文件版本 1.0.519.0。2026-12-03 从项目维护者的 GitHub Releases 获取 ZIP。GitHub 对 v519 发布所指提交 2102894 标记 Verified，ZIP SHA-256 与发布资产页面一致。Windows 英文环境报告 EXE 的 Authenticode 状态为 NotSigned。v519-help.txt 是本机离线帮助原文，返回码为 0，帮助列出 BK7258、read_flash 和 fread。
+
+发布入口 https://github.com/openshwprojects/BK7231GUIFlashTool/releases/tag/v519
+发布资产与 SHA-256 https://github.com/openshwprojects/BK7231GUIFlashTool/releases/expanded_assets/v519
+型号支持 https://github.com/openshwprojects/BK7231GUIFlashTool/blob/v519/platforms.md
+CLI 实现 https://github.com/openshwprojects/BK7231GUIFlashTool/blob/v519/BK7231Flasher/CommandLineRunner.cs
+读回实现 https://github.com/openshwprojects/BK7231GUIFlashTool/blob/v519/BK7231Flasher/Flashers/BK7231Flasher.cs
+
+博通的 BK7258 快速入门指定 BKFIL，并举例 BEKEN_BKFIL_V2.1.6.0_20231123.zip。原厂工具文档给出独立的 bk_loader read 命令。此次在官方 HTTPS 站点获得 HTTP 468 浏览器验证页，采用有固定发布标签和包哈希且明确支持本型号的替代工具。
+博通快速入门 https://docs.riselink.ai/arminodoc/bk_avdk_smp/smp_doc/bk7258/zh_CN/v3.1.1/get-started/index.html
+博通 BKFIL https://docs.riselink.ai/arminodoc/bk_avdk_smp/smp_doc/bk7258/en/v3.1.1/developer-guide/config_tools/bk_tool_bkfil.html
+
+在本板 USB2（USB TO UART）连接，确认串口号并释放占用它的日志终端。将当前目录切换为专用本地采集目录，按实际工具位置设置 $loader。保留 v519 目录下的全部依赖。命令中的 COM8 依据 2026-12-03 的本板连接，后续以实际枚举结果为准。
+
+& $loader --port COM8 --chip BK7258 --baud 921600 read_flash --addr 0x0 --size 0x1000 --out GenieProbe
+
+看到 Getting bus... 时按一下板载 K1 复位。握手使用 115200，随后切换到命令指定的 921600。探测读取从厂商 CLI 标示的 Flash 起点起读一个 4 KiB 扇区。留存 Flash MID loaded、Flash information 和 Flash size is，以及有关链路、模组型号和 CRC 的行。工具依据芯片读回的 JEDEC MID 和维护者的器件表识别容量。若未确认实际 MID 和容量、芯片选择不匹配、只检测到 BL2 或读回校验失败，停止全量读回。
+
+确认探测成功后，分别执行两次全片读取。每次看到 Getting bus... 时按一下 K1。
+
+& $loader --port COM8 --chip BK7258 --baud 921600 fread --out GenieFullA
+& $loader --port COM8 --chip BK7258 --baud 921600 fread --out GenieFullB
+
+工具输出 BIN 到当前目录的 backups 子目录，并把 --out 写入文件名。fread 从 Flash 物理起点 0 开始，使用读回的器件容量，生成原始字节文件。首次日志中的 Read parms 可能显示初始化长度，验收以随后实际 JEDEC MID、器件容量、CRC matches、成功退出和文件大小为准。两次全片读回应分别通过设备 CRC，实际大小与识别容量一致，两个 BIN 的 SHA-256 一致。
+
+固定版本的 BK7258 读取路径使用 doGenericSetup(false)，执行链路握手、临时串口波特率切换、标识查询、Flash 页读取与 CRC 检查。该读取路径跳过密钥读取、写保护变更和 eFuse/OTP 操作。结束后通过 K1 正常重启并复核 Genie 启动日志。
+
+该过程覆盖工具正常读取权限内的片上 SPI NOR Flash。USB1 的 SD NAND 文件、eFuse、OTP 和硬件密钥均在此备份范围之外。BIN 可能含设备身份、校准信息及本地配置，归档后仅在原机本地恢复评估时使用。双份读回一致只能验证备份完整性，恢复需要另行核对同板的安全启动状态、镜像布局及原厂恢复方法。这里验证了工具版本、发布资产、参数及源码路径，未在本次工具准备任务中连接板卡或验证恢复。

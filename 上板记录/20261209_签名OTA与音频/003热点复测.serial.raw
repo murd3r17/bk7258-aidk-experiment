@@ -1,0 +1,1722 @@
+
+nsh> [Kuname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [Kbkota status 7260d6a37073430f
+bkota-status-begin request=7260d6a37073430f generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8905
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=8911 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3765/8905
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=978810 sample=20 sequence=3768 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=7260d6a37073430f generation=1
+nsh> [Kbkwifi connect 25000
+SSID: 
+Password (empty for open network): BKWIFI RESULT operation=connect status=0 link=3 rssi=-29 ip=10.251.134.84 mask=255.255.255.0 router=10.251.134.214
+bkota apply-file /mnt/sdnand/AUDIO004
+bkota: OTA request accepted; use 'bkota status' for progress
+nsh> [K[26/07/26 00:16:24.852156] [CPU0] [111] [  INFO] [ap] BKVOICE KWS inference_us=311313 result=0
+bkota status 6ceb61b691fb41a3
+bkota-status-begin request=6ceb61b691fb41a3 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8958
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=8964 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3788/8958
+manager state=2 phase=1 image=0 operation=0 progress=65536/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=984530 sample=230 sequence=3790 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=6ceb61b691fb41a3 generation=1
+nsh> [Kbkota status ee5e53b8b5eb4db4
+bkota-status-begin request=ee5e53b8b5eb4db4 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8978
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=8983 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3798/8978
+manager state=2 phase=1 image=0 operation=0 progress=393216/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=987390 sample=0 sequence=3801 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=ee5e53b8b5eb4db4 generation=1
+nsh> [Kbkota status a834f6b511bc4ae3
+bkota-status-begin request=a834f6b511bc4ae3 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=8997
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9003 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3808/8997
+manager state=2 phase=1 image=0 operation=0 progress=720896/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=990010 sample=0 sequence=3811 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=a834f6b511bc4ae3 generation=1
+nsh> [Kbkota status 327db9a589c4457e
+bkota-status-begin request=327db9a589c4457e generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9017
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9024 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3818/9017
+manager state=2 phase=1 image=0 operation=0 progress=1048576/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=992350 sample=210 sequence=3820 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=327db9a589c4457e generation=1
+nsh> [K[26/07/26 00:16:33.560500] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=30 scores=375/582/46 max_wake=46 features=397/695 clipped=0
+bkota status 93fee6734b674354
+bkota-status-begin request=93fee6734b674354 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9035
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9041 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3827/9035
+manager state=2 phase=2 image=1 operation=0 progress=131072/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=994690 sample=160 sequence=3829 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=93fee6734b674354 generation=1
+nsh> [K[26/07/26 00:16:35.060437] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/500 
+bkota status e0632e11d583431d
+bkota-status-begin request=e0632e11d583431d generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9053
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9060 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3836/9053
+manager state=2 phase=2 image=1 operation=0 progress=393216/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=997030 sample=150 sequence=3838 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=e0632e11d583431d generation=1
+nsh> [Kbkota status 4fb64e938d914a07
+bkota-status-begin request=4fb64e938d914a07 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9069
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9076 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3844/9069
+manager state=2 phase=2 image=1 operation=0 progress=655360/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=999120 sample=80 sequence=3846 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=4fb64e938d914a07 generation=1
+nsh> [K[26/07/26 00:16:38.811250] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=poll result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:16:38.811875] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_begin result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:16:38.850250] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_end result=0 window=0 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:16:39.265719] [CPU0] [55] [  WARN] [ap] BKDISPLAY RENDER WAIT stage=volume-open ret=-16
+bkota status cf6a18f73c434ac0
+bkota-status-begin request=cf6a18f73c434ac0 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9084
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9091 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3851/9084
+manager state=2 phase=2 image=1 operation=0 progress=851968/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1000940 sample=140 sequence=3853 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=cf6a18f73c434ac0 generation=1
+nsh> [Kbkota status 8d08fce18d444b3f
+bkota-status-begin request=8d08fce18d444b3f generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9100
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9107 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3859/9100
+manager state=2 phase=2 image=1 operation=0 progress=1114112/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1003030 sample=90 sequence=3861 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=8d08fce18d444b3f generation=1
+nsh> [K[26/07/26 00:16:43.657094] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=28 scores=554/445/0 max_wake=15 features=385/603 clipped=0
+bkota status f775665b427d4514
+bkota-status-begin request=f775665b427d4514 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9118
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9125 ready=1 online=00000003
+[26/07/26 00:16:43.965844] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_begin result=0 window=1 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3867/9118
+manager state=2 phase=2 image=1 operation=0 progress=1441792/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1005370 sample=10 sequence=3870 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=f775665b427d4514 generation=1
+nsh> [K[26/07/26 00:16:44.187469] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_end result=0 window=1 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+bkota status a249e2832d8c4ceb
+bkota-status-begin request=a249e2832d8c4ceb generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9135
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9143 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3876/9135
+manager state=2 phase=2 image=1 operation=0 progress=1703936/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1007450 sample=140 sequence=3878 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=a249e2832d8c4ceb generation=1
+nsh> [K[26/07/26 00:16:47.336156] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/195 
+bkota status 0add61d1b9ed466c
+bkota-status-begin request=0add61d1b9ed466c generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9153
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9161 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3884/9153
+manager state=2 phase=2 image=1 operation=0 progress=1966080/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1009790 sample=10 sequence=3887 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=0add61d1b9ed466c generation=1
+nsh> [Kbkota status 0e2761e393a04d46
+bkota-status-begin request=0e2761e393a04d46 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9182
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9191 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3897/9182
+manager state=3 phase=3 image=1 operation=0 progress=0/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1013180 sample=10 sequence=3900 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=0e2761e393a04d46 generation=1
+nsh> [K[26/07/26 00:16:53.898500] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=31 scores=878/121/0 max_wake=0 features=372/722 clipped=0
+bkota status 74486d3066924e4c
+bkota-status-begin request=74486d3066924e4c generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9220
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9228 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3913/9220
+manager state=3 phase=3 image=1 operation=0 progress=65536/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1017100 sample=250 sequence=3915 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=74486d3066924e4c generation=1
+nsh> [K[ 1020.495375] [ 8] [  INFO] [cp] [cal] 
+[ 1020.495688] [ 8] [  INFO] [cp] retry_count=5,dlypc_i=2,stateI=[0,0,32,0],dlypc_q=2,stateQ=[0,0,31,0]
+[ 1020.496907] [ 8] [  INFO] [cp] [cal] 
+[ 1020.502157] [ 8] [  INFO] [cp] temp_code:38 - adc_code:493 - adc_trend:[15]:507->[16]:484
+[26/07/26 00:16:57.643875] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/511 
+bkota status 64fac14ac36846d0
+bkota-status-begin request=64fac14ac36846d0 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9257
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9266 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3929/9257
+manager state=3 phase=3 image=1 operation=0 progress=131072/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1021260 sample=200 sequence=3931 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=64fac14ac36846d0 generation=1
+nsh> [Kbkota status 061ff4be2f614684
+bkota-status-begin request=061ff4be2f614684 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9295
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9303 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3945/9295
+manager state=3 phase=3 image=1 operation=0 progress=196608/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1025420 sample=170 sequence=3947 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=061ff4be2f614684 generation=1
+nsh> [K[26/07/26 00:17:03.956812] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=730/269/0 max_wake=0 features=385/631 clipped=0
+bkota status 5f0b897a101f4828
+bkota-status-begin request=5f0b897a101f4828 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9332
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9340 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3961/9332
+manager state=3 phase=3 image=1 operation=0 progress=262144/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1029580 sample=110 sequence=3963 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=5f0b897a101f4828 generation=1
+nsh> [K[26/07/26 00:17:07.778500] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/218 
+bkota status eda50adfb9524e80
+bkota-status-begin request=eda50adfb9524e80 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9370
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9378 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3977/9370
+[ 1035.516188] [ 8] [  INFO] [cp] [cal] 
+[ 1035.517000] [ 8] [  INFO] [cp] temp_code:36 - adc_code:500 - adc_trend:[16]:484->[15]:507
+manager state=3 phase=3 image=1 operation=0 progress=393216/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1033740 sample=100 sequence=3979 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=eda50adfb9524e80 generation=1
+nsh> [K[26/07/26 00:17:13.986625] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=417/582/0 max_wake=0 features=393/643 clipped=0
+bkota status 3238a824331d49f3
+bkota-status-begin request=3238a824331d49f3 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9407
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9416 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3993/9407
+manager state=3 phase=3 image=1 operation=0 progress=458752/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1037900 sample=60 sequence=3995 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=3238a824331d49f3 generation=1
+nsh> [K[26/07/26 00:17:17.958625] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/211 
+bkota status 45e1332d152a4491
+bkota-status-begin request=45e1332d152a4491 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9444
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9453 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4008/9445
+manager state=3 phase=3 image=1 operation=0 progress=524288/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1042070 sample=10 sequence=4011 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=45e1332d152a4491 generation=1
+nsh> [K[26/07/26 00:17:24.035281] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=839/160/0 max_wake=0 features=377/696 clipped=0
+bkota status cdd179ddb0d640ce
+bkota-status-begin request=cdd179ddb0d640ce generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9482
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9491 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4024/9482
+manager state=3 phase=3 image=1 operation=0 progress=589824/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1045990 sample=210 sequence=4026 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=cdd179ddb0d640ce generation=1
+nsh> [K[26/07/26 00:17:28.036187] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/533 
+bkota status 56c83854620a4e23
+bkota-status-begin request=56c83854620a4e23 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9519
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9528 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4040/9519
+manager state=3 phase=3 image=1 operation=0 progress=655360/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1050150 sample=160 sequence=4042 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=56c83854620a4e23 generation=1
+nsh> [Kbkota status 1971841985f44ab0
+bkota-status-begin request=1971841985f44ab0 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9557
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9565 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4056/9557
+manager state=3 phase=3 image=1 operation=0 progress=720896/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1054310 sample=130 sequence=4058 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=1971841985f44ab0 generation=1
+nsh> [K[26/07/26 00:17:34.066687] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=582/417/0 max_wake=0 features=357/627 clipped=0
+bkota status 69968207d3954908
+bkota-status-begin request=69968207d3954908 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9594
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9603 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4072/9594
+manager state=3 phase=3 image=1 operation=0 progress=786432/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1058480 sample=60 sequence=4074 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=69968207d3954908 generation=1
+nsh> [K[26/07/26 00:17:38.162594] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/186 
+bkota status 72a2b124a9924d9e
+bkota-status-begin request=72a2b124a9924d9e generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9633
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9642 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4088/9633
+manager state=3 phase=3 image=1 operation=0 progress=851968/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1062640 sample=230 sequence=4090 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=72a2b124a9924d9e generation=1
+nsh> [K[26/07/26 00:17:44.384906] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=957/42/0 max_wake=0 features=396/670 clipped=0
+bkota status b0b65303a03e4d03
+bkota-status-begin request=b0b65303a03e4d03 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9671
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9680 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4104/9671
+manager state=3 phase=3 image=1 operation=0 progress=917504/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1066800 sample=210 sequence=4106 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=b0b65303a03e4d03 generation=1
+nsh> [K[26/07/26 00:17:48.338844] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/318 
+bkota status 7bcdb136b3fd4366
+bkota-status-begin request=7bcdb136b3fd4366 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9708
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9717 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4120/9708
+manager state=3 phase=3 image=1 operation=0 progress=983040/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1070970 sample=160 sequence=4122 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=7bcdb136b3fd4366 generation=1
+nsh> [Kbkota status 32123dcb92b74af3
+bkota-status-begin request=32123dcb92b74af3 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9746
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9755 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4136/9746
+manager state=3 phase=3 image=1 operation=0 progress=1114112/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1075130 sample=140 sequence=4138 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=32123dcb92b74af3 generation=1
+nsh> [K[26/07/26 00:17:54.388719] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=839/160/0 max_wake=0 features=382/641 clipped=0
+bkota status 2390069aeba84d08
+bkota-status-begin request=2390069aeba84d08 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9783
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9792 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4152/9783
+manager state=3 phase=3 image=1 operation=0 progress=1179648/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1079290 sample=120 sequence=4154 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=2390069aeba84d08 generation=1
+nsh> [K[26/07/26 00:17:58.407750] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/219 
+bkota status 02b866faaf264865
+bkota-status-begin request=02b866faaf264865 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9821
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9830 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4168/9821
+manager state=3 phase=3 image=1 operation=0 progress=1245184/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1083450 sample=70 sequence=4170 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=02b866faaf264865 generation=1
+nsh> [K[26/07/26 00:18:04.417969] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=898/101/0 max_wake=0 features=364/728 clipped=0
+bkota status c6d79ade2dea4399
+bkota-status-begin request=c6d79ade2dea4399 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9858
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9867 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4184/9858
+manager state=3 phase=3 image=1 operation=0 progress=1310720/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1087620 sample=50 sequence=4186 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=c6d79ade2dea4399 generation=1
+nsh> [K[26/07/26 00:18:08.584437] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=45/1157 
+bkota status 1f0299bd88774726
+bkota-status-begin request=1f0299bd88774726 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9896
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9905 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4199/9896
+manager state=3 phase=3 image=1 operation=0 progress=1376256/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1091530 sample=250 sequence=4201 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=1f0299bd88774726 generation=1
+nsh> [Kbkota status 898477879b524755
+bkota-status-begin request=898477879b524755 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9933
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9942 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4215/9933
+manager state=3 phase=3 image=1 operation=0 progress=1441792/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1095700 sample=190 sequence=4217 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=898477879b524755 generation=1
+nsh> [K[26/07/26 00:18:14.448656] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=898/101/0 max_wake=0 features=374/639 clipped=0
+bkota status 90c90dd88b9047c5
+bkota-status-begin request=90c90dd88b9047c5 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=9970
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=9980 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4231/9971
+manager state=3 phase=3 image=1 operation=0 progress=1507328/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1099870 sample=150 sequence=4233 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=90c90dd88b9047c5 generation=1
+nsh> [K[26/07/26 00:18:18.735969] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/202 
+bkota status d01fe3a7fede4278
+bkota-status-begin request=d01fe3a7fede4278 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10008
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10017 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4247/10008
+manager state=3 phase=3 image=1 operation=0 progress=1572864/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1104030 sample=100 sequence=4249 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=d01fe3a7fede4278 generation=1
+nsh> [K[26/07/26 00:18:24.517812] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=878/121/0 max_wake=0 features=378/641 clipped=0
+bkota status c05f0741894f440f
+bkota-status-begin request=c05f0741894f440f generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10045
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10055 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4263/10045
+manager state=3 phase=3 image=1 operation=0 progress=1638400/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1108190 sample=70 sequence=4265 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=c05f0741894f440f generation=1
+nsh> [K[26/07/26 00:18:28.813594] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/158 
+bkota status bf357499e5ca4c83
+bkota-status-begin request=bf357499e5ca4c83 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10083
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10092 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4279/10083
+manager state=3 phase=3 image=1 operation=0 progress=1703936/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1112350 sample=30 sequence=4281 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=bf357499e5ca4c83 generation=1
+nsh> [Kbkota status 020c48f808904911
+bkota-status-begin request=020c48f808904911 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10120
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfs[26/07/26 00:18:34.517562] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=867/132/0 max_wake=0 features=378/684 clipped=0
+r=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10130 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4294/10120
+manager state=3 phase=3 image=1 operation=0 progress=1835008/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1116510 sample=0 sequence=4297 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=020c48f808904911 generation=1
+nsh> [Kbkota status 787451d684874c41
+bkota-status-begin request=787451d684874c41 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10157
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10167 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4310/10158
+manager state=3 phase=3 image=1 operation=0 progress=1900544/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1120420 sample=200 sequence=4312 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=787451d684874c41 generation=1
+nsh> [K[26/07/26 00:18:38.932437] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/237 
+bkota status 269cb043db67488d
+bkota-status-begin request=269cb043db67488d generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10195
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10204 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4326/10195
+manager state=3 phase=3 image=1 operation=0 progress=1966080/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1124580 sample=170 sequence=4328 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=269cb043db67488d generation=1
+nsh> [K[26/07/26 00:18:43.853031] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=poll result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:18:43.853594] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_begin result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:18:43.872281] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_end result=0 window=0 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:18:44.822156] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=984/15/0 max_wake=0 features=391/719 clipped=0
+bkota status 190c3d45878d4979
+bkota-status-begin request=190c3d45878d4979 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10232
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10242 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4342/10232
+manager state=3 phase=3 image=1 operation=0 progress=2031616/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1128740 sample=110 sequence=4344 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=190c3d45878d4979 generation=1
+nsh> [K[26/07/26 00:18:48.937062] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_begin result=0 window=1 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:18:49.012344] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_end result=0 window=1 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:18:49.084875] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/495 
+bkota status 8b224eac5aba4fac
+bkota-status-begin request=8b224eac5aba4fac generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10270
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10279 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4358/10270
+manager state=3 phase=3 image=1 operation=0 progress=2097152/2158592 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1132900 sample=70 sequence=4360 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=8b224eac5aba4fac generation=1
+nsh> [Kbkota status 1730c762097149f6
+bkota-status-begin request=1730c762097149f6 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10307
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800[26/07/26 00:18:55.095625] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=500/500/0 max_wake=0 features=325/631 clipped=0
+ clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10317 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4374/10307
+manager state=4 phase=4 image=0 operation=0 progress=4096/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1137060 sample=40 sequence=4376 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=1730c762097149f6 generation=1
+nsh> [K[26/07/26 00:18:59.106937] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/205 
+bkota status 10641e02d7894f01
+bkota-status-begin request=10641e02d7894f01 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10345
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10354 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4389/10345
+manager state=4 phase=4 image=0 operation=0 progress=65536/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1141230 sample=0 sequence=4392 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=10641e02d7894f01 generation=1
+nsh> [Kbkota status 7938a9614bc047fc
+bkota-status-begin request=7938a9614bc047fc generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10382
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10392 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4405/10382
+manager state=4 phase=4 image=0 operation=0 progress=131072/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1145130 sample=200 sequence=4407 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=7938a9614bc047fc generation=1
+nsh> [K[26/07/26 00:19:05.098125] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=750/250/0 max_wake=0 features=387/642 clipped=0
+bkota status 06b15c2de1644073
+bkota-status-begin request=06b15c2de1644073 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10419
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10429 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4421/10420
+manager state=4 phase=4 image=0 operation=0 progress=196608/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1149300 sample=150 sequence=4423 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=06b15c2de1644073 generation=1
+nsh> [K[26/07/26 00:19:09.256094] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=45/181 
+bkota status a28c51aaf7494c4d
+bkota-status-begin request=a28c51aaf7494c4d generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10457
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10467 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4437/10457
+manager state=4 phase=4 image=0 operation=0 progress=327680/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1153470 sample=90 sequence=4439 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=a28c51aaf7494c4d generation=1
+nsh> [K[26/07/26 00:19:15.149094] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=957/42/0 max_wake=0 features=381/691 clipped=0
+bkota status e5b9777749f44462
+bkota-status-begin request=e5b9777749f44462 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10494
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10504 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4453/10494
+manager state=4 phase=4 image=0 operation=0 progress=393216/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1157630 sample=60 sequence=4455 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=e5b9777749f44462 generation=1
+nsh> [K[26/07/26 00:19:19.453594] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/464 
+bkota status f42a291f13f042ae
+bkota-status-begin request=f42a291f13f042ae generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10531
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10542 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4468/10532
+manager state=4 phase=4 image=0 operation=0 progress=458752/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1161790 sample=20 sequence=4471 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=f42a291f13f042ae generation=1
+nsh> [Kbkota status e4bb052a57ab4f51
+bkota-status-begin request=e4bb052a57ab4f51 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10569
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10579 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4484/10569
+manager state=4 phase=4 image=0 operation=0 progress=524288/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1165690 sample=220 sequence=4486 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=e4bb052a57ab4f51 generation=1
+nsh> [K[26/07/26 00:19:25.237625] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=750/250/0 max_wake=0 features=392/657 clipped=0
+bkota status 56c4c106ad4244c4
+bkota-status-begin request=56c4c106ad4244c4 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10606
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10616 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4500/10606
+manager state=4 phase=4 image=0 operation=0 progress=589824/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1169850 sample=190 sequence=4502 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=56c4c106ad4244c4 generation=1
+nsh> [K[26/07/26 00:19:29.552250] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=49/211 
+bkota status 2f65927b8d21475d
+bkota-status-begin request=2f65927b8d21475d generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10644
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10654 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4516/10644
+manager state=4 phase=4 image=0 operation=0 progress=655360/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1174010 sample=160 sequence=4518 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=2f65927b8d21475d generation=1
+nsh> [K[26/07/26 00:19:35.249437] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=867/132/0 max_wake=0 features=403/630 clipped=0
+bkota status 6b9ef21eb2804c4f
+bkota-status-begin request=6b9ef21eb2804c4f generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10681
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10691 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4532/10681
+manager state=4 phase=4 image=0 operation=0 progress=720896/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1178170 sample=130 sequence=4534 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=6b9ef21eb2804c4f generation=1
+nsh> [K[26/07/26 00:19:39.682719] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/181 
+bkota status 2ff21035c6654e3d
+bkota-status-begin request=2ff21035c6654e3d generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10719
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10729 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4548/10719
+manager state=4 phase=4 image=0 operation=0 progress=786432/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1182330 sample=90 sequence=4550 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=2ff21035c6654e3d generation=1
+nsh> [Kbkota status 5c17ff58632f486e
+bkota-status-begin request=5c17ff58632f486e generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10756
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10767 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4564/10756
+manager state=4 phase=4 image=0 operation=0 progress=851968/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1186490 sample=70 sequence=4566 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=5c17ff58632f486e generation=1
+nsh> [K[26/07/26 00:19:45.276906] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=878/121/0 max_wake=0 features=379/660 clipped=0
+bkota status f505d658abd44429
+bkota-status-begin request=f505d658abd44429 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10793
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10804 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4579/10794
+manager state=4 phase=4 image=0 operation=0 progress=917504/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1190650 sample=10 sequence=4582 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=f505d658abd44429 generation=1
+nsh> [K[26/07/26 00:19:49.864500] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=46/419 
+bkota status 0335694d73904844
+bkota-status-begin request=0335694d73904844 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10831
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10841 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4595/10831
+manager state=4 phase=4 image=0 operation=0 progress=1048576/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1194550 sample=240 sequence=4597 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=0335694d73904844 generation=1
+nsh> [K[26/07/26 00:19:55.277875] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=33 scores=730/269/0 max_wake=0 features=374/673 clipped=0
+bkota status b3c844792ab940a5
+bkota-status-begin request=b3c844792ab940a5 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10868
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10879 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4611/10869
+manager state=4 phase=4 image=0 operation=0 progress=1114112/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1198710 sample=220 sequence=4613 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=b3c844792ab940a5 generation=1
+nsh> [K[26/07/26 00:19:59.924625] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=48/9367 
+bkota status 31eafc8a0f4c4125
+bkota-status-begin request=31eafc8a0f4c4125 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10906
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10916 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4627/10906
+manager state=4 phase=4 image=0 operation=0 progress=1179648/1253376 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1202870 sample=160 sequence=4629 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=31eafc8a0f4c4125 generation=1
+nsh> [Kbkota status be9309470c26490f
+bkota-status-begin request=be9309470c26490f generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=10943
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3575176131 error=754584749 hfsr=c5c5aaed cfsr=67cdfaa8 pc=47d6dbfc lr=bb731125
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=10954 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=4643/10943
+manager state=6 phase=6 image=0 operation=0 progress=1/1 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=1207030 sample=110 sequence=4645 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=be9309470c26490f generation=1
+nsh> [K[26/07/26 00:20:05.527469] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=824/175/0 max_wake=0 features=385/637 clipped=0
+bkota reboot
+bkota: rebooting through the CP whole-device watchdog
+u_bootloader enter
+BClk A5=8407A76C A9=787BC8A4 M1=00000033 M2=05000000
+B1PRIMARY
+partition bl2 @ 0x02640000
+B1PAGE
+bl2 ram @ 0x28020000
+BL2RAM
+B2INIT
+B2ORDB
+B2GO
+B2GORET
+B2GOOK
+B2SELB
+B2APOK
+B2HANDOFF[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:11 was busy: device num:0x1f!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] gpio: 11 is used.Please confirm unmap isn't impact is working module.!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:10 was busy: device num:0x20!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] gpio: 10 is used.Please confirm unmap isn't impact is working module.!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:11 was busy: device num:0x1f!
+[    0.057875] [ 2] [  INFO] [cp] rwnx_cal_set_rfconfig(0x102) phy on; rf off
+[    0.067875] [ 2] [  INFO] [cp] [cal] 
+[    0.068157] [ 2] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.074500] [ 2] [  INFO] [cp] [cal] 
+[    0.078063] [ 2] [  INFO] [cp] get rfcali_mode:1
+[    0.086344] [ 2] [  INFO] [cp] [cal] 
+[    0.086594] [ 2] [  INFO] [cp] cali bias(f)
+[    0.094625] [ 2] [  INFO] [cp] [cal] 
+[    0.094907] [ 2] [  INFO] [cp] temp in otp is:553
+[    0.098875] [ 2] [  INFO] [cp] [cal] 
+[    0.102375] [ 2] [  INFO] [cp] temp_code=36,dmodldosel=4,Dgmdc=7
+[    0.132188] [ 2] [  INFO] [cp] [cal] 
+[    0.132500] [ 2] [  INFO] [cp] retry_count=4,dlypc_i=2,stateI=[0,60,30,0],dlypc_q=2,stateQ=[0,60,30,0]
+[    0.227813] [ 2] [  INFO] [cp] [cal] 
+[    0.228094] [ 2] [  INFO] [cp] cali bias(f)
+[    0.228844] [ 2] [  INFO] [cp] [cal] 
+[    0.229094] [ 2] [  INFO] [cp] calibration_main(1f1862c) over
+[    0.233875] [ 2] [  INFO] [cp] [cal] 
+[    0.237219] [ 2] [  INFO] [cp] rf cali flag in flash: valid
+[    0.242969] [ 2] [  INFO] [cp] flash txpwr table:0xf
+[    0.248469] [ 2] [  INFO] [cp] [cal] 
+[    0.251313] [ 2] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.258969] [ 2] [  INFO] [cp] xtal_cali:46
+[    0.262282] [ 2] [  INFO] [cp] [cal] 
+[    0.265844] [ 2] [  INFO] [cp] --init_xtal = 46
+[    0.270500] [ 2] [  INFO] [cp] [cal] 
+[    0.274000] [ 2] [  INFO] [cp] gtx_dcorPA=0x11->0x11
+[    0.279063] [ 2] [  INFO] [cp] [cal] 
+[    0.282563] [ 2] [  INFO] [cp] -----pwr_gain:40, rate=54, g_idx:40, shift_b:0, shift_g:0
+[    0.290688] [ 2] [  INFO] [cp] [cal] 
+[    0.294219] [ 2] [  INFO] [cp] idx:40=40+(0),r:54,xtal:46,pwr_gain:a0ab7128
+[    0.303313] [ 2] [  INFO] [cp] [wifi] 
+[    0.304875] [ 2] [  INFO] [cp] wifi inited(1) ret(0)
+[    0.312657] [ 2] [  INFO] [cp] BSDK SRAM HEAP PASS size=16384
+[    0.315532] [ 2] [  INFO] [cp] BPSR SYSTEM HEAP PASS size=98304
+[    0.321438] [ 2] [  INFO] [cp] BPSR BOOT PASS id=8d08 config=8d1a capacity=16777216 heap=60700000+131072 raw=0/0 mpu=1
+[    0.352750] [ 8] [  INFO] [cp] [cal] 
+[    0.353688] [ 8] [  INFO] [cp] temp_code:35 - adc_code:506 - adc_trend:[13]:553->[15]:507
+[    0.356813] [ 8] [  INFO] [cp] [cal] 
+[    0.357532] [ 8] [  INFO] [cp] -----pwr_gain:40, rate=54, g_idx:40, shift_b:0, shift_g:1
+[    0.366157] [ 8] [  INFO] [cp] [cal] 
+[    0.368719] [ 8] [  INFO] [cp] idx:41=40+(1),r:54,xtal:44,pwr_gain:a0ab7131
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] [hal] 
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] gpio: 20 is used.Please confirm unmap isn't impact is working module.!
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] [hal] 
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] gpio: 21 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:00.019031] [CPU0] [ 5] [NOTICE] [ap] BPSR AP SYSTEM HEAP base=60800000 size=4194304
+[26/07/26 00:00:00.041063] [CPU0] [ 5] [  INFO] [ap] BK7258 USBMODE RPC READY endpoint=bk7258-usbmode-v1
+[    0.489375] [12] [  INFO] [cp] cif_handle_bk_cmd_get_mac_addr_req[26/07/26 00:00:00.101781] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.102250] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[0]=0x2805960c, pattern_addr=0x28059608
+[26/07/26 00:00:00.102625] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.102875] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[1]=0x2805992c, pattern_addr=0x28059928
+[26/07/26 00:00:00.103250] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.103469] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[2]=0x28059c4c, pattern_addr=0x28059c48
+
+[    0.543500] [12] [  INFO] [cp] base mac: c8:47:8c:76:08:3b
+[    0.570625] [13] [  INFO] [cp] [ble] 
+[    0.570875] [13] [  INFO] [cp] bt_feature_adapter_init _is_gatt_discovery_auto 1
+[    0.571313] [13] [  INFO] [cp] [ble] 
+[    0.573875] [13] [  INFO] [cp] bt_feature_adapter_init _ignore_smp_key_distr_all_zero 0
+[    0.581875] [13] [  INFO] [cp] [ble] 
+[    0.585469] [13] [  INFO] [cp] bt_feature_adapter_init _ignore_smp_already_pair 0
+[    0.593000] [13] [  INFO] [cp] [bt_ipc] 
+[    0.596813] [13] [  INFO] [cp] bt_ipc_init bt ipc already initialised
+[    0.603563] [13] [  INFO] [cp] [ble] 
+[    0.606844] [13] [  INFO] [cp] ble_entry run ble task with stack size 3072
+[    0.615188] [19] [  INFO] [cp] [ble] 
+[    0.617313] [19] [  INFO] [cp] ble mac: c8:47:8c:76:08:3c
+[    0.622782] [19] [  INFO] [cp] [ble] 
+[    0.626313] [19] [  INFO] [cp] kernel_mem_init type 0 size 3144
+[    0.632250] [19] [  INFO] [cp] [ble] 
+[    0.635813] [19] [  INFO] [cp] kernel_mem_init type 1 size 14508
+[    0.641875] [19] [  INFO] [cp] [ble] 
+[    0.645438] [19] [  INFO] [cp] kernel_mem_init type 2 size 668
+[    0.652282] [19] [  INFO] [cp] [cal] 
+[    0.654875] [19] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.661719] [19] [  INFO] [cp] [ble] 
+[    0.665250] [19] [  INFO] [cp] ble_thread_main cali_ready_status:0xf, ble_cali_staus: 8
+[    0.673282] [19] [  INFO] [cp] [ble] 
+[    0.676844] [19] [  INFO] [cp] enter normal mode
+[26/07/26 00:00:00.417563] [CPU0] [27] [  INFO] [ap] BK7258 BT: accepted unsupported Host Buffer Size with Host flow control disabled
+[26/07/26 00:00:00.471969] [CPU0] [ 5] [  INFO] [ap] AIDK user green LED P41 output=0 ret=0
+[26/07/26 00:00:00.473531] [CPU0] [ 5] [  INFO] [ap] BDAC BOOT PASS board=AIDK AI Toy dev=/dev/audio/pcm0p rate=16000 frame=640 queue=8 pa=P50 active=high
+[26/07/26 00:00:00.474000] [CPU0] [ 5] [  INFO] [ap] bk7258: /dev/rtc0 ready (calendar time is volatile)
+[    0.901532] [ 2] [  INFO] [cp] BOTA TRIAL ARM slot=1 counter=3
+[26/07/26 00:00:00.511469] [CPU0] [ 5] [  INFO] [ap] BK7258 USBCDC: ready consumer=/dev/ttyGS0 vid=1209 pid=0001
+[26/07/26 00:00:00.541125] [CPU0] [ 5] [  INFO] [ap] AIDK DEFERRED SCHEDULED pid=28 priority=80
+[26/07/26 00:00:00.569844] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:boot
+[26/07/26 00:00:00.571625] [CPU0] [29] [  INFO] [ap] pfw domain:MusicVolumeDomain switch to conf:index-8
+[26/07/26 00:00:00.572313] [CPU0] [29] [  INFO] [ap] cmd:set_parameter args:volume=10^(-4*(15-8)/20)
+[26/07/26 00:00:00.572719] [CPU0] [29] [  INFO] [ap] Parsing args: volume=10^(-4*(15-8)/20)
+[26/07/26 00:00:00.573250] [CPU0] [29] [  INFO] [ap] Parsed Key: volume, Value: 10^(-4*(15-8)/20)
+[26/07/26 00:00:00.581313] [CPU0] [ 5] [NOTICE] [ap] BKVOICE MEDIA ready volume=8
+[26/07/26 00:00:00.582563] [CPU0] [ 5] [  INFO] [ap] BKPROV SERVICE READY endpoint=bkprov-v1
+[26/07/26 00:00:00.585344] [CPU0] [ 5] [  INFO] [ap] BKHAPTIC SERVICE READY endpoint=bkhaptic-v1 adapter=board
+[26/07/26 00:00:00.586094] [CPU0] [ 5] [  INFO] [ap] BKNFC SERVICE READY endpoint=bknfc-v1 device=/dev/nfc0 privacy=presence-only
+[26/07/26 00:00:00.587219] [CPU0] [ 5] [  INFO] [ap] BKHEALTH SERVICE READY endpoint=bkhealth-v1 battery=/dev/bat0 temperature=raw-first percent=unavailable
+[26/07/26 00:00:00.589438] [CPU0] [ 5] [  INFO] [ap] BKMOTION SERVICE READY endpoint=bkmotion-v1 device=/dev/uorb/sensor_accel0 privacy=telemetry-only
+[26/07/26 00:00:00.590625] [CPU0] [ 5] [  INFO] [ap] BKDISPLAY RPC READY endpoint=bkdisplay-v1
+[26/07/26 00:00:00.591750] [CPU0] [ 5] [  INFO] [ap] BKDISPLAY SERVICE SCHEDULED storage=/dev/mmcsd0 default=shaniu-default-v1.bkep mapping=unverified
+[26/07/26 00:00:00.598250] [CPU0] [58] [  INFO] [ap] bk7258: runtime skill installed: /data/agent/skills/device-assistant.md
+[26/07/26 00:00:00.602281] [CPU0] [58] [  INFO] [ap] BKSKILL builtin_install result=0
+[26/07/26 00:00:00.603094] [CPU0] [58] [  INFO] [ap] [cfgstore] Config store ready at /data/agent/config/config.json
+[26/07/26 00:00:00.603469] [CPU0] [58] [  INFO] [ap] [bus] Message bus initialized (depth 16)
+[26/07/26 00:00:00.603781] [CPU0] [58] [  INFO] [ap] [memory] Initializing memory store at /data/agent
+[26/07/26 00:00:00.606219] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/SOUL.md
+[26/07/26 00:00:00.607031] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/USER.md
+[26/07/26 00:00:00.607750] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/memory/MEMORY.md
+[26/07/26 00:00:00.608469] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/HEARTBEAT.md
+[26/07/26 00:00:00.609188] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/cron.json
+[26/07/26 00:00:00.609813] [CPU0] [58] [  INFO] [ap] [memory] Created directory: /data/agent/memory/daily
+[26/07/26 00:00:00.610313] [CPU0] [58] [  INFO] [ap] [memory] Memory store initialized successfully
+[26/07/26 00:00:00.610656] [CPU0] [58] [  INFO] [ap] [session] Session manager initialized at /data/agent/sessions
+[26/07/26 00:00:00.612969] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED START
+[26/07/26 00:00:00.614906] [CPU0] [49] [  WARN] [ap] BKNFC idle field release pending: -2
+[26/07/26 00:00:00.613344] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sdio-enter
+[26/07/26 00:00:00.616094] [CPU0] [28] [  INFO] [ap] BSDIO stage=lower-enter
+[26/07/26 00:00:00.616438] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=prepare-enter wide=4
+[26/07/26 00:00:00.617094] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:00.617406] [CPU0] [28] [  INFO] [ap] gpio: 52 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:00.630313] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=prepare-pass elapsed=20 ms
+[26/07/26 00:00:00.630656] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=driver-enter
+[26/07/26 00:00:00.631500] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=driver-pass elapsed=20 ms
+[26/07/26 00:00:00.631844] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=host-enter width=1
+[26/07/26 00:00:00.611000] [CPU0] [58] [  INFO] [ap] [proxy] Loading proxy config...
+[26/07/26 00:00:00.669000] [CPU0] [58] [  INFO] [ap] [proxy] No proxy (direct connection)
+[26/07/26 00:00:00.671844] [CPU0] [58] [  WARN] [ap] [llm] No API key. Use CLI: set_llm <preset> <key>
+[26/07/26 00:00:00.672906] [CPU0] [58] [  INFO] [ap] [llm_router] Router initialized: 0 backends, profile=0
+[26/07/26 00:00:00.673250] [CPU0] [58] [  INFO] [ap] [guard] Tool guard initialized (max_input=32768, rate_window=60s, rate_max=10)
+[26/07/26 00:00:00.673656] [CPU0] [58] [  INFO] [ap] [tools] Registered tool provider: bk7258-device
+[26/07/26 00:00:00.673969] [CPU0] [58] [  INFO] [ap] [tools] Registered tool provider: bk7258-camera
+[26/07/26 00:00:00.674313] [CPU0] [58] [  INFO] [ap] [agent] Agent loop initialized
+[26/07/26 00:00:00.674719] [CPU0] [58] [  INFO] [ap] [voice] Voice channel initializing
+[26/07/26 00:00:00.675313] [CPU0] [58] [NOTICE] [ap] BKCAPTURE source=development-startup no-cloud
+[26/07/26 00:00:00.675656] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=open-enter
+[26/07/26 00:00:00.766906] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:00.775063] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:00.783906] [CPU0] [88] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:00.640719] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:00.789250] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=poll result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:00.790250] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_begin result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:01.051625] [CPU0] [28] [  INFO] [ap] BKSDIO TX DMA channel=0 RX=cpu-fifo
+[26/07/26 00:00:01.083438] [CPU0] [28] [  INFO] [ap] BKSDIO INIT PASS width=1 elapsed=470 ms
+[26/07/26 00:00:01.083844] [CPU0] [28] [  INFO] [ap] BSDIO stage=lower-pass elapsed=470 ms
+[26/07/26 00:00:01.084188] [CPU0] [28] [  INFO] [ap] BSDIO stage=mmcsd-enter slot=0
+BKFACTORY storage ready=1 result=0
+BK7258 SYSINIT PASS
+[    1.519438] [23] [  INFO] [cp] BK7258 FINALINIT PASS
+[    1.523938] [25] [  INFO] [cp] BKKEYS source=/dev/buttons started=1 result=0
+BK7258 RCS PASS
+
+NuttShell (NSH)
+nsh> [K[26/07/26 00:00:01.140750] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:01.141719] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:01.142875] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:01.180250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:01.184531] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60798770 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:01.189156] [CPU0] [12] [  INFO] [ap] BKKEYS CP link result=0
+[26/07/26 00:00:01.202563] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:capture
+[26/07/26 00:00:01.203094] [CPU0] [29] [  INFO] [ap] Pending command: link _
+[26/07/26 00:00:01.203531] [CPU0] [29] [  INFO] [ap] process adevsrc@pcm0c link _
+[26/07/26 00:00:01.221656] [CPU0] [12] [  INFO] [ap] BKKEYS input ready=1 mask=0
+[26/07/26 00:00:01.223438] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:01.228500] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=0 sample=0 bytes=640 peak=32767 dc=18081 clipped_permyriad=4062 result=0
+[26/07/26 00:00:01.229688] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=1 sample=320 bytes=640 peak=3847 dc=2496 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.232406] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=2 sample=640 bytes=640 peak=1815 dc=1209 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.233094] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=3 sample=960 bytes=640 peak=973 dc=642 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.242594] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_end result=0 window=0 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:01.244500] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:01.249156] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=4 sample=1280 bytes=640 peak=598 dc=377 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.269188] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=5 sample=1600 bytes=640 peak=476 dc=249 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.288969] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=6 sample=1920 bytes=640 peak=357 dc=152 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.309750] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=7 sample=2240 bytes=640 peak=289 dc=104 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.329063] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=8 sample=2560 bytes=640 peak=306 dc=79 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.349625] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=9 sample=2880 bytes=640 peak=281 dc=56 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.350938] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 summary rate=16000 channels=1 bits=16 reads=10 samples=3200 elapsed_ms=128 peak=32767 dc=2344 clipped_samples=130
+[26/07/26 00:00:01.351250] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=abort-enter bytes=6400 result=0
+[26/07/26 00:00:01.370563] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:01.371406] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60798770 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:01.372094] [CPU0] [88] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:01.374344] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=abort-return result=0
+[26/07/26 00:00:01.384625] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:01.385625] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:01.386844] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:01.388594] [CPU0] [58] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,3200) count=3200 rms=7337 peak=32767 dc=2344 clipped_permyriad=406 max_receive_interval_ms=21 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:01.389469] [CPU0] [58] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:01.389688] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=close-return result=0
+[26/07/26 00:00:01.390063] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 bytes=6400 result=0 abort=0 close=0 cleanup=0 no-cloud
+[26/07/26 00:00:01.603438] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:01.693125] [CPU0] [28] [  INFO] [ap] BKSDIO TX DMA channel=0 RX=cpu-fifo
+[26/07/26 00:00:01.742938] [CPU0] [28] [  INFO] [ap] BSDIO BOOT PASS slot=0 elapsed=1130 ms
+[26/07/26 00:00:01.743344] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sdio-pass elapsed=1130 ms
+[26/07/26 00:00:01.743656] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=lcd-enter
+[26/07/26 00:00:01.937938] [CPU0] [58] [NOTICE] [ap] BKWAV session=0 samples=3200 file=/recordings/pcm-0002.wav volume=0
+[26/07/26 00:00:01.938500] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=open-enter
+[26/07/26 00:00:01.956688] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:01.975188] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:01.991531] [CPU0] [97] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:01.993219] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:01.996406] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:01.996781] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:01.997313] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:01.997594] [CPU0] [28] [  INFO] [ap] gpio: 6 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:01.998125] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:01.999750] [CPU0] [28] [  INFO] [ap] gpio: 7 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.004375] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:02.004719] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:02.005531] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.005813] [CPU0] [28] [  INFO] [ap] gpio: 45 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.006250] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:02.006531] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:02.006906] [CPU0] [28] [  INFO] [ap] [err] 
+[26/07/26 00:00:02.007188] [CPU0] [28] [  INFO] [ap] lcd_spi_device_gpio_init 119: ret=-0x200e
+[26/07/26 00:00:02.082188] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:02.082531] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:02.082844] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:02.120125] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:02.123094] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.123500] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.132688] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60792700 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:02.139438] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=0 sample=0 bytes=640 peak=32767 dc=17474 clipped_permyriad=3875 result=0
+[26/07/26 00:00:02.140125] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=1 sample=320 bytes=640 peak=3828 dc=2498 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.148000] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=2 sample=640 bytes=640 peak=1652 dc=1186 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.167969] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=3 sample=960 bytes=640 peak=1150 dc=641 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.187969] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=4 sample=1280 bytes=640 peak=671 dc=369 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.208000] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=5 sample=1600 bytes=640 peak=418 dc=227 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.228000] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=6 sample=1920 bytes=640 peak=354 dc=145 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.240594] [CPU0] [28] [  INFO] [ap] [lcd_spi_drv] 
+[26/07/26 00:00:02.240906] [CPU0] [28] [  INFO] [ap] bk_lcd_spi_init[1] is complete
+[26/07/26 00:00:02.248094] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=7 sample=2240 bytes=640 peak=293 dc=101 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.268063] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=8 sample=2560 bytes=640 peak=282 dc=83 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.287938] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=9 sample=2880 bytes=640 peak=199 dc=53 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.288375] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 summary rate=16000 channels=1 bits=16 reads=10 samples=3200 elapsed_ms=295 peak=32767 dc=2278 clipped_samples=124
+[26/07/26 00:00:02.288656] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=abort-enter bytes=6400 result=0
+[26/07/26 00:00:02.309344] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:02.310469] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60792700 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:02.311125] [CPU0] [97] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:02.313375] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=abort-return result=0
+[26/07/26 00:00:02.323438] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:02.324469] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:02.325656] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:02.327406] [CPU0] [58] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,3200) count=3200 rms=7246 peak=32767 dc=2278 clipped_permyriad=387 max_receive_interval_ms=20 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:02.328281] [CPU0] [58] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:02.328531] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=close-return result=0
+[26/07/26 00:00:02.328750] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 bytes=6400 result=0 abort=0 close=0 cleanup=0 no-cloud
+[26/07/26 00:00:02.456969] [CPU0] [58] [NOTICE] [ap] BKWAV session=1 samples=3200 file=/recordings/pcm-0003.wav volume=0
+[26/07/26 00:00:02.457625] [CPU0] [58] [NOTICE] [ap] BKCAPTURE validation result=0
+[26/07/26 00:00:02.526469] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.542406] [CPU0] [12] [  INFO] [ap] BKKEYS input ready=1 mask=0
+[26/07/26 00:00:02.545188] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:02.562875] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:02.576656] [CPU0] [102] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.578563] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:02.603500] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:02.603813] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:02.604094] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:02.612781] [CPU0] [28] [  INFO] [ap] AIDK GC9D01 panel ready fb=0 spi=1 dc=P5 reset=P45
+[26/07/26 00:00:02.640125] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:02.643000] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.643406] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.654219] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60765b10 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:02.664031] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff first_sample=0 queued_samples=640
+[26/07/26 00:00:02.664438] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff raw_pcm samples=[0,640) count=640 rms=15982 peak=32767 dc=9503 clipped_permyriad=1859 max_receive_interval_ms=0 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:02.668969] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=e1
+[26/07/26 00:00:02.731313] [CPU0] [108] [  INFO] [ap] [voice] recording worker started
+[26/07/26 00:00:02.731719] [CPU0] [108] [  INFO] [ap] [voice] ASR mode=batch
+[26/07/26 00:00:02.732188] [CPU0] [108] [  INFO] [ap] [voice] chunk#1: 3200 bytes, peak=32767
+[26/07/26 00:00:02.732656] [CPU0] [108] [  INFO] [ap] [voice] chunk#2: 640 bytes, peak=432
+[26/07/26 00:00:02.733063] [CPU0] [106] [  INFO] [ap] [voice] recording started mode=auto
+[26/07/26 00:00:02.749219] [CPU0] [108] [  INFO] [ap] [voice] chunk#3: 640 bytes, peak=339
+[26/07/26 00:00:02.784531] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.785000] [CPU0] [28] [  INFO] [ap] gpio: 23 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.791313] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.791844] [CPU0] [28] [  INFO] [ap] gpio: 22 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.792406] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.792688] [CPU0] [28] [  INFO] [ap] gpio: 24 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.793281] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.793531] [CPU0] [28] [  INFO] [ap] gpio: 26 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.796844] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.797344] [CPU0] [28] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.798281] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.798469] [CPU0] [28] [  INFO] [ap] gpio: 6 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.801875] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.802156] [CPU0] [28] [  INFO] [ap] gpio: 7 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.921500] [CPU0] [108] [  WARN] [ap] [voice] capture read returned -125, stopping
+[26/07/26 00:00:02.921906] [CPU0] [108] [  INFO] [ap] [voice] recording thread exit: 11 chunks, 9600 read, 0 sent (abnormal)
+[26/07/26 00:00:02.922531] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=2922 stage=endpoint_end value=0 result=0
+[26/07/26 00:00:02.930594] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:02.931438] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60765b10 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:02.932125] [CPU0] [102] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:02.945813] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:02.948094] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:02.953688] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:02.956375] [CPU0] [106] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,4800) count=4800 rms=5847 peak=32767 dc=1455 clipped_permyriad=247 max_receive_interval_ms=22 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:02.957219] [CPU0] [106] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:02.957438] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=2957 stage=capture_closed value=0 result=0
+[26/07/26 00:00:02.957781] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=2957 stage=asr_final value=0 result=-125
+[26/07/26 00:00:02.958031] [CPU0] [106] [  INFO] [ap] [voice] request=1 complete=-125
+[26/07/26 00:00:02.958281] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=2958 stage=channel_idle value=0 result=-125
+[26/07/26 00:00:02.980281] [CPU0] [58] [NOTICE] [ap] BKVOICECAP session=0 handoff_bytes=640 cancel=0 idle=1 cleanup=0 no-cloud
+[26/07/26 00:00:02.982094] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:02.983031] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:03.041063] [CPU0] [28] [  INFO] [ap] [lcd_spi_drv] 
+[26/07/26 00:00:03.041469] [CPU0] [28] [  INFO] [ap] bk_lcd_spi_init[0] is complete
+[26/07/26 00:00:03.143188] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.159438] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:03.177719] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:03.192750] [CPU0] [109] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:03.195281] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:03.221656] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:03.222000] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:03.222250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:03.260094] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:03.263094] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.264094] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:03.279313] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60793a80 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:03.289125] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff first_sample=0 queued_samples=320
+[26/07/26 00:00:03.289594] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff raw_pcm samples=[0,320) count=320 rms=22467 peak=32767 dc=16526 clipped_permyriad=3781 max_receive_interval_ms=0 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:03.293156] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=e1
+[26/07/26 00:00:03.294438] [CPU0] [123] [  INFO] [ap] [voice] recording worker started
+[26/07/26 00:00:03.294813] [CPU0] [123] [  INFO] [ap] [voice] ASR mode=batch
+[26/07/26 00:00:03.296094] [CPU0] [123] [  INFO] [ap] [voice] chunk#1: 1920 bytes, peak=32767
+[26/07/26 00:00:03.297094] [CPU0] [120] [  INFO] [ap] [voice] recording started mode=auto
+[26/07/26 00:00:03.307500] [CPU0] [123] [  INFO] [ap] [voice] chunk#2: 640 bytes, peak=962
+[26/07/26 00:00:03.381313] [CPU0] [43] [  INFO] [ap] BKBOOTSTRAP identity ready=1 native=1 result=0
+[26/07/26 00:00:03.402594] [CPU0] [123] [  INFO] [ap] [voice] chunk#3: 2560 bytes, peak=614
+[26/07/26 00:00:03.532063] [CPU0] [28] [  INFO] [ap] AIDK GC9D01 panel ready fb=1 spi=0 dc=P7 reset=P6
+[26/07/26 00:00:03.548406] [CPU0] [28] [  INFO] [ap] AIDK LCD BOOT PASS panel=GC9D01 size=160x160 dev=/dev/fb0,/dev/fb1 backlight=P25 shared ldo=P52
+[26/07/26 00:00:03.548719] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=lcd-pass elapsed=2930 ms
+[26/07/26 00:00:03.548938] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=camera-enter
+[26/07/26 00:00:03.549188] [CPU0] [28] [  INFO] [ap] AIDK GC2145 memory plan: frames=2 frame=102400 encode=20480 align=32
+[26/07/26 00:00:03.549594] [CPU0] [28] [  INFO] [ap] AIDK GC2145 registered: /dev/video0 640x480@30 MJPEG
+[26/07/26 00:00:03.549844] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=camera-pass elapsed=2930 ms
+[26/07/26 00:00:03.550750] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sc7a20-enter
+[26/07/26 00:00:03.553094] [CPU0] [123] [  WARN] [ap] [voice] capture read returned -125, stopping
+[26/07/26 00:00:03.553969] [CPU0] [123] [  INFO] [ap] [voice] recording thread exit: 10 chunks, 9600 read, 0 sent (abnormal)
+[26/07/26 00:00:03.556625] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3556 stage=endpoint_end value=0 result=0
+[26/07/26 00:00:03.568719] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:03.569563] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60793a80 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:03.570438] [CPU0] [109] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:03.584969] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.586375] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:03.587250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:03.589031] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:03.591375] [CPU0] [120] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,5120) count=5120 rms=5661 peak=32767 dc=1356 clipped_permyriad=236 max_receive_interval_ms=89 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:03.592250] [CPU0] [120] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:03.592500] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3592 stage=capture_closed value=0 result=0
+[26/07/26 00:00:03.592875] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3592 stage=asr_final value=0 result=-125
+[26/07/26 00:00:03.593125] [CPU0] [120] [  INFO] [ap] [voice] request=2 complete=-125
+[26/07/26 00:00:03.593375] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3593 stage=channel_idle value=0 result=-125
+[26/07/26 00:00:03.600594] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:03.601594] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:03.611156] [CPU0] [58] [NOTICE] [ap] BKVOICECAP session=1 handoff_bytes=640 cancel=0 idle=1 cleanup=0 no-cloud
+[26/07/26 00:00:03.611469] [CPU0] [58] [NOTICE] [ap] BKVOICECAP validation result=0
+[26/07/26 00:00:03.611688] [CPU0] [58] [NOTICE] [ap] BKAUDIO source=development-startup no-capture
+[26/07/26 00:00:03.611938] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=open-enter
+[26/07/26 00:00:03.676813] [CPU0] [55] [  WARN] [ap] BKDISPLAY RENDER WAIT stage=store-resolve ret=-2
+[26/07/26 00:00:03.730844] [CPU0] [28] [  WARN] [ap] AIDK SC7A20H I2C recovery: lines=1/1->1/1 clocks=0 ret=0 restore=0
+[26/07/26 00:00:03.893188] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.905563] [CPU0] [124] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:03.906125] [CPU0] [124] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:03.933781] [CPU0] [28] [  WARN] [ap] AIDK SC7A20H I2C retry after timeout: 0
+[26/07/26 00:00:04.021188] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.035438] [CPU0] [124] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.037938] [CPU0] [124] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.038344] [CPU0] [124] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.038750] [CPU0] [124] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.052188] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.052656] [CPU0] [29] [  INFO] [ap] cmd:link args:0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.055000] [CPU0] [124] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.061719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_hw_params:484] negotiate format:16, channels:1, rate:16000
+[26/07/26 00:00:04.062281] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:482] configure. f:10, ch:1, rate:16000
+[26/07/26 00:00:04.063625] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:520] config buffer info. n:4, size:640
+[26/07/26 00:00:04.064500] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:04.065031] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:04.065469] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_set_volume:448] set volume:1.000000
+[26/07/26 00:00:04.067188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:473] device         : pcm0p
+[26/07/26 00:00:04.067594] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:474] stream         : PLAYBACK
+[26/07/26 00:00:04.067906] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:475] access         : RW_INTERLEAVED
+[26/07/26 00:00:04.068188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:476] format         : S16_LE
+[26/07/26 00:00:04.069156] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:477] channels       : 1
+[26/07/26 00:00:04.070125] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:478] rate           : 16000
+[26/07/26 00:00:04.070938] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:479] period         : 4
+[26/07/26 00:00:04.071688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:480] period_time    : 20000
+[26/07/26 00:00:04.072031] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:481] period_frames  : 320
+[26/07/26 00:00:04.072375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:485] start_threshold: 1280
+[26/07/26 00:00:04.072688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:739] format       : S16_LE
+[26/07/26 00:00:04.073000] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:740] channels     : 1
+[26/07/26 00:00:04.073344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:741] rate         : 16000
+[26/07/26 00:00:04.073688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:742] period       : 4
+[26/07/26 00:00:04.074875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:743] period_time  : 20000
+[26/07/26 00:00:04.075719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:744] period_frames: 320
+[26/07/26 00:00:04.076063] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:745] period_bytes : 640
+[26/07/26 00:00:04.076375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:747] buffer_frames: 1280
+[26/07/26 00:00:04.076719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:749] buffer_bytes : 2560
+[26/07/26 00:00:04.078813] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=drain-enter
+[26/07/26 00:00:04.080813] [CPU0] [124] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.081531] [CPU0] [124] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.241188] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-2
+[26/07/26 00:00:04.361563] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_begin result=0 window=1 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+bkwifi connect 25000
+SSID: [26/07/26 00:00:04.444938] [CPU0] [28] [  INFO] [ap] AIDK SC7A20H registered: /dev/uorb/sensor_accel0
+[26/07/26 00:00:04.445313] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sc7a20-pass elapsed=3830 ms
+[26/07/26 00:00:04.445625] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=mfrc522-enter
+[26/07/26 00:00:04.484063] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_end result=0 window=1 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:04.486938] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:04.487281] [CPU0] [28] [  INFO] [ap] gpio: 0 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:04.487719] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:04.487906] [CPU0] [28] [  INFO] [ap] gpio: 1 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:04.489125] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=open-ready cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.489531] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=0 value=9f
+[26/07/26 00:00:04.489781] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.495094] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=1 value=9f
+[26/07/26 00:00:04.495656] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.500594] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=2 value=b7
+[26/07/26 00:00:04.502031] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.505844] [CPU0] [28] [  INFO] [ap] AIDK MFRC522 UART probe: attempt=1 speed=eb/eb version=92 ret=0
+[26/07/26 00:00:04.506250] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=3 value=01
+[26/07/26 00:00:04.506500] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.523156] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=drain-return result=0
+[26/07/26 00:00:04.523563] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=close-enter
+[26/07/26 00:00:04.523781] [CPU0] [58] [  INFO] [ap] [audio_pb] closing (8192 bytes written)
+[26/07/26 00:00:04.524781] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 unlink _
+[26/07/26 00:00:04.525125] [CPU0] [29] [  INFO] [ap] cmd:unlink args:(null)
+[26/07/26 00:00:04.527844] [CPU0] [124] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:04.533406] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 accepted_bytes=8192 result=0 close=0
+[26/07/26 00:00:04.533719] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=open-enter
+[26/07/26 00:00:04.544094] [CPU0] [127] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:04.544500] [CPU0] [127] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:04.641438] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.650813] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.665625] [CPU0] [127] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.668906] [CPU0] [127] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.669344] [CPU0] [127] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.670094] [CPU0] [127] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.681875] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.682250] [CPU0] [29] [  INFO] [ap] cmd:link args:0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.684375] [CPU0] [127] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.687500] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=cancel-enter
+[26/07/26 00:00:04.688438] [CPU0] [127] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.690625] [CPU0] [127] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.692375] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 unlink _
+[26/07/26 00:00:04.692719] [CPU0] [29] [  INFO] [ap] cmd:unlink args:(null)
+[26/07/26 00:00:04.695438] [CPU0] [127] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:04.698188] [CPU0] [58] [NOTICE] [ap] BKAUDIO cancel write=-125 drain=-125
+[26/07/26 00:00:04.698469] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=close-enter
+[26/07/26 00:00:04.698719] [CPU0] [58] [  INFO] [ap] [audio_pb] closing (8192 bytes written)
+[26/07/26 00:00:04.703125] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 accepted_bytes=8192 result=0 close=0
+[26/07/26 00:00:04.703438] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=open-enter
+[26/07/26 00:00:04.712938] [CPU0] [139] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:04.713344] [CPU0] [139] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:04.721313] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.722188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.722531] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_close:853] device:pcm0p
+[26/07/26 00:00:04.722781] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.729781] [CPU0] [28] [  INFO] [ap] AIDK MFRC522 registered: /dev/nfc0 via UART1
+[26/07/26 00:00:04.730438] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=mfrc522-pass elapsed=4120 ms
+[26/07/26 00:00:04.730656] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=battery-enter
+[26/07/26 00:00:04.732156] [CPU0] [28] [  INFO] [ap] AIDK ETA4322 registered: /dev/bat0
+[26/07/26 00:00:04.732438] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=battery-pass elapsed=4120 ms
+[26/07/26 00:00:04.749156] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED DONE failures=0 elapsed=4130 ms
+[26/07/26 00:00:04.820875] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.834844] [CPU0] [139] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.837688] [CPU0] [139] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.838063] [CPU0] [139] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.838406] [CPU0] [139] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.849188] [CPU0] [139] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.849719] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=drain-enter
+[26/07/26 00:00:04.893219] [CPU0] [49] [  INFO] [ap] BKNFC idle field released
+
+Password (empty for open network): BKWIFI RESULT operation=connect status=0 link=3 rssi=-43 ip=10.251.134.84 mask=255.255.255.0 router=10.251.134.214
+[    8.577313] [ 8] [  INFO] [cp] [cal] 
+[    8.577657] [ 8] [  INFO] [cp] temp_code:36 - adc_code:501 - adc_trend:[16]:484->[15]:507
+bkota status 997b06b781fc43a8
+bkota-status-begin request=997b06b781fc43a8 generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=70
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=76 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=22/70
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=6670 sample=70 sequence=25 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=25 elapsed=7710 stable=0 confirm=0 worker=70/70 error=0
+bkota-status-end request=997b06b781fc43a8 generation=1
+nsh> [K[26/07/26 00:00:08.391406] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:09.081219] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:09.118188] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:09.153438] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:09.391625] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:10.092250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:10.126781] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:10.161313] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:10.401188] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:11.110063] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:11.147625] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:11.183281] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:11.421094] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:12.132781] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:12.167875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:12.204719] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:12.450938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:13.153063] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:13.188781] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:13.225656] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+bkota status 4e9300f169034489
+bkota-status-begin request=4e9300f169034489 generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=117
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=123 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=41/117
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=11870 sample=10 sequence=45 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=45 elapsed=12910 stable=0 confirm=0 worker=10/10 error=0
+bkota-status-end request=4e9300f169034489 generation=1
+nsh> [K[26/07/26 00:00:13.461875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:14.162844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:14.197875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:14.231000] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:14.470719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:15.172750] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:15.206594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:15.239813] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:15.480719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:16.179344] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:16.216906] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:16.248500] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:16.480844] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:17.211500] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:17.246313] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:17.277281] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:17.512313] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:18.221313] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:18.256594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:18.289156] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+bkota status 3660f01c06644c8b
+bkota-status-begin request=3660f01c06644c8b generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=163
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=169 r[26/07/26 00:00:18.530844] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+eady=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=61/164
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=16830 sample=190 sequence=64 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=64 elapsed=17870 stable=0 confirm=0 worker=190/190 error=0
+bkota-status-end request=3660f01c06644c8b generation=1
+nsh> [K[26/07/26 00:00:19.232813] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:19.268250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:19.303219] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:19.551281] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:20.240250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:20.278656] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:20.310063] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:20.551469] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:21.253406] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:21.288469] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:21.323031] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:21.560938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:22.272031] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:22.307188] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:22.338375] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:22.571594] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:23.303500] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:23.337813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:23.370094] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+bkota status 4[26/07/26 00:00:23.610750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+9cbc7351663418f
+bkota-status-begin request=49cbc7351663418f generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=210
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=216 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=81/210
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=22060 sample=70 sequence=84 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=84 elapsed=23100 stable=0 confirm=0 worker=70/70 error=0
+bkota-status-end request=49cbc7351663418f generation=1
+nsh> [K[26/07/26 00:00:24.304688] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:24.339594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:24.371844] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:24.611031] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:25.323281] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:25.357906] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:25.389844] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:25.631719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:26.343125] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:26.377813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:26.413313] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:26.651875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:27.352313] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:27.389438] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:27.423813] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:27.661688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:28.362531] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:28.402906] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:28.433406] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:28.670906] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status 0eb03a232b5f47c3
+bkota-status-begin request=0eb03a232b5f47c3 generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=256
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=262 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=100/256
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=27020 sample=210 sequence=103 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=103 elapsed=28060 stable=0 confirm=0 worker=210/210 error=0
+bkota-status-end request=0eb03a232b5f47c3 generation=1
+nsh> [K[26/07/26 00:00:29.369375] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:29.409594] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:29.439781] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:29.681031] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:30.392500] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:30.429000] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:30.466094] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:30.710969] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:31.412781] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:31.449781] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:31.482563] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:31.720969] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:32.432781] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:32.466875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:32.499281] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:32.740719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:33.439844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:33.474500] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:33.507750] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:33.740750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status f00b393e0406466e
+bkota-status-begin request=f00b393e0406466e generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=303
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=309 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=120/303
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=32240 sample=110 sequence=123 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=123 elapsed=33280 stable=0 confirm=0 worker=110/110 error=0
+bkota-status-end request=f00b393e0406466e generation=1
+nsh> [K[26/07/26 00:00:34.452156] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:34.486250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:34.520656] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:34.761031] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:35.460563] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:35.495031] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:35.526531] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:35.761656] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:36.461125] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:36.495875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:36.529000] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:36.771250] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:37.481344] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:37.516938] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:37.553031] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:37.800781] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:38.503906] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:38.543063] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:38.573906] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:38.811156] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status 73fe0228d2b4487d
+bkota-status-begin request=73fe0228d2b4487d generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=349
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=355 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=139/350
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=37460 sample=10 sequence=143 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=143 elapsed=38500 stable=0 confirm=0 worker=10/10 error=0
+bkota-status-end request=73fe0228d2b4487d generation=1
+nsh> [K[26/07/26 00:00:39.512656] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:39.548031] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:39.579719] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:39.820938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:40.522844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:40.557375] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:40.589688] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:40.831219] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:41.529688] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:41.564375] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:41.597906] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:41.830750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:42.531875] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:42.566469] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:42.598469] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:42.831031] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:43.533750] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:43.567969] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:43.599844] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:43.841344] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status 282d502197b54294
+bkota-status-begin request=282d502197b54294 generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=396
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=402 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=159/396
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=42410 sample=180 sequence=162 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=162 elapsed=43450 stable=0 confirm=0 worker=180/180 error=0
+bkota-status-end request=282d502197b54294 generation=1
+nsh> [K[26/07/26 00:00:44.553094] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:44.588375] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:44.623063] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:44.861438] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:45.572563] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:45.608438] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:45.644156] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:45.890938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:46.594875] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:46.633625] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:46.664625] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:46.900750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:47.602438] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:47.643250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:47.673219] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:47.910750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:48.612813] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:48.648625] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:48.682156] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:48.920719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status ab0b3181b6ce404c
+bkota-status-begin request=ab0b3181b6ce404c generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=442
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=448 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=179/443
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=47630 sample=100 sequence=182 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=182 elapsed=48670 stable=0 confirm=0 worker=100/100 error=0
+bkota-status-end request=ab0b3181b6ce404c generation=1
+nsh> [K[26/07/26 00:00:49.631531] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:49.666875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:49.702969] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:49.941063] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:50.640906] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:50.676563] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:50.713594] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:50.951875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:51.651938] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:51.686813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:51.724531] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:51.961406] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:52.669563] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:52.706344] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:52.743594] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:52.980938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:53.692563] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:53.727688] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:53.765313] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:54.000875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:54.714031] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:54.749813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:54.783344] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:55.021125] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status 52d84172dff9466d
+bkota-status-begin request=52d84172dff9466d generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=495
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=501 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=201/496
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=53370 sample=180 sequence=204 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=204 elapsed=54410 stable=0 confirm=0 worker=180/180 error=0
+bkota-status-end request=52d84172dff9466d generation=1
+nsh> [K[26/07/26 00:00:55.732875] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:55.766719] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:55.799781] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:56.040719] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:56.741063] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:56.775250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:56.808531] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:57.040969] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:57.741188] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:57.776063] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:57.809188] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:58.051219] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:58.751938] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:58.786938] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:58.819656] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:59.061656] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:59.761188] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:59.795938] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:59.833906] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:01:00.071000] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status 84d815926fdb432c
+bkota-status-begin request=84d815926fdb432c generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=pending version=0.7.0+3 counter=3
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=542
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306730306 error=955909293 hfsr=e5c5baed cfsr=4fcdfaab pc=47d7dbfc lr=bb771121
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=548 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=221/542
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=58580 sample=80 sequence=224 faults=0 recoveries=0
+trial state=1 slot=1 version=0.7.0+3 counter=3 generation=1 sample=224 elapsed=59620 stable=0 confirm=0 worker=80/80 error=0
+bkota-status-end request=84d815926fdb432c generation=1
+nsh> [K[   61.040688] [22] [ ERROR] [cp] BOTA TRIAL RESET error=-110
+u_bootloader enter
+BClk A5=8407A76C A9=787BC8A4 M1=00000033 M2=05000000
+B1PRIMARY
+partition bl2 @ 0x02640000
+B1PAGE
+bl2 ram @ 0x28020000
+BL2RAM
+B2INIT
+B2ORDB
+B2GO

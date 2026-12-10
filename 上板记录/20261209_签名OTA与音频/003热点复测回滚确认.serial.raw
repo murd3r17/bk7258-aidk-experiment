@@ -1,0 +1,23 @@
+
+nsh> [K[26/07/26 00:13:40.161875] [CPU0] [111] [  INFO] [ap] BKVOICE KWS windows=34 scores=898/101/0 max_wake=0 features=387/632 clipped=0
+uname -a
+NuttX 0.0.0 892be7ba arm aidk_ai_toy
+nsh> [Kusbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [Kbkota status b2fb9625fe1347b0
+bkota-status-begin request=b2fb9625fe1347b0 generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+1 counter=1
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=7469
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3306992422 error=1023020205 hfsr=c5c5aae9 cfsr=67cdeaaa pc=455293fc lr=bb779129
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=7476 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=3158/7469
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=820720 sample=190 sequence=3161 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=b2fb9625fe1347b0 generation=1
+nsh> [K[26/07/26 00:13:43.768063] [CPU0] [111] [  INFO] [ap] BKVOICE trigger input frames=500 mean_abs=47/1135 
+bkdata status
+BKDATA STATUS data=mounted type=0a732923 littlefs=yes
+nsh> [K

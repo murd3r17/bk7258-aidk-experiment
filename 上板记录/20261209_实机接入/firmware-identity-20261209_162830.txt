@@ -1,0 +1,3 @@
+2026-12-09 16:28:30 +08:00
+COM7 115200 8N1, RTS/DTR low
+Raw characters read: 0

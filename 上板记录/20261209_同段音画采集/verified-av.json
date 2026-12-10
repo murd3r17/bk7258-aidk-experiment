@@ -1,0 +1,81 @@
+{
+  "verdict": "pass",
+  "pairs": [
+    {
+      "session": "28012e04",
+      "sequence": "00000006",
+      "frames": 33,
+      "video_bytes": 859172,
+      "video_fnv1a": "1cce68fe",
+      "width": 640,
+      "height": 480,
+      "elapsed_ms": 4150,
+      "audio_samples": 65920,
+      "audio_rate": 16000,
+      "audio_first_batch": 320,
+      "audio_first_delivery_us": 186218032,
+      "audio_last_delivery_us": 190286032,
+      "video_first_us": 186221063,
+      "video_last_us": 189312157,
+      "estimated_overlap_us": 3091094,
+      "estimated_audio_offset_us": -23031,
+      "audio_duration_s": 4.12,
+      "pcm_min": -32767,
+      "pcm_max": 32767,
+      "pcm_full_scale_samples": 128,
+      "decoded_video_frames": 33,
+      "preview_duration_s": 4.024242,
+      "preview": "preview-28012e04-00000006.mp4",
+      "files": [
+        {
+          "name": "video-28012e04-00000006.avi",
+          "bytes": 859172,
+          "sha256": "6bd6feb885f9aa30936ab8a0f03c59669046c1f72920a510273f0506b673fc6a"
+        },
+        {
+          "name": "audio-28012e04-00000006.wav",
+          "bytes": 131884,
+          "sha256": "eb58d5eea7dcf0bb2b8bce67445fe195a2b0dd95b875d26cc0609516007af555"
+        }
+      ]
+    },
+    {
+      "session": "28012e04",
+      "sequence": "00000008",
+      "frames": 25,
+      "video_bytes": 647568,
+      "video_fnv1a": "2b082fcf",
+      "width": 640,
+      "height": 480,
+      "elapsed_ms": 3070,
+      "audio_samples": 48640,
+      "audio_rate": 16000,
+      "audio_first_batch": 320,
+      "audio_first_delivery_us": 201368032,
+      "audio_last_delivery_us": 204357094,
+      "video_first_us": 201371063,
+      "video_last_us": 203461282,
+      "estimated_overlap_us": 2090219,
+      "estimated_audio_offset_us": -23031,
+      "audio_duration_s": 3.04,
+      "pcm_min": -32767,
+      "pcm_max": 32767,
+      "pcm_full_scale_samples": 127,
+      "decoded_video_frames": 25,
+      "preview_duration_s": 2.9472,
+      "preview": "preview-28012e04-00000008.mp4",
+      "files": [
+        {
+          "name": "video-28012e04-00000008.avi",
+          "bytes": 647568,
+          "sha256": "632720c280f334b15aac7ba665e790b1b67445191ab5cb57f3f87fe82606a558"
+        },
+        {
+          "name": "audio-28012e04-00000008.wav",
+          "bytes": 97324,
+          "sha256": "481e1523380154400984c22b373c35bfadc3429ff4187318f8602c63f7ff1a4e"
+        }
+      ]
+    }
+  ]
+}

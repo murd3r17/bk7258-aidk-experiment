@@ -1,0 +1,12 @@
+MCUboot/releases/mcuboot/bl1/bl.bin: OK
+MCUboot/releases/mcuboot/bl1/bl.elf: OK
+MCUboot/releases/mcuboot/bl2/bl2.bin: OK
+MCUboot/releases/mcuboot/bl2/bl2.elf: OK
+MCUboot/releases/mcuboot/build-manifest.json: OK
+MCUboot/roles/mcuboot/ap/bk7258-role-b342fb7a432e3abd/cmake/nuttx: OK
+MCUboot/roles/mcuboot/ap/bk7258-role-b342fb7a432e3abd/cmake/nuttx.bin: OK
+MCUboot/roles/mcuboot/cp/bk7258-role-adedcd9a0d310ab7/cmake/nuttx: OK
+MCUboot/roles/mcuboot/cp/bk7258-role-adedcd9a0d310ab7/cmake/nuttx.bin: OK
+工厂软件包/evidence/build-manifest.json: OK
+工厂软件包/package/shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-first-20261203-170143-full.bkpack: OK
+工厂软件包/release.json: OK

@@ -1,0 +1,345 @@
+{
+    "schema":  1,
+    "origin":  "serial",
+    "started_utc":  "2026-12-09T09:00:52.8891486Z",
+    "ended_utc":  "2026-12-09T09:01:03.0258137Z",
+    "port":  {
+                 "port":  "COM7",
+                 "hardware":  "USB VID_1A86 PID_7523",
+                 "name":  "USB-SERIAL CH340 (COM7)"
+             },
+    "settings":  {
+                     "dtr":  false,
+                     "baud":  115200,
+                     "parity":  "none",
+                     "data_bits":  8,
+                     "stop_bits":  1,
+                     "flow_control":  "none",
+                     "rts":  false
+                 },
+    "image_sha256_operator_supplied":  "75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef",
+    "raw":  {
+                "sha256":  "8c35d5916ac7e41a813de9c24829bdd213d48498e5bc3b721054c801e3a0c8b0",
+                "file":  "serial.raw",
+                "bytes":  4002
+            },
+    "events":  "events.jsonl",
+    "acceptance":  {
+                       "target":  "aidk_ai_toy_nuttx",
+                       "verdict":  "pass",
+                       "session_end":  "commands_complete",
+                       "end_detail":  null,
+                       "checks":  {
+                                      "identity":  {
+                                                       "status":  "pass",
+                                                       "detail":  "aidk_ai_toy_nuttx"
+                                                   },
+                                      "AP":  {
+                                                 "status":  "pass",
+                                                 "detail":  {
+                                                                "generation":  1,
+                                                                "error":  0,
+                                                                "state":  "READY"
+                                                            }
+                                             },
+                                      "RPTUN":  {
+                                                    "status":  "pass",
+                                                    "detail":  {
+                                                                   "generation":  1,
+                                                                   "error":  0,
+                                                                   "state":  "CONNECTED"
+                                                               }
+                                                },
+                                      "CPU2":  {
+                                                   "status":  "pass",
+                                                   "detail":  {
+                                                                  "generation":  1,
+                                                                  "ready":  1,
+                                                                  "online":  "00000003",
+                                                                  "local":  1,
+                                                                  "error":  0,
+                                                                  "state":  "SCHEDULER_ONLINE",
+                                                                  "physical":  2
+                                                              }
+                                               },
+                                      "health":  {
+                                                     "status":  "pass",
+                                                     "detail":  {
+                                                                    "interval_ms":  3519,
+                                                                    "samples":  [
+                                                                                    {
+                                                                                        "state":  "HEALTHY",
+                                                                                        "reason":  "NONE",
+                                                                                        "generation":  1,
+                                                                                        "primary":  387,
+                                                                                        "secondary":  396,
+                                                                                        "faults":  0,
+                                                                                        "recoveries":  0,
+                                                                                        "consecutive":  0,
+                                                                                        "injection":  "NONE",
+                                                                                        "error":  0
+                                                                                    },
+                                                                                    {
+                                                                                        "state":  "HEALTHY",
+                                                                                        "reason":  "NONE",
+                                                                                        "generation":  1,
+                                                                                        "primary":  420,
+                                                                                        "secondary":  429,
+                                                                                        "faults":  0,
+                                                                                        "recoveries":  0,
+                                                                                        "consecutive":  0,
+                                                                                        "injection":  "NONE",
+                                                                                        "error":  0
+                                                                                    }
+                                                                                ]
+                                                                }
+                                                 },
+                                      "usb_rpmsg":  {
+                                                        "status":  "pass",
+                                                        "detail":  {
+                                                                       "blockdev":  "/dev/mmcsd0",
+                                                                       "mode":  "cdc"
+                                                                   }
+                                                    },
+                                      "usb_mode_cdc":  {
+                                                           "status":  "pass",
+                                                           "detail":  {
+                                                                          "blockdev":  "/dev/mmcsd0",
+                                                                          "mode":  "cdc"
+                                                                      }
+                                                       },
+                                      "ota_frame":  {
+                                                        "status":  "pass",
+                                                        "detail":  {
+                                                                       "counter":  1,
+                                                                       "begin_request":  "e0c5bb2889a342fd",
+                                                                       "end_generation":  1,
+                                                                       "version":  "0.7.0+1",
+                                                                       "end_request":  "e0c5bb2889a342fd",
+                                                                       "pair":  "confirmed",
+                                                                       "inactive":  "B",
+                                                                       "begin_generation":  1,
+                                                                       "expected_version":  "0.7.0+1",
+                                                                       "active":  "A",
+                                                                       "expected_counter":  1,
+                                                                       "expected_request":  "e0c5bb2889a342fd"
+                                                                   }
+                                                    },
+                                      "ota_pair":  {
+                                                       "status":  "pass",
+                                                       "detail":  {
+                                                                      "counter":  1,
+                                                                      "begin_request":  "e0c5bb2889a342fd",
+                                                                      "end_generation":  1,
+                                                                      "version":  "0.7.0+1",
+                                                                      "end_request":  "e0c5bb2889a342fd",
+                                                                      "pair":  "confirmed",
+                                                                      "inactive":  "B",
+                                                                      "begin_generation":  1,
+                                                                      "expected_version":  "0.7.0+1",
+                                                                      "active":  "A",
+                                                                      "expected_counter":  1,
+                                                                      "expected_request":  "e0c5bb2889a342fd"
+                                                                  }
+                                                   },
+                                      "ota_version":  {
+                                                          "status":  "pass",
+                                                          "detail":  {
+                                                                         "counter":  1,
+                                                                         "begin_request":  "e0c5bb2889a342fd",
+                                                                         "end_generation":  1,
+                                                                         "version":  "0.7.0+1",
+                                                                         "end_request":  "e0c5bb2889a342fd",
+                                                                         "pair":  "confirmed",
+                                                                         "inactive":  "B",
+                                                                         "begin_generation":  1,
+                                                                         "expected_version":  "0.7.0+1",
+                                                                         "active":  "A",
+                                                                         "expected_counter":  1,
+                                                                         "expected_request":  "e0c5bb2889a342fd"
+                                                                     }
+                                                      },
+                                      "ota_manager_rpmsg":  {
+                                                                "status":  "pass",
+                                                                "detail":  {
+                                                                               "error":  0
+                                                                           }
+                                                            },
+                                      "data_littlefs":  {
+                                                            "status":  "pass",
+                                                            "detail":  {
+                                                                           "fs_type":  "0a732923",
+                                                                           "littlefs":  "yes"
+                                                                       }
+                                                        },
+                                      "same_boot_generation":  {
+                                                                   "status":  "pass",
+                                                                   "detail":  {
+                                                                                  "generations":  {
+                                                                                                      "AP":  1,
+                                                                                                      "RPTUN":  1,
+                                                                                                      "CPU2":  1,
+                                                                                                      "health_1":  1,
+                                                                                                      "health_2":  1,
+                                                                                                      "ota_begin":  1,
+                                                                                                      "ota_end":  1
+                                                                                                  },
+                                                                                  "console_restart_marker":  false
+                                                                              }
+                                                               }
+                                  },
+                       "frames":  [
+                                      {
+                                          "name":  "identity",
+                                          "command":  "uname -a",
+                                          "start_ms":  4154,
+                                          "start_offset":  10,
+                                          "prompt_offset":  2,
+                                          "deadline_ms":  9154,
+                                          "echo_offset":  10,
+                                          "end_ms":  4442,
+                                          "end_offset":  66,
+                                          "response_end_offset":  58,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "NuttX 0.0.0 892be7ba arm aidk_ai_toy"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "ap_status",
+                                          "command":  "apctl status",
+                                          "start_ms":  4579,
+                                          "start_offset":  66,
+                                          "prompt_offset":  58,
+                                          "deadline_ms":  12579,
+                                          "echo_offset":  66,
+                                          "end_ms":  4755,
+                                          "end_offset":  1797,
+                                          "response_end_offset":  1789,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "AP state=READY(2) error=0 generation=1 heartbeat=386",
+                                                        "AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800",
+                                                        "AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/0000005c",
+                                                        "AP heap=2808c680..280967fc test=2808d9a8 doorbells cp/ap=0/0",
+                                                        "RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f",
+                                                        "RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=162/386 epoch cp/ap=1/1",
+                                                        "RPTUN rx sequence cp/ap=2466/2383",
+                                                        "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+                                                        "Supervisor heartbeat primary/secondary=384/394 age=0/0 ms transport seq/age=0/0 ms healthy/sample=41880/230 ms sample_sequence=165",
+                                                        "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+                                                        "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096",
+                                                        "CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=396",
+                                                        "CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000",
+                                                        "CPU2 control=00000006 SYS(before/after)=00000038/02130431",
+                                                        "CPU2 bootstrap entry=02130c11 idle=2808cc10..2808d3e8 ready=1 online=00000003 calls=3130 boots=1",
+                                                        "AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0",
+                                                        "IPI 0-\u003e1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0",
+                                                        "IPI 1-\u003e0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0",
+                                                        "IPI irq/wake cpu0=1169/1169 cpu1=1961/1961 stale/spurious=0/0",
+                                                        "AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2",
+                                                        "SMP tx/rx cpu0=1961/1169 cpu1=1169/1961 coalesced=0/0 fail=0/0",
+                                                        "SMP handler call/delivered cpu0=1169/1169 cpu1=1961/1961 callbacks=1/1 lastcpu=0",
+                                                        "SMP SysTick cpu0/cpu1=4347/0 sleep enter/return=386/385"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "health_1",
+                                          "command":  "apctl health",
+                                          "start_ms":  4887,
+                                          "start_offset":  1797,
+                                          "prompt_offset":  1789,
+                                          "deadline_ms":  9887,
+                                          "echo_offset":  1797,
+                                          "end_ms":  4927,
+                                          "end_offset":  2197,
+                                          "response_end_offset":  2189,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+                                                        "Supervisor heartbeat primary/secondary=387/396 age=0/0 ms transport seq/age=0/0 ms healthy/sample=42140/240 ms sample_sequence=166",
+                                                        "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+                                                        "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "health_2",
+                                          "command":  "apctl health",
+                                          "start_ms":  8446,
+                                          "start_offset":  2302,
+                                          "prompt_offset":  2189,
+                                          "deadline_ms":  13446,
+                                          "echo_offset":  2302,
+                                          "end_ms":  8498,
+                                          "end_offset":  2702,
+                                          "response_end_offset":  2694,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+                                                        "Supervisor heartbeat primary/secondary=420/429 age=0/0 ms transport seq/age=0/0 ms healthy/sample=45780/160 ms sample_sequence=180",
+                                                        "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+                                                        "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "usbmode",
+                                          "command":  "usbmode status",
+                                          "start_ms":  8618,
+                                          "start_offset":  2702,
+                                          "prompt_offset":  2694,
+                                          "deadline_ms":  22618,
+                                          "echo_offset":  2702,
+                                          "end_ms":  8657,
+                                          "end_offset":  2757,
+                                          "response_end_offset":  2749,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "mode=cdc blockdev=/dev/mmcsd0"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "ota",
+                                          "command":  "bkota status e0c5bb2889a342fd",
+                                          "start_ms":  8781,
+                                          "start_offset":  2757,
+                                          "prompt_offset":  2749,
+                                          "deadline_ms":  17781,
+                                          "echo_offset":  2757,
+                                          "end_ms":  8893,
+                                          "end_offset":  3793,
+                                          "response_end_offset":  3785,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "bkota-status-begin request=e0c5bb2889a342fd generation=1",
+                                                        "active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000",
+                                                        "pair=confirmed version=0.7.0+1 counter=1",
+                                                        "ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=424",
+                                                        "ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000",
+                                                        "ap fault magic=00000000 exception=3310916462 error=1023018157 hfsr=c5c5aaed cfsr=6fcdeaaa pc=c7d29bfc lr=bb539121",
+                                                        "cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=434 ready=1 online=00000003",
+                                                        "rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=179/424",
+                                                        "manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0",
+                                                        "supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=46300 sample=40 sequence=182 faults=0 recoveries=0",
+                                                        "trial state=0 slot=0 version=0.7.0+1 counter=1 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0",
+                                                        "bkota-status-end request=e0c5bb2889a342fd generation=1"
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "data",
+                                          "command":  "bkdata status",
+                                          "start_ms":  9018,
+                                          "start_offset":  3793,
+                                          "prompt_offset":  3785,
+                                          "deadline_ms":  14018,
+                                          "echo_offset":  3793,
+                                          "end_ms":  9047,
+                                          "end_offset":  3871,
+                                          "response_end_offset":  3863,
+                                          "complete":  true,
+                                          "lines":  [
+                                                        "BKDATA STATUS data=mounted type=0a732923 littlefs=yes"
+                                                    ]
+                                      }
+                                  ]
+                   }
+}

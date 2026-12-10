@@ -1,0 +1,21 @@
+{"event":"port_open","elapsed_ms":0,"utc":"2026-12-09T09:01:05.1755669Z","details":{"port":"COM7","hardware":"USB VID_1A86 PID_7523","name":"USB-SERIAL CH340 (COM7)"}}
+{"event":"prompt_probe_attempt","elapsed_ms":1503,"utc":"2026-12-09T09:01:06.6785669Z","details":{"line_end":"LF","raw_offset":0}}
+{"event":"command_written","elapsed_ms":1511,"utc":"2026-12-09T09:01:06.6865669Z","details":{"name":"prompt_probe"}}
+{"event":"nsh_prompt","elapsed_ms":1527,"utc":"2026-12-09T09:01:06.7025669Z","details":{"offset":2,"end_offset":10,"elapsed_ms":1527}}
+{"event":"command_write_attempt","elapsed_ms":1660,"utc":"2026-12-09T09:01:06.8355669Z","details":{"raw_offset":10,"prompt_offset":2,"command":"uname -a","name":"identity","line_end":"LF"}}
+{"event":"command_written","elapsed_ms":1714,"utc":"2026-12-09T09:01:06.8895669Z","details":{"name":"identity"}}
+{"event":"command_echo","elapsed_ms":1724,"utc":"2026-12-09T09:01:06.8995669Z","details":{"offset":10,"name":"identity"}}
+{"event":"command_complete","elapsed_ms":1724,"utc":"2026-12-09T09:01:06.8995669Z","details":{"echo_offset":10,"end_offset":66,"response_end_offset":58,"name":"identity","response_lines":1}}
+{"event":"target_identified","elapsed_ms":1724,"utc":"2026-12-09T09:01:06.8995669Z","details":{"uname":"NuttX 0.0.0 892be7ba arm aidk_ai_toy"}}
+{"event":"command_write_attempt","elapsed_ms":1868,"utc":"2026-12-09T09:01:07.0435669Z","details":{"raw_offset":66,"prompt_offset":58,"command":"apctl status","name":"ap_status","line_end":"LF"}}
+{"event":"command_written","elapsed_ms":1882,"utc":"2026-12-09T09:01:07.0575669Z","details":{"name":"ap_status"}}
+{"event":"command_echo","elapsed_ms":1893,"utc":"2026-12-09T09:01:07.0685669Z","details":{"offset":66,"name":"ap_status"}}
+{"event":"command_complete","elapsed_ms":2041,"utc":"2026-12-09T09:01:07.2165669Z","details":{"echo_offset":66,"end_offset":1797,"response_end_offset":1789,"name":"ap_status","response_lines":23}}
+{"event":"command_write_attempt","elapsed_ms":2174,"utc":"2026-12-09T09:01:07.3495669Z","details":{"raw_offset":1797,"prompt_offset":1789,"command":"bkvision snapshot","name":"snapshot","line_end":"LF"}}
+{"event":"command_written","elapsed_ms":2186,"utc":"2026-12-09T09:01:07.3615669Z","details":{"name":"snapshot"}}
+{"event":"command_echo","elapsed_ms":2193,"utc":"2026-12-09T09:01:07.3685669Z","details":{"offset":1797,"name":"snapshot"}}
+{"event":"command_complete","elapsed_ms":3811,"utc":"2026-12-09T09:01:08.9865669Z","details":{"echo_offset":1797,"end_offset":2171,"response_end_offset":2163,"name":"snapshot","response_lines":3}}
+{"event":"command_write_attempt","elapsed_ms":3940,"utc":"2026-12-09T09:01:09.1155669Z","details":{"raw_offset":2171,"prompt_offset":2163,"command":"bkvision record 3","name":"record","line_end":"LF"}}
+{"event":"command_written","elapsed_ms":3946,"utc":"2026-12-09T09:01:09.1215669Z","details":{"name":"record"}}
+{"event":"command_echo","elapsed_ms":3960,"utc":"2026-12-09T09:01:09.1355669Z","details":{"offset":2171,"name":"record"}}
+{"event":"session_end","elapsed_ms":39944,"utc":"2026-12-09T09:01:45.1195669Z","details":{"details":{"name":"record","echo_received":true},"reason":"command_timeout"}}

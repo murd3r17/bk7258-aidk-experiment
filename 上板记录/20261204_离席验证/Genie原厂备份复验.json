@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "windows_time": "2026-12-04 01:01:51 +08:00",
+  "source": "上板记录/20261203_首次启动",
+  "backups": [
+    {
+      "role": "NOR-1",
+      "path": "本板私有备份\\backups\\readResult_BK7258_QIO_Genie_A_20261203_161912_2026-03-12-16-21-40.bin",
+      "bytes": 8388608,
+      "sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+      "expected_bytes": 8388608,
+      "expected_sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+      "capture_crc": "0x2E7CA5D9"
+    },
+    {
+      "role": "NOR-2",
+      "path": "本板私有备份\\backups\\readResult_BK7258_QIO_Genie_B_20261203_162238_2026-03-12-16-25-32.bin",
+      "bytes": 8388608,
+      "sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+      "expected_bytes": 8388608,
+      "expected_sha256": "3c85ba9c426aacc911fb1cf970b16586b7323c2f51396f883bb376c586280074",
+      "capture_crc": "0x2E7CA5D9"
+    },
+    {
+      "role": "FAT16",
+      "path": "本板私有备份/Genie_SD_NAND_FAT_USB1_20261203_164006.img",
+      "bytes": 126100480,
+      "sha256": "27c7c4d6b9843005ea686d8a19bcab43ce6a8c9ea7c1b7c7ba962fb99494a7e9",
+      "expected_bytes": 126100480,
+      "expected_sha256": "27c7c4d6b9843005ea686d8a19bcab43ce6a8c9ea7c1b7c7ba962fb99494a7e9"
+    }
+  ],
+  "sd_nand": {
+    "partition_offset": 121856,
+    "partition_bytes": 126100480,
+    "usb_disk_bytes": 126877696,
+    "scope": "完整 FAT16 分区",
+    "original_dual_read_matched": true
+  }
+}

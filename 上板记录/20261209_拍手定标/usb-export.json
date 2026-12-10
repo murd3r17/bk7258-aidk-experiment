@@ -1,0 +1,173 @@
+{
+  "time": "2026-12-10T11:34:56.915020+08:00",
+  "source": "F:\\recordings",
+  "destination": "D:\\吴佳锴\\资料\\2026秋季学期\\嵌入式操作系统\\大实验\\上板记录\\20261209_拍手定标",
+  "copied": [
+    {
+      "name": "video-28012e04-00000005.avi",
+      "bytes": 423208,
+      "sha256": "f575f13d87468f3023dd38b1edf7eff3fb24d97b5ccbdc9364a0ae1d3f7e85c1",
+      "copy_match": true,
+      "avi": {
+        "microsec_per_frame": 130000,
+        "frames": 16,
+        "streams": 1,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "audio-28012e04-00000005.wav",
+      "bytes": 67884,
+      "sha256": "096f5f7222fa1793160f2ebb08aa9768ee7bc3f0eda4f70630f5bd1cabe936dd",
+      "copy_match": true,
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "rate": 16000,
+        "bits": 16,
+        "data_bytes": 67840,
+        "samples": 33920,
+        "seconds": 2.12
+      }
+    },
+    {
+      "name": "video-28012e04-0000000a.avi",
+      "bytes": 1047504,
+      "sha256": "9d028dcba25a99b8e591d0333107b654389b9ca25ba1d4109265d3d2b7624235",
+      "copy_match": true,
+      "avi": {
+        "microsec_per_frame": 117674,
+        "frames": 43,
+        "streams": 1,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "audio-28012e04-0000000a.wav",
+      "bytes": 159404,
+      "sha256": "2340e2c26bf1290d39b9761ee4dbff495d4252196302911b626c6fbf3a56fd9b",
+      "copy_match": true,
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "rate": 16000,
+        "bits": 16,
+        "data_bytes": 159360,
+        "samples": 79680,
+        "seconds": 4.98
+      }
+    },
+    {
+      "name": "video-28012e04-0000000b.avi",
+      "bytes": 1050248,
+      "sha256": "430bea27a98837e67c2cf5a636e05b65488de503a385884876ae65010b6f0e43",
+      "copy_match": true,
+      "avi": {
+        "microsec_per_frame": 154411,
+        "frames": 34,
+        "streams": 1,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "audio-28012e04-0000000b.wav",
+      "bytes": 167724,
+      "sha256": "d0c9467582ee7be1ece70887d297a234af10e4fa35147bd57d12210c4c348d00",
+      "copy_match": true,
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "rate": 16000,
+        "bits": 16,
+        "data_bytes": 167680,
+        "samples": 83840,
+        "seconds": 5.24
+      }
+    },
+    {
+      "name": "video-28012e04-0000000c.avi",
+      "bytes": 1077992,
+      "sha256": "5783f45c95423522bec5a1b129f62e90958c33b0bdf2ee72e2888ebec64a9409",
+      "copy_match": true,
+      "avi": {
+        "microsec_per_frame": 133846,
+        "frames": 39,
+        "streams": 1,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "audio-28012e04-0000000c.wav",
+      "bytes": 166444,
+      "sha256": "8ff2e042d831ec189c7e9abcead90be16e233edad0f8a5ccb8a74e2e257f4edc",
+      "copy_match": true,
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "rate": 16000,
+        "bits": 16,
+        "data_bytes": 166400,
+        "samples": 83200,
+        "seconds": 5.2
+      }
+    },
+    {
+      "name": "video-28012e04-0000000d.avi",
+      "bytes": 1033516,
+      "sha256": "714797af21918541e07cd1be59079e23acbc074129093b12103f5fc53c983ff0",
+      "copy_match": true,
+      "avi": {
+        "microsec_per_frame": 117209,
+        "frames": 43,
+        "streams": 1,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "audio-28012e04-0000000d.wav",
+      "bytes": 156844,
+      "sha256": "38cb12ebe2688e3d87b119d10a516e6fd80c445eacad238dac52aa71f77498bb",
+      "copy_match": true,
+      "wav": {
+        "format": 1,
+        "channels": 1,
+        "rate": 16000,
+        "bits": 16,
+        "data_bytes": 156800,
+        "samples": 78400,
+        "seconds": 4.9
+      }
+    }
+  ],
+  "previous_files_still_match": [
+    {
+      "name": "video-28012e04-00000006.avi",
+      "bytes": 859172,
+      "sha256": "6bd6feb885f9aa30936ab8a0f03c59669046c1f72920a510273f0506b673fc6a",
+      "matches_previous_export": true
+    },
+    {
+      "name": "audio-28012e04-00000006.wav",
+      "bytes": 131884,
+      "sha256": "eb58d5eea7dcf0bb2b8bce67445fe195a2b0dd95b875d26cc0609516007af555",
+      "matches_previous_export": true
+    },
+    {
+      "name": "video-28012e04-00000008.avi",
+      "bytes": 647568,
+      "sha256": "632720c280f334b15aac7ba665e790b1b67445191ab5cb57f3f87fe82606a558",
+      "matches_previous_export": true
+    },
+    {
+      "name": "audio-28012e04-00000008.wav",
+      "bytes": 97324,
+      "sha256": "481e1523380154400984c22b373c35bfadc3429ff4187318f8602c63f7ff1a4e",
+      "matches_previous_export": true
+    }
+  ]
+}

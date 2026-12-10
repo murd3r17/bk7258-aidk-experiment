@@ -1,0 +1,31 @@
+{"event":"nsh_prompt","elapsed_ms":375,"utc":"2026-12-04T02:00:00.3750000Z","details":{"offset":35,"elapsed_ms":375,"end_offset":43}}
+{"event":"command_write_attempt","elapsed_ms":500,"utc":"2026-12-04T02:00:00.5000000Z","details":{"name":"identity","line_end":"LF","raw_offset":43,"command":"uname -a","prompt_offset":35}}
+{"event":"fixture_command_sent","elapsed_ms":500,"utc":"2026-12-04T02:00:00.5000000Z","details":{"name":"identity","wire_hex":"75-6E-61-6D-65-20-2D-61-0A","command":"uname -a"}}
+{"event":"command_echo","elapsed_ms":550,"utc":"2026-12-04T02:00:00.5500000Z","details":{"offset":43,"name":"identity"}}
+{"event":"command_complete","elapsed_ms":550,"utc":"2026-12-04T02:00:00.5500000Z","details":{"name":"identity","echo_offset":43,"response_end_offset":118,"response_lines":1,"end_offset":123}}
+{"event":"target_identified","elapsed_ms":550,"utc":"2026-12-04T02:00:00.5500000Z","details":{"uname":"NuttX 12.10.0 99aabbcc Dec 3 2026 17:01:43 arm aidk_ai_toy"}}
+{"event":"command_write_attempt","elapsed_ms":675,"utc":"2026-12-04T02:00:00.6750000Z","details":{"name":"ap_status","line_end":"LF","raw_offset":123,"command":"apctl status","prompt_offset":118}}
+{"event":"fixture_command_sent","elapsed_ms":675,"utc":"2026-12-04T02:00:00.6750000Z","details":{"name":"ap_status","wire_hex":"61-70-63-74-6C-20-73-74-61-74-75-73-0A","command":"apctl status"}}
+{"event":"command_echo","elapsed_ms":725,"utc":"2026-12-04T02:00:00.7250000Z","details":{"offset":123,"name":"ap_status"}}
+{"event":"command_complete","elapsed_ms":725,"utc":"2026-12-04T02:00:00.7250000Z","details":{"name":"ap_status","echo_offset":123,"response_end_offset":512,"response_lines":5,"end_offset":517}}
+{"event":"command_write_attempt","elapsed_ms":850,"utc":"2026-12-04T02:00:00.8500000Z","details":{"name":"health_1","line_end":"LF","raw_offset":517,"command":"apctl health","prompt_offset":512}}
+{"event":"fixture_command_sent","elapsed_ms":850,"utc":"2026-12-04T02:00:00.8500000Z","details":{"name":"health_1","wire_hex":"61-70-63-74-6C-20-68-65-61-6C-74-68-0A","command":"apctl health"}}
+{"event":"command_echo","elapsed_ms":900,"utc":"2026-12-04T02:00:00.9000000Z","details":{"offset":517,"name":"health_1"}}
+{"event":"command_complete","elapsed_ms":900,"utc":"2026-12-04T02:00:00.9000000Z","details":{"name":"health_1","echo_offset":517,"response_end_offset":920,"response_lines":4,"end_offset":925}}
+{"event":"command_write_attempt","elapsed_ms":4400,"utc":"2026-12-04T02:00:04.4000000Z","details":{"name":"health_2","line_end":"LF","raw_offset":925,"command":"apctl health","prompt_offset":920}}
+{"event":"fixture_command_sent","elapsed_ms":4400,"utc":"2026-12-04T02:00:04.4000000Z","details":{"name":"health_2","wire_hex":"61-70-63-74-6C-20-68-65-61-6C-74-68-0A","command":"apctl health"}}
+{"event":"command_echo","elapsed_ms":4450,"utc":"2026-12-04T02:00:04.4500000Z","details":{"offset":925,"name":"health_2"}}
+{"event":"command_complete","elapsed_ms":4450,"utc":"2026-12-04T02:00:04.4500000Z","details":{"name":"health_2","echo_offset":925,"response_end_offset":1328,"response_lines":4,"end_offset":1333}}
+{"event":"command_write_attempt","elapsed_ms":4575,"utc":"2026-12-04T02:00:04.5750000Z","details":{"name":"usbmode","line_end":"LF","raw_offset":1333,"command":"usbmode status","prompt_offset":1328}}
+{"event":"fixture_command_sent","elapsed_ms":4575,"utc":"2026-12-04T02:00:04.5750000Z","details":{"name":"usbmode","wire_hex":"75-73-62-6D-6F-64-65-20-73-74-61-74-75-73-0A","command":"usbmode status"}}
+{"event":"command_echo","elapsed_ms":4625,"utc":"2026-12-04T02:00:04.6250000Z","details":{"offset":1333,"name":"usbmode"}}
+{"event":"command_complete","elapsed_ms":4625,"utc":"2026-12-04T02:00:04.6250000Z","details":{"name":"usbmode","echo_offset":1333,"response_end_offset":1385,"response_lines":1,"end_offset":1390}}
+{"event":"command_write_attempt","elapsed_ms":4750,"utc":"2026-12-04T02:00:04.7500000Z","details":{"name":"ota","line_end":"LF","raw_offset":1390,"command":"bkota status 87654321f0e1d2c3","prompt_offset":1385}}
+{"event":"fixture_command_sent","elapsed_ms":4750,"utc":"2026-12-04T02:00:04.7500000Z","details":{"name":"ota","wire_hex":"62-6B-6F-74-61-20-73-74-61-74-75-73-20-38-37-36-35-34-33-32-31-66-30-65-31-64-32-63-33-0A","command":"bkota status 87654321f0e1d2c3"}}
+{"event":"command_echo","elapsed_ms":4800,"utc":"2026-12-04T02:00:04.8000000Z","details":{"offset":1390,"name":"ota"}}
+{"event":"command_complete","elapsed_ms":4800,"utc":"2026-12-04T02:00:04.8000000Z","details":{"name":"ota","echo_offset":1390,"response_end_offset":1791,"response_lines":6,"end_offset":1796}}
+{"event":"command_write_attempt","elapsed_ms":4925,"utc":"2026-12-04T02:00:04.9250000Z","details":{"name":"data","line_end":"LF","raw_offset":1796,"command":"bkdata status","prompt_offset":1791}}
+{"event":"fixture_command_sent","elapsed_ms":4925,"utc":"2026-12-04T02:00:04.9250000Z","details":{"name":"data","wire_hex":"62-6B-64-61-74-61-20-73-74-61-74-75-73-0A","command":"bkdata status"}}
+{"event":"command_echo","elapsed_ms":4975,"utc":"2026-12-04T02:00:04.9750000Z","details":{"offset":1796,"name":"data"}}
+{"event":"command_complete","elapsed_ms":4975,"utc":"2026-12-04T02:00:04.9750000Z","details":{"name":"data","echo_offset":1796,"response_end_offset":1871,"response_lines":1,"end_offset":1876}}
+{"event":"session_end","elapsed_ms":5975,"utc":"2026-12-04T02:00:05.9750000Z","details":{"details":null,"reason":"commands_complete"}}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "origin": "pc-media",
+  "verdict": "pass",
+  "provenance": "fixture",
+  "serial_sha256": "5904c057c3993d56aff0be8dcf3ec4033acd66844fe35fa87cbbf5b89b16c4eb",
+  "record": {
+    "path": "/recordings/video-0000002a-00000007.avi",
+    "session": 42,
+    "sequence": 7,
+    "width": 640,
+    "height": 480,
+    "frames": 40,
+    "bytes": 81418
+  },
+  "check_record_present": true,
+  "avi": {
+    "name": "video-0000002a-00000007.avi",
+    "bytes": 81418,
+    "sha256": "eb203fcb05563763cc1d0f6038f3128e9105019c7273d39d37c0d54b0c7a23e6",
+    "fnv1a32": "e8042125"
+  },
+  "ffmpeg": {
+    "path": "/usr/local/bin/ffmpeg",
+    "version": "6.1.4",
+    "sha256": "c60e1bba371b7ad98b393a9d4f90430dfefea4a83420db824e19f15cfc6d8172"
+  },
+  "ffprobe": {
+    "path": "/usr/local/bin/ffprobe",
+    "version": "6.1.4",
+    "sha256": "c16636390171d22a5bdf6e8a361456eedfd88ea1a17d73872d5e1870d9fe07d5"
+  },
+  "video": {
+    "codec": "mjpeg",
+    "width": 640,
+    "height": 480,
+    "decoded_frames": 40
+  },
+  "preview": {
+    "name": "preview.jpg",
+    "sha256": "429584b780ea893839b3ac51b98890b4f3d7e0c5c70e5d5990d0158cea129dab"
+  }
+}

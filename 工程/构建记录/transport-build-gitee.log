@@ -1,0 +1,7 @@
+origin=https://gitee.com/open-vela/build.git
+expected=8493db46d183834ab107fa64792b1c0a4ef0d05b
+From https://gitee.com/open-vela/build
+ * branch            8493db46d183834ab107fa64792b1c0a4ef0d05b -> FETCH_HEAD
+verified=8493db46d183834ab107fa64792b1c0a4ef0d05b
+tree=bba25de5b3ebd8d236ddb0e30b9d023b29cad2bf
+subject=docs: add README for the build repository

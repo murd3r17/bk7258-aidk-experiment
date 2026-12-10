@@ -1,0 +1,52 @@
+--- a/app/bk7258/bk7258_capture_wav_sd.c
++++ b/app/bk7258/bk7258_capture_wav_sd.c
+@@ -13,6 +13,7 @@
+ #include <syslog.h>
+ #include <unistd.h>
+ 
++#define PCM_BLOCKDEV "/dev/mmcsd0"
+ #define PCM_MOUNT "/mnt/sdnand"
+ #define PCM_DIRECTORY PCM_MOUNT "/recordings"
+ 
+@@ -89,14 +90,27 @@
+ 
+   if (result == 0)
+     {
+-      if (mount("/dev/mmcsd0", PCM_MOUNT, "vfat", 0, NULL) < 0)
+-        {
++      /* The board registers its fixed SD NAND on a deferred worker.
++       * Wait for that specific block device before treating ENOTBLK
++       * as a permanent mount failure.
++       */
++
++      for (unsigned int attempt = 0; attempt <= 40; attempt++)
++        {
++          if (mount(PCM_BLOCKDEV, PCM_MOUNT, "vfat", 0, NULL) == 0)
++            {
++              g_pcm_mounted = true;
++              result = pcm_mkdir(PCM_DIRECTORY);
++              break;
++            }
++
+           result = pcm_errno();
+-        }
+-      else
+-        {
+-          g_pcm_mounted = true;
+-          result = pcm_mkdir(PCM_DIRECTORY);
++          if ((result != -ENOTBLK && result != -ENOENT) || attempt == 40)
++            {
++              break;
++            }
++
++          usleep(100000);
+         }
+     }
+ 
+--- a/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig
++++ b/boards/bk7258/aidk_ai_toy/configs/openvela_ap_audio_validation/defconfig
+@@ -308,4 +308,3 @@
+ CONFIG_BK7258_AUDIO_PLAYBACK_VALIDATION=y
+ CONFIG_BK7258_AUDIO_CAPTURE_VALIDATION=y
+ CONFIG_BK7258_AUDIO_CAPTURE_WAV=y
+-CONFIG_BK7258_AUDIO_PIPELINE_VALIDATION=y

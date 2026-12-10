@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "origin": "fixture",
+  "port": {
+    "hardware": "USB VID_1A86 PID_7523",
+    "port": "COM37",
+    "name": "Synthetic CH340 (COM37)"
+  },
+  "image_sha256_operator_supplied": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "raw": {
+    "file": "serial.raw",
+    "bytes": 1876,
+    "sha256": "d5091a8b948514593df6628d4dd5089a5d2b54b00e195001060710c198f55d05"
+  },
+  "events": "events.jsonl",
+  "acceptance": {
+    "target": "aidk_ai_toy_nuttx",
+    "verdict": "pass",
+    "session_end": "commands_complete",
+    "end_detail": null,
+    "checks": {
+      "identity": {
+        "status": "pass",
+        "detail": "aidk_ai_toy_nuttx"
+      },
+      "AP": {
+        "status": "pass",
+        "detail": {
+          "error": 0,
+          "state": "READY",
+          "generation": 1
+        }
+      },
+      "RPTUN": {
+        "status": "pass",
+        "detail": {
+          "error": 0,
+          "state": "CONNECTED",
+          "generation": 1
+        }
+      },
+      "CPU2": {
+        "status": "pass",
+        "detail": {
+          "state": "SCHEDULER_ONLINE",
+          "local": 1,
+          "online": "00000003",
+          "error": 0,
+          "ready": 1,
+          "physical": 2,
+          "generation": 1
+        }
+      },
+      "health": {
+        "status": "pass",
+        "detail": {
+          "samples": [
+            {
+              "state": "HEALTHY",
+              "reason": "NONE",
+              "generation": 1,
+              "primary": 320,
+              "secondary": 318,
+              "faults": 0,
+              "recoveries": 0,
+              "consecutive": 0,
+              "injection": "NONE",
+              "error": 0
+            },
+            {
+              "state": "HEALTHY",
+              "reason": "NONE",
+              "generation": 1,
+              "primary": 351,
+              "secondary": 348,
+              "faults": 0,
+              "recoveries": 0,
+              "consecutive": 0,
+              "injection": "NONE",
+              "error": 0
+            }
+          ],
+          "interval_ms": 3500
+        }
+      },
+      "usb_rpmsg": {
+        "status": "pass",
+        "detail": {
+          "blockdev": "/dev/mmcsd0",
+          "mode": "cdc"
+        }
+      },
+      "usb_mode_cdc": {
+        "status": "pass",
+        "detail": {
+          "blockdev": "/dev/mmcsd0",
+          "mode": "cdc"
+        }
+      },
+      "ota_frame": {
+        "status": "pass",
+        "detail": {
+          "active": "A",
+          "expected_request": "87654321f0e1d2c3",
+          "begin_generation": 1,
+          "version": "0.7.0+1",
+          "counter": 1,
+          "expected_version": "0.7.0+1",
+          "pair": "confirmed",
+          "end_request": "87654321f0e1d2c3",
+          "end_generation": 1,
+          "inactive": "B",
+          "begin_request": "87654321f0e1d2c3",
+          "expected_counter": 1
+        }
+      },
+      "ota_pair": {
+        "status": "pass",
+        "detail": {
+          "active": "A",
+          "expected_request": "87654321f0e1d2c3",
+          "begin_generation": 1,
+          "version": "0.7.0+1",
+          "counter": 1,
+          "expected_version": "0.7.0+1",
+          "pair": "confirmed",
+          "end_request": "87654321f0e1d2c3",
+          "end_generation": 1,
+          "inactive": "B",
+          "begin_request": "87654321f0e1d2c3",
+          "expected_counter": 1
+        }
+      },
+      "ota_version": {
+        "status": "pass",
+        "detail": {
+          "active": "A",
+          "expected_request": "87654321f0e1d2c3",
+          "begin_generation": 1,
+          "version": "0.7.0+1",
+          "counter": 1,
+          "expected_version": "0.7.0+1",
+          "pair": "confirmed",
+          "end_request": "87654321f0e1d2c3",
+          "end_generation": 1,
+          "inactive": "B",
+          "begin_request": "87654321f0e1d2c3",
+          "expected_counter": 1
+        }
+      },
+      "ota_manager_rpmsg": {
+        "status": "pass",
+        "detail": {
+          "error": 0
+        }
+      },
+      "data_littlefs": {
+        "status": "pass",
+        "detail": {
+          "fs_type": "0a732923",
+          "littlefs": "yes"
+        }
+      },
+      "same_boot_generation": {
+        "status": "pass",
+        "detail": {
+          "console_restart_marker": false,
+          "generations": {
+            "AP": 1,
+            "RPTUN": 1,
+            "CPU2": 1,
+            "health_1": 1,
+            "health_2": 1,
+            "ota_begin": 1,
+            "ota_end": 1
+          }
+        }
+      }
+    },
+    "frames": [
+      {
+        "name": "identity",
+        "command": "uname -a",
+        "start_ms": 500,
+        "start_offset": 43,
+        "prompt_offset": 35,
+        "deadline_ms": 5500,
+        "echo_offset": 43,
+        "end_ms": 550,
+        "end_offset": 123,
+        "response_end_offset": 118,
+        "complete": true,
+        "lines": [
+          "NuttX 12.10.0 99aabbcc Dec 3 2026 17:01:43 arm aidk_ai_toy"
+        ]
+      },
+      {
+        "name": "ap_status",
+        "command": "apctl status",
+        "start_ms": 675,
+        "start_offset": 123,
+        "prompt_offset": 118,
+        "deadline_ms": 8675,
+        "echo_offset": 123,
+        "end_ms": 725,
+        "end_offset": 517,
+        "response_end_offset": 512,
+        "complete": true,
+        "lines": [
+          "AP state=READY(2) error=0 generation=1 heartbeat=300",
+          "RPTUN state=CONNECTED(4) error=0 generation=1 flags=00000003",
+          "CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=298",
+          "CPU2 core local=1 physical=2 vector=02098000 VTOR=02098000 MSP(init/run)=28001000/28001200",
+          "CPU2 bootstrap entry=02098100 idle=28002100..28002500 ready=1 online=00000003 calls=0 boots=1"
+        ]
+      },
+      {
+        "name": "health_1",
+        "command": "apctl health",
+        "start_ms": 850,
+        "start_offset": 517,
+        "prompt_offset": 512,
+        "deadline_ms": 5850,
+        "echo_offset": 517,
+        "end_ms": 900,
+        "end_offset": 925,
+        "response_end_offset": 920,
+        "complete": true,
+        "lines": [
+          "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+          "Supervisor heartbeat primary/secondary=320/318 age=0/0 ms transport seq/age=0/0 ms healthy/sample=27547980/200 ms sample_sequence=105949",
+          "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+          "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096"
+        ]
+      },
+      {
+        "name": "health_2",
+        "command": "apctl health",
+        "start_ms": 4400,
+        "start_offset": 925,
+        "prompt_offset": 920,
+        "deadline_ms": 9400,
+        "echo_offset": 925,
+        "end_ms": 4450,
+        "end_offset": 1333,
+        "response_end_offset": 1328,
+        "complete": true,
+        "lines": [
+          "AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f",
+          "Supervisor heartbeat primary/secondary=351/348 age=0/0 ms transport seq/age=0/0 ms healthy/sample=27547980/200 ms sample_sequence=105949",
+          "Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0",
+          "Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096"
+        ]
+      },
+      {
+        "name": "usbmode",
+        "command": "usbmode status",
+        "start_ms": 4575,
+        "start_offset": 1333,
+        "prompt_offset": 1328,
+        "deadline_ms": 18575,
+        "echo_offset": 1333,
+        "end_ms": 4625,
+        "end_offset": 1390,
+        "response_end_offset": 1385,
+        "complete": true,
+        "lines": [
+          "mode=cdc blockdev=/dev/mmcsd0"
+        ]
+      },
+      {
+        "name": "ota",
+        "command": "bkota status 87654321f0e1d2c3",
+        "start_ms": 4750,
+        "start_offset": 1390,
+        "prompt_offset": 1385,
+        "deadline_ms": 13750,
+        "echo_offset": 1390,
+        "end_ms": 4800,
+        "end_offset": 1796,
+        "response_end_offset": 1791,
+        "complete": true,
+        "lines": [
+          "bkota-status-begin request=87654321f0e1d2c3 generation=1",
+          "active=A inactive=B cp=0x00011000+0x00080000 ap=0x00091000+0x001f0000",
+          "pair=confirmed version=0.7.0+1 counter=1",
+          "ap magic=12345678 version=1 state=2 error=0 generation=1 heartbeat=420",
+          "manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0",
+          "bkota-status-end request=87654321f0e1d2c3 generation=1"
+        ]
+      },
+      {
+        "name": "data",
+        "command": "bkdata status",
+        "start_ms": 4925,
+        "start_offset": 1796,
+        "prompt_offset": 1791,
+        "deadline_ms": 9925,
+        "echo_offset": 1796,
+        "end_ms": 4975,
+        "end_offset": 1876,
+        "response_end_offset": 1871,
+        "complete": true,
+        "lines": [
+          "BKDATA STATUS data=mounted type=0a732923 littlefs=yes"
+        ]
+      }
+    ]
+  }
+}

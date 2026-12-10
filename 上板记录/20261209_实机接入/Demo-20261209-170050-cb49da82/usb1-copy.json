@@ -1,0 +1,12 @@
+{
+  "copied_at": "2026-12-09T17:08:14.7540398+08:00",
+  "disk_number": 2,
+  "disk_bytes": 126877696,
+  "partition_bytes": 126100480,
+  "drive_letter": "F",
+  "source_path": "F:\\recordings\\video-28012eb5-00000004.avi",
+  "copied_filename": "video-28012eb5-00000004.avi",
+  "bytes": 424072,
+  "sha256": "adb86ac525dda4601cdc71807efe24a0e2dba0b44e178ccb2736c39d2daad6c3",
+  "source_sha256": "adb86ac525dda4601cdc71807efe24a0e2dba0b44e178ccb2736c39d2daad6c3"
+}

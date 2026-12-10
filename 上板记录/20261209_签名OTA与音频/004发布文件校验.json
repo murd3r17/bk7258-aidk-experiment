@@ -1,0 +1,25 @@
+{
+  "package_sha256": "1224d28b567e745a578c37093ad864f00bb88e9e5a22d3cbb111adc9a563454e",
+  "files": [
+    {
+      "path": "catalog.json",
+      "sha256": "2a392276ed04261046dd9c45b034435e821750a62e0063b40290a3ddb5dadc4b",
+      "bytes": 607
+    },
+    {
+      "path": "catalog.sig",
+      "sha256": "f99452cd76e887f45c5c3b1a5e11c6badbe1b4fd60f4b1438d6ddcf466a222dd",
+      "bytes": 72
+    },
+    {
+      "path": "images/ap/ap.bin",
+      "sha256": "f744fe11b4598429907ed3a0f69d2a4be2d517f8d7dbc2767f2df56b1830df03",
+      "bytes": 2158592
+    },
+    {
+      "path": "images/cp/cp.bin",
+      "sha256": "e623c77323398a47566b3bf5d8833d6582e0c193fae6537137cb8e20816c9e58",
+      "bytes": 1253376
+    }
+  ]
+}

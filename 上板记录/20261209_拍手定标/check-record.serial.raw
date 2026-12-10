@@ -1,0 +1,43 @@
+bkvision check-record 28012e04 0000000a
+[26/07/26 00:34:34.350844] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:34.351344] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:34.351687] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:34:34.581187] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:34:35.371500] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:35.372031] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:35.372344] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+BKVISION CHECK bytes=1047504 header_frames=43 fnv1a=56f78d22 width=640 height=480 file=/recordings/video-28012e04-0000000a.avi mount=read-only
+nsh> [K[26/07/26 00:34:35.580812] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+
+bkvision check-record 28012e04 0000000b
+[26/07/26 00:34:36.370969] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:36.371500] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:36.371844] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:34:36.600844] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=1050248 header_frames=34 fnv1a=813ff380 width=640 height=480 file=/recordings/video-28012e04-0000000b.avi mount=read-only
+nsh> [K
+bkvision check-record 28012e04 0000000c
+[26/07/26 00:34:37.371750] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:37.372250] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:37.372562] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:34:37.600781] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:34:38.391719] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:38.392219] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:38.392562] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:34:38.621531] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=1077992 header_frames=39 fnv1a=0902921f width=640 height=480 file=/recordings/video-28012e04-0000000c.avi mount=read-only
+nsh> [K
+bkvision check-record 28012e04 0000000d
+[26/07/26 00:34:39.392062] [CPU0] [57] [  WARN] [ap] BKVOICE wake threshold restore=-16 percent=60
+[26/07/26 00:34:39.392594] [CPU0] [57] [  WARN] [ap] BKVOICE persona restore failed=-16
+[26/07/26 00:34:39.392937] [CPU0] [57] [  WARN] [ap] BKVOICE response mode restore result=-16 thinking=-1
+[26/07/26 00:34:39.631844] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=1033516 header_frames=43 fnv1a=93318738 width=640 height=480 file=/recordings/video-28012e04-0000000d.avi mount=read-only
+nsh> [K[26/07/26 00:34:40.431531] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:34:40.464250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:34:40.494687] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+
+bkvision check-record 28012e04 00000005
+[26/07/26 00:34:40.711375] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=423208 header_frames=16 fnv1a=d7da5f77 width=640 height=480 file=/recordings/video-28012e04-00000005.avi mount=read-only
+nsh> [K

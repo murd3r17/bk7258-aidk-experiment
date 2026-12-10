@@ -1,0 +1,684 @@
+bkota reboot
+bkota: rebooting through the CP whole-device watchdog
+u_bootloader enter
+BClk A5=8407A76C A9=787BC8A4 M1=00000033 M2=05000000
+B1PRIMARY
+partition bl2 @ 0x02640000
+B1PAGE
+bl2 ram @ 0x28020000
+BL2RAM
+B2INIT
+B2ORDB
+B2GO
+B2GORET
+B2GOOK
+B2SELB
+B2APOK
+B2HANDOFF[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:11 was busy: device num:0x1f!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] gpio: 11 is used.Please confirm unmap isn't impact is working module.!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:10 was busy: device num:0x20!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] gpio: 10 is used.Please confirm unmap isn't impact is working module.!
+[    0.000000] [ 0] [  INFO] [cp] [hal] 
+[    0.000000] [ 0] [  INFO] [cp] [gpio_log]:gpio:11 was busy: device num:0x1f!
+[    0.057907] [ 2] [  INFO] [cp] rwnx_cal_set_rfconfig(0x102) phy on; rf off
+[    0.067907] [ 2] [  INFO] [cp] [cal] 
+[    0.068219] [ 2] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.074500] [ 2] [  INFO] [cp] [cal] 
+[    0.078063] [ 2] [  INFO] [cp] get rfcali_mode:1
+[    0.086344] [ 2] [  INFO] [cp] [cal] 
+[    0.086563] [ 2] [  INFO] [cp] cali bias(f)
+[    0.094594] [ 2] [  INFO] [cp] [cal] 
+[    0.094875] [ 2] [  INFO] [cp] temp in otp is:553
+[    0.098875] [ 2] [  INFO] [cp] [cal] 
+[    0.102375] [ 2] [  INFO] [cp] temp_code=35,dmodldosel=4,Dgmdc=7
+[    0.132625] [ 2] [  INFO] [cp] [cal] 
+[    0.132907] [ 2] [  INFO] [cp] retry_count=4,dlypc_i=2,stateI=[0,60,33,0],dlypc_q=2,stateQ=[0,60,29,0]
+[    0.218250] [ 2] [  INFO] [cp] [cal] 
+[    0.218532] [ 2] [  INFO] [cp] cali bias(f)
+[    0.219313] [ 2] [  INFO] [cp] [cal] 
+[    0.219532] [ 2] [  INFO] [cp] calibration_main(1f1862c) over
+[    0.224313] [ 2] [  INFO] [cp] [cal] 
+[    0.227657] [ 2] [  INFO] [cp] rf cali flag in flash: valid
+[    0.233407] [ 2] [  INFO] [cp] flash txpwr table:0xf
+[    0.238938] [ 2] [  INFO] [cp] [cal] 
+[    0.241750] [ 2] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.249407] [ 2] [  INFO] [cp] xtal_cali:46
+[    0.252719] [ 2] [  INFO] [cp] [cal] 
+[    0.256313] [ 2] [  INFO] [cp] --init_xtal = 46
+[    0.260938] [ 2] [  INFO] [cp] [cal] 
+[    0.264438] [ 2] [  INFO] [cp] gtx_dcorPA=0x11->0x11
+[    0.269500] [ 2] [  INFO] [cp] [cal] 
+[    0.273000] [ 2] [  INFO] [cp] -----pwr_gain:40, rate=54, g_idx:40, shift_b:0, shift_g:0
+[    0.281125] [ 2] [  INFO] [cp] [cal] 
+[    0.284688] [ 2] [  INFO] [cp] idx:40=40+(0),r:54,xtal:46,pwr_gain:a0ab7128
+[    0.293782] [ 2] [  INFO] [cp] [wifi] 
+[    0.295313] [ 2] [  INFO] [cp] wifi inited(1) ret(0)
+[    0.303000] [ 2] [  INFO] [cp] BSDK SRAM HEAP PASS size=16384
+[    0.306000] [ 2] [  INFO] [cp] BPSR SYSTEM HEAP PASS size=98304
+[    0.311907] [ 2] [  INFO] [cp] BPSR BOOT PASS id=8d08 config=8d1a capacity=16777216 heap=60700000+131072 raw=0/0 mpu=1
+[    0.342969] [ 8] [  INFO] [cp] [cal] 
+[    0.343875] [ 8] [  INFO] [cp] temp_code:34 - adc_code:510 - adc_trend:[13]:553->[15]:507
+[    0.346875] [ 8] [  INFO] [cp] [cal] 
+[    0.347657] [ 8] [  INFO] [cp] -----pwr_gain:40, rate=54, g_idx:40, shift_b:0, shift_g:1
+[    0.356313] [ 8] [  INFO] [cp] [cal] 
+[    0.358938] [ 8] [  INFO] [cp] idx:41=40+(1),r:54,xtal:44,pwr_gain:a0ab7131
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] [hal] 
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] gpio: 20 is used.Please confirm unmap isn't impact is working module.!
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] [hal] 
+[00/01/00 00:00:00.000000] [CPU0] [ 0] [  INFO] [ap] gpio: 21 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:00.018813] [CPU0] [ 5] [NOTICE] [ap] BPSR AP SYSTEM HEAP base=60800000 size=4194304
+[26/07/26 00:00:00.040969] [CPU0] [ 5] [  INFO] [ap] BK7258 USBMODE RPC READY endpoint=bk7258-usbmode-v1
+[    0.479282] [12] [  INFO] [cp] cif_handle_bk_cmd_get_mac_addr_req[26/07/26 00:00:00.101094] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.101469] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[0]=0x2805960c, pattern_addr=0x28059608
+[26/07/26 00:00:00.101844] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.102063] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[1]=0x2805992c, pattern_addr=0x28059928
+[26/07/26 00:00:00.102407] [CPU0] [ 5] [  INFO] [ap] [WDRV] 
+[26/07/26 00:00:00.102625] [CPU0] [ 5] [  INFO] [ap] wdrv_tx_cmd_buffer_init, addr[2]=0x28059c4c, pattern_addr=0x28059c48
+
+[    0.533375] [12] [  INFO] [cp] base mac: c8:47:8c:76:08:3b
+[    0.561000] [13] [  INFO] [cp] [ble] 
+[    0.561250] [13] [  INFO] [cp] bt_feature_adapter_init _is_gatt_discovery_auto 1
+[    0.561688] [13] [  INFO] [cp] [ble] 
+[    0.564219] [13] [  INFO] [cp] bt_feature_adapter_init _ignore_smp_key_distr_all_zero 0
+[    0.572250] [13] [  INFO] [cp] [ble] 
+[    0.575813] [13] [  INFO] [cp] bt_feature_adapter_init _ignore_smp_already_pair 0
+[    0.583344] [13] [  INFO] [cp] [bt_ipc] 
+[    0.587157] [13] [  INFO] [cp] bt_ipc_init bt ipc already initialised
+[    0.593907] [13] [  INFO] [cp] [ble] 
+[    0.597219] [13] [  INFO] [cp] ble_entry run ble task with stack size 3072
+[    0.605532] [19] [  INFO] [cp] [ble] 
+[    0.607657] [19] [  INFO] [cp] ble mac: c8:47:8c:76:08:3c
+[    0.613125] [19] [  INFO] [cp] [ble] 
+[    0.616657] [19] [  INFO] [cp] kernel_mem_init type 0 size 3144
+[    0.622594] [19] [  INFO] [cp] [ble] 
+[    0.626188] [19] [  INFO] [cp] kernel_mem_init type 1 size 14508
+[    0.632219] [19] [  INFO] [cp] [ble] 
+[    0.635782] [19] [  INFO] [cp] kernel_mem_init type 2 size 668
+[    0.642657] [19] [  INFO] [cp] [cal] 
+[    0.645219] [19] [  INFO] [cp] load polar tab magic code error 0xffffffff
+[    0.652094] [19] [  INFO] [cp] [ble] 
+[    0.655594] [19] [  INFO] [cp] ble_thread_main cali_ready_status:0xf, ble_cali_staus: 8
+[    0.663625] [19] [  INFO] [cp] [ble] 
+[    0.667188] [19] [  INFO] [cp] enter normal mode
+[26/07/26 00:00:00.417375] [CPU0] [27] [  INFO] [ap] BK7258 BT: accepted unsupported Host Buffer Size with Host flow control disabled
+[26/07/26 00:00:00.471469] [CPU0] [ 5] [  INFO] [ap] AIDK user green LED P41 output=0 ret=0
+[26/07/26 00:00:00.473282] [CPU0] [ 5] [  INFO] [ap] BDAC BOOT PASS board=AIDK AI Toy dev=/dev/audio/pcm0p rate=16000 frame=640 queue=8 pa=P50 active=high
+[26/07/26 00:00:00.473782] [CPU0] [ 5] [  INFO] [ap] bk7258: /dev/rtc0 ready (calendar time is volatile)
+[26/07/26 00:00:00.511438] [CPU0] [ 5] [  INFO] [ap] BK7258 USBCDC: ready consumer=/dev/ttyGS0 vid=1209 pid=0001
+[26/07/26 00:00:00.541063] [CPU0] [ 5] [  INFO] [ap] AIDK DEFERRED SCHEDULED pid=28 priority=80
+[26/07/26 00:00:00.567344] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:boot
+[26/07/26 00:00:00.568063] [CPU0] [29] [  INFO] [ap] pfw domain:MusicVolumeDomain switch to conf:index-8
+[26/07/26 00:00:00.568719] [CPU0] [29] [  INFO] [ap] cmd:set_parameter args:volume=10^(-4*(15-8)/20)
+[26/07/26 00:00:00.569125] [CPU0] [29] [  INFO] [ap] Parsing args: volume=10^(-4*(15-8)/20)
+[26/07/26 00:00:00.569844] [CPU0] [29] [  INFO] [ap] Parsed Key: volume, Value: 10^(-4*(15-8)/20)
+[26/07/26 00:00:00.578407] [CPU0] [ 5] [NOTICE] [ap] BKVOICE MEDIA ready volume=8
+[26/07/26 00:00:00.580188] [CPU0] [ 5] [  INFO] [ap] BKPROV SERVICE READY endpoint=bkprov-v1
+[26/07/26 00:00:00.582625] [CPU0] [ 5] [  INFO] [ap] BKHAPTIC SERVICE READY endpoint=bkhaptic-v1 adapter=board
+[26/07/26 00:00:00.583469] [CPU0] [ 5] [  INFO] [ap] BKNFC SERVICE READY endpoint=bknfc-v1 device=/dev/nfc0 privacy=presence-only
+[26/07/26 00:00:00.584500] [CPU0] [ 5] [  INFO] [ap] BKHEALTH SERVICE READY endpoint=bkhealth-v1 battery=/dev/bat0 temperature=raw-first percent=unavailable
+[26/07/26 00:00:00.586688] [CPU0] [ 5] [  INFO] [ap] BKMOTION SERVICE READY endpoint=bkmotion-v1 device=/dev/uorb/sensor_accel0 privacy=telemetry-only
+[26/07/26 00:00:00.587782] [CPU0] [ 5] [  INFO] [ap] BKDISPLAY RPC READY endpoint=bkdisplay-v1
+[26/07/26 00:00:00.588500] [CPU0] [ 5] [  INFO] [ap] BKDISPLAY SERVICE SCHEDULED storage=/dev/mmcsd0 default=shaniu-default-v1.bkep mapping=unverified
+[26/07/26 00:00:00.595688] [CPU0] [58] [  INFO] [ap] bk7258: runtime skill installed: /data/agent/skills/device-assistant.md
+[26/07/26 00:00:00.598719] [CPU0] [58] [  INFO] [ap] BKSKILL builtin_install result=0
+[26/07/26 00:00:00.599500] [CPU0] [58] [  INFO] [ap] [cfgstore] Config store ready at /data/agent/config/config.json
+[26/07/26 00:00:00.600813] [CPU0] [58] [  INFO] [ap] [bus] Message bus initialized (depth 16)
+[26/07/26 00:00:00.601188] [CPU0] [58] [  INFO] [ap] [memory] Initializing memory store at /data/agent
+[26/07/26 00:00:00.603563] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/SOUL.md
+[26/07/26 00:00:00.604375] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/USER.md
+[26/07/26 00:00:00.605125] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/memory/MEMORY.md
+[26/07/26 00:00:00.605844] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/HEARTBEAT.md
+[26/07/26 00:00:00.606532] [CPU0] [58] [  INFO] [ap] [memory] Created file: /data/agent/config/cron.json
+[26/07/26 00:00:00.607125] [CPU0] [58] [  INFO] [ap] [memory] Created directory: /data/agent/memory/daily
+[26/07/26 00:00:00.607500] [CPU0] [58] [  INFO] [ap] [memory] Memory store initialized successfully
+[26/07/26 00:00:00.607844] [CPU0] [58] [  INFO] [ap] [session] Session manager initialized at /data/agent/sessions
+[26/07/26 00:00:00.610469] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED START
+[26/07/26 00:00:00.610844] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sdio-enter
+[26/07/26 00:00:00.611188] [CPU0] [28] [  INFO] [ap] BSDIO stage=lower-enter
+[26/07/26 00:00:00.611532] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=prepare-enter wide=4
+[26/07/26 00:00:00.612250] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:00.612657] [CPU0] [28] [  INFO] [ap] gpio: 52 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:00.615032] [CPU0] [49] [  WARN] [ap] BKNFC idle field release pending: -2
+[26/07/26 00:00:00.630188] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=prepare-pass elapsed=20 ms
+[26/07/26 00:00:00.630532] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=driver-enter
+[26/07/26 00:00:00.631375] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=driver-pass elapsed=20 ms
+[26/07/26 00:00:00.631750] [CPU0] [28] [  INFO] [ap] BKSDIO INIT stage=host-enter width=1
+[26/07/26 00:00:00.608188] [CPU0] [58] [  INFO] [ap] [proxy] Loading proxy config...
+[26/07/26 00:00:00.667750] [CPU0] [58] [  INFO] [ap] [proxy] No proxy (direct connection)
+[26/07/26 00:00:00.670344] [CPU0] [58] [  WARN] [ap] [llm] No API key. Use CLI: set_llm <preset> <key>
+[26/07/26 00:00:00.671407] [CPU0] [58] [  INFO] [ap] [llm_router] Router initialized: 0 backends, profile=0
+[26/07/26 00:00:00.671875] [CPU0] [58] [  INFO] [ap] [guard] Tool guard initialized (max_input=32768, rate_window=60s, rate_max=10)
+[26/07/26 00:00:00.672250] [CPU0] [58] [  INFO] [ap] [tools] Registered tool provider: bk7258-device
+[26/07/26 00:00:00.672750] [CPU0] [58] [  INFO] [ap] [tools] Registered tool provider: bk7258-camera
+[26/07/26 00:00:00.673500] [CPU0] [58] [  INFO] [ap] [agent] Agent loop initialized
+[26/07/26 00:00:00.674032] [CPU0] [58] [  INFO] [ap] [voice] Voice channel initializing
+[26/07/26 00:00:00.674657] [CPU0] [58] [NOTICE] [ap] BKCAPTURE source=development-startup no-cloud
+[26/07/26 00:00:00.675063] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=open-enter
+[26/07/26 00:00:00.774594] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:00.782625] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:00.791938] [CPU0] [88] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:00.640688] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:00.796438] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=poll result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:00.797157] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_begin result=0 window=0 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+BKFACTORY storage ready=1 result=0
+[26/07/26 00:00:01.111532] [CPU0] [28] [  INFO] [ap] BKSDIO TX DMA channel=0 RX=cpu-fifo
+BK7258 SYSINIT PASS
+[    1.508938] [21] [  INFO] [cp] BK7258 FINALINIT PASS
+[    1.511844] [23] [  INFO] [cp] BKKEYS source=/dev/buttons started=1 result=0
+BK7258 RCS PASS
+
+NuttShell (NSH)
+nsh> [K[26/07/26 00:00:01.144438] [CPU0] [28] [  INFO] [ap] BKSDIO INIT PASS width=1 elapsed=530 ms
+[26/07/26 00:00:01.144907] [CPU0] [28] [  INFO] [ap] BSDIO stage=lower-pass elapsed=530 ms
+[26/07/26 00:00:01.146500] [CPU0] [28] [  INFO] [ap] BSDIO stage=mmcsd-enter slot=0
+[26/07/26 00:00:01.152438] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:01.153375] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:01.154219] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:01.181782] [CPU0] [12] [  INFO] [ap] BKKEYS CP link result=0
+[26/07/26 00:00:01.190250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:01.193813] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60798790 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:01.211250] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:capture
+[26/07/26 00:00:01.211782] [CPU0] [29] [  INFO] [ap] Pending command: link _
+[26/07/26 00:00:01.212688] [CPU0] [29] [  INFO] [ap] process adevsrc@pcm0c link _
+[26/07/26 00:00:01.225313] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:01.227844] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=0 sample=0 bytes=640 peak=32767 dc=18110 clipped_permyriad=4250 result=0
+[26/07/26 00:00:01.228782] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=1 sample=320 bytes=640 peak=3946 dc=2506 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.229157] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=2 sample=640 bytes=640 peak=1777 dc=1211 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.231844] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=stop_end result=0 window=0 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:01.234500] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:01.242907] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=3 sample=960 bytes=640 peak=957 dc=650 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.251532] [CPU0] [12] [  INFO] [ap] BKKEYS input ready=1 mask=0
+[26/07/26 00:00:01.260250] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=4 sample=1280 bytes=640 peak=617 dc=388 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.280157] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=5 sample=1600 bytes=640 peak=467 dc=240 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.300125] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=6 sample=1920 bytes=640 peak=842 dc=153 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.322032] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=7 sample=2240 bytes=640 peak=435 dc=102 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.340375] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=8 sample=2560 bytes=640 peak=339 dc=92 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.360344] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 frame=9 sample=2880 bytes=640 peak=277 dc=58 clipped_permyriad=0 result=0
+[26/07/26 00:00:01.360782] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 summary rate=16000 channels=1 bits=16 reads=10 samples=3200 elapsed_ms=135 peak=32767 dc=2351 clipped_samples=136
+[26/07/26 00:00:01.361063] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=abort-enter bytes=6400 result=0
+[26/07/26 00:00:01.381782] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:01.382625] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60798790 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:01.383282] [CPU0] [88] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:01.385407] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=abort-return result=0
+[26/07/26 00:00:01.393907] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:01.394844] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:01.396094] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:01.399469] [CPU0] [58] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,3200) count=3200 rms=7388 peak=32767 dc=2351 clipped_permyriad=425 max_receive_interval_ms=22 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:01.403282] [CPU0] [58] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:01.403563] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 phase=close-return result=0
+[26/07/26 00:00:01.403782] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=0 bytes=6400 result=0 abort=0 close=0 cleanup=0 no-cloud
+[26/07/26 00:00:01.604782] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:01.761938] [CPU0] [28] [  INFO] [ap] BKSDIO TX DMA channel=0 RX=cpu-fifo
+[26/07/26 00:00:01.811500] [CPU0] [28] [  INFO] [ap] BSDIO BOOT PASS slot=0 elapsed=1200 ms
+[26/07/26 00:00:01.811969] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sdio-pass elapsed=1200 ms
+[26/07/26 00:00:01.812375] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=lcd-enter
+[26/07/26 00:00:01.979407] [CPU0] [58] [NOTICE] [ap] BKWAV session=0 samples=3200 file=/recordings/pcm-0006.wav volume=0
+[26/07/26 00:00:01.981625] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=open-enter
+[26/07/26 00:00:01.996875] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:02.014657] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:02.029313] [CPU0] [97] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.032844] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:02.065313] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:02.065750] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:02.066250] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.066532] [CPU0] [28] [  INFO] [ap] gpio: 6 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.067032] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.067313] [CPU0] [28] [  INFO] [ap] gpio: 7 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.067782] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:02.068063] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:02.068782] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.069063] [CPU0] [28] [  INFO] [ap] gpio: 45 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.069469] [CPU0] [28] [  INFO] [ap] [gpio] 
+[26/07/26 00:00:02.071344] [CPU0] [28] [  INFO] [ap] GPIO5 not found in GPIO_DEFAULT_DEV_CONFIG table
+[26/07/26 00:00:02.072438] [CPU0] [28] [  INFO] [ap] [err] 
+[26/07/26 00:00:02.072813] [CPU0] [28] [  INFO] [ap] lcd_spi_device_gpio_init 119: ret=-0x200e
+[26/07/26 00:00:02.121657] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:02.121969] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:02.122282] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:02.160063] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:02.163032] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.163438] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.172719] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x607926c0 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:02.179282] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=0 sample=0 bytes=640 peak=32767 dc=17633 clipped_permyriad=3968 result=0
+[26/07/26 00:00:02.179969] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=1 sample=320 bytes=640 peak=3857 dc=2550 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.187500] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=2 sample=640 bytes=640 peak=1870 dc=1202 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.207344] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=3 sample=960 bytes=640 peak=1019 dc=643 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.221813] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:02.227500] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=4 sample=1280 bytes=640 peak=621 dc=380 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.247438] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=5 sample=1600 bytes=640 peak=453 dc=237 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.267532] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=6 sample=1920 bytes=640 peak=377 dc=159 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.287438] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=7 sample=2240 bytes=640 peak=308 dc=104 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.307375] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=8 sample=2560 bytes=640 peak=273 dc=80 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.311125] [CPU0] [28] [  INFO] [ap] [lcd_spi_drv] 
+[26/07/26 00:00:02.311438] [CPU0] [28] [  INFO] [ap] bk_lcd_spi_init[1] is complete
+[26/07/26 00:00:02.327469] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 frame=9 sample=2880 bytes=640 peak=277 dc=57 clipped_permyriad=0 result=0
+[26/07/26 00:00:02.327938] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 summary rate=16000 channels=1 bits=16 reads=10 samples=3200 elapsed_ms=295 peak=32767 dc=2304 clipped_samples=127
+[26/07/26 00:00:02.328219] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=abort-enter bytes=6400 result=0
+[26/07/26 00:00:02.348750] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:02.349657] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x607926c0 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:02.350407] [CPU0] [97] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:02.353844] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=abort-return result=0
+[26/07/26 00:00:02.362407] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:02.363907] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:02.365282] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:02.367063] [CPU0] [58] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,3200) count=3200 rms=7289 peak=32767 dc=2304 clipped_permyriad=396 max_receive_interval_ms=20 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:02.367969] [CPU0] [58] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:02.368219] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 phase=close-return result=0
+[26/07/26 00:00:02.368438] [CPU0] [58] [NOTICE] [ap] BKCAPTURE session=1 bytes=6400 result=0 abort=0 close=0 cleanup=0 no-cloud
+[26/07/26 00:00:02.465750] [CPU0] [58] [NOTICE] [ap] BKWAV session=1 samples=3200 file=/recordings/pcm-0007.wav volume=0
+[26/07/26 00:00:02.466250] [CPU0] [58] [NOTICE] [ap] BKCAPTURE validation result=0
+[26/07/26 00:00:02.602719] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.610063] [CPU0] [12] [  INFO] [ap] BKKEYS input ready=1 mask=0
+[26/07/26 00:00:02.624157] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:02.640813] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:02.654594] [CPU0] [102] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.657719] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:02.681563] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:02.682469] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:02.683188] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:02.688563] [CPU0] [28] [  INFO] [ap] AIDK GC9D01 panel ready fb=0 spi=1 dc=P5 reset=P45
+[26/07/26 00:00:02.720032] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:02.722969] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:02.723407] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:02.733750] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x607775d0 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:02.742094] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff first_sample=0 queued_samples=640
+[26/07/26 00:00:02.742532] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff raw_pcm samples=[0,640) count=640 rms=15985 peak=32767 dc=9978 clipped_permyriad=1921 max_receive_interval_ms=1 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:02.743844] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=e1
+[26/07/26 00:00:02.805250] [CPU0] [108] [  INFO] [ap] [voice] recording worker started
+[26/07/26 00:00:02.809313] [CPU0] [108] [  INFO] [ap] [voice] ASR mode=batch
+[26/07/26 00:00:02.810438] [CPU0] [106] [  INFO] [ap] [voice] recording started mode=auto
+[26/07/26 00:00:02.810782] [CPU0] [108] [  INFO] [ap] [voice] chunk#1: 3200 bytes, peak=32767
+[26/07/26 00:00:02.811250] [CPU0] [108] [  INFO] [ap] [voice] chunk#2: 640 bytes, peak=416
+[26/07/26 00:00:02.828907] [CPU0] [108] [  INFO] [ap] [voice] chunk#3: 640 bytes, peak=333
+02.957250] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.957438] [CPU0] [28] [  INFO] [ap] gpio: 24 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.957875] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.958032] [CPU0] [28] [  INFO] [ap] gpio: 26 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.958407] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.958594] [CPU0] [28] [  INFO] [ap] gpio: 27 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.930657] [CPU0] [43] [  INFO] [ap] BKBOOTSTRAP identity ready=1 native=1 result=0
+[26/07/26 00:00:02.952282] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.952719] [CPU0] [28] [  INFO] [ap] gpio: 23 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.956500] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.956813] [CPU0] [28] [  INFO] [ap] gpio: 22 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:[26/07/26 00:00:02.959407] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.964000] [CPU0] [28] [  INFO] [ap] gpio: 6 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:02.965094] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:02.965375] [CPU0] [28] [  INFO] [ap] gpio: 7 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:03.000250] [CPU0] [108] [  WARN] [ap] [voice] capture read returned -125, stopping
+[26/07/26 00:00:03.000657] [CPU0] [108] [  INFO] [ap] [voice] recording thread exit: 7 chunks, 9600 read, 0 sent (abnormal)
+[26/07/26 00:00:03.001219] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=3001 stage=endpoint_end value=0 result=0
+[26/07/26 00:00:03.017907] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:03.018719] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x607775d0 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:03.019375] [CPU0] [102] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:03.031407] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:03.032407] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:03.033719] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:03.035500] [CPU0] [106] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,4800) count=4800 rms=5849 peak=32767 dc=1523 clipped_permyriad=256 max_receive_interval_ms=98 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:03.037250] [CPU0] [106] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:03.037532] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=3037 stage=capture_closed value=0 result=0
+[26/07/26 00:00:03.037907] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=3038 stage=asr_final value=0 result=-125
+[26/07/26 00:00:03.038188] [CPU0] [106] [  INFO] [ap] [voice] request=1 complete=-125
+[26/07/26 00:00:03.038438] [CPU0] [106] [  INFO] [ap] [voice-stage] request=1 mono_ms=3038 stage=channel_idle value=0 result=-125
+[26/07/26 00:00:03.051625] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:03.052688] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-11
+[26/07/26 00:00:03.060907] [CPU0] [58] [NOTICE] [ap] BKVOICECAP session=0 handoff_bytes=640 cancel=0 idle=1 cleanup=0 no-cloud
+[26/07/26 00:00:03.200907] [CPU0] [28] [  INFO] [ap] [lcd_spi_drv] 
+[26/07/26 00:00:03.201344] [CPU0] [28] [  INFO] [ap] bk_lcd_spi_init[0] is complete
+[26/07/26 00:00:03.263282] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.284532] [CPU0] [58] [  INFO] [ap] [audio_cap] opened media recorder (16000Hz 1ch 16bit)
+[26/07/26 00:00:03.305438] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:warm
+[26/07/26 00:00:03.321438] [CPU0] [109] [  INFO] [ap] Pending command: link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:03.323250] [CPU0] [58] [  INFO] [ap] [audio_cap] media recorder capture started
+[26/07/26 00:00:03.362250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] configure, sr:16000 ch:1 ret:0
+[26/07/26 00:00:03.362594] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] set buffer info, n:4 size:640
+[26/07/26 00:00:03.362907] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] get buffer info, n:4 size:640 ret:0
+[26/07/26 00:00:03.400125] [CPU0] [29] [  INFO] [ap] [ff_nuttx_open][/dev/audio/pcm0c] start ret:0
+[26/07/26 00:00:03.405500] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.405907] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 link 0x22341a1 0x6073e390 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:03.415032] [CPU0] [29] [  INFO] [ap] [amix_input_alloc 247]input 0x60765b00 alloc, resample: 0, first size: 320 total inputs:1
+[26/07/26 00:00:03.423782] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff first_sample=0 queued_samples=640
+[26/07/26 00:00:03.428438] [CPU0] [58] [  INFO] [ap] [audio_cap] handoff raw_pcm samples=[0,640) count=640 rms=16024 peak=32767 dc=9809 clipped_permyriad=1906 max_receive_interval_ms=0 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:03.432657] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=e1
+[26/07/26 00:00:03.436375] [CPU0] [123] [  INFO] [ap] [voice] recording worker started
+[26/07/26 00:00:03.436719] [CPU0] [123] [  INFO] [ap] [voice] ASR mode=batch
+[26/07/26 00:00:03.437094] [CPU0] [123] [  INFO] [ap] [voice] chunk#1: 1920 bytes, peak=32767
+[26/07/26 00:00:03.437563] [CPU0] [120] [  INFO] [ap] [voice] recording started mode=auto
+[26/07/26 00:00:03.448157] [CPU0] [123] [  INFO] [ap] [voice] chunk#2: 640 bytes, peak=1000
+[26/07/26 00:00:03.468032] [CPU0] [123] [  INFO] [ap] [voice] chunk#3: 640 bytes, peak=622
+[26/07/26 00:00:03.581750] [CPU0] [28] [  INFO] [ap] AIDK GC9D01 panel ready fb=1 spi=0 dc=P7 reset=P6
+[26/07/26 00:00:03.598407] [CPU0] [28] [  INFO] [ap] AIDK LCD BOOT PASS panel=GC9D01 size=160x160 dev=/dev/fb0,/dev/fb1 backlight=P25 shared ldo=P52
+[26/07/26 00:00:03.598719] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=lcd-pass elapsed=2980 ms
+[26/07/26 00:00:03.598938] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=camera-enter
+[26/07/26 00:00:03.599188] [CPU0] [28] [  INFO] [ap] AIDK GC2145 memory plan: frames=2 frame=102400 encode=20480 align=32
+[26/07/26 00:00:03.599688] [CPU0] [28] [  INFO] [ap] AIDK GC2145 registered: /dev/video0 640x480@30 MJPEG
+[26/07/26 00:00:03.602438] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=camera-pass elapsed=2990 ms
+[26/07/26 00:00:03.602657] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sc7a20-enter
+[26/07/26 00:00:03.680969] [CPU0] [123] [  WARN] [ap] [voice] capture read returned -125, stopping
+[26/07/26 00:00:03.694719] [CPU0] [123] [  INFO] [ap] [voice] recording thread exit: 13 chunks, 9600 read, 0 sent (abnormal)
+[26/07/26 00:00:03.698907] [CPU0] [55] [  WARN] [ap] BKDISPLAY RENDER WAIT stage=store-resolve ret=-2
+[26/07/26 00:00:03.698563] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3698 stage=endpoint_end value=0 result=0
+[26/07/26 00:00:03.711563] [CPU0] [29] [  INFO] [ap] process abufsink@Capture0 unlink _
+[26/07/26 00:00:03.712313] [CPU0] [29] [  INFO] [ap] [amix_input_free 285]input 0x60765b00 free, link_size:0 fifo_size:0 total inputs:0
+[26/07/26 00:00:03.713032] [CPU0] [109] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:03.725750] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.733407] [CPU0] [29] [  INFO] [ap] pfw domain:MicDomain switch to conf:off
+[26/07/26 00:00:03.734250] [CPU0] [29] [  INFO] [ap] [ff_nuttx_close][/dev/audio/pcm0c] stop
+[26/07/26 00:00:03.735438] [CPU0] [29] [  INFO] [ap] [ff_nuttx_poll_available][/dev/audio/pcm0c] complete
+[26/07/26 00:00:03.737157] [CPU0] [120] [  INFO] [ap] [audio_cap] close raw_pcm samples=[0,4800) count=4800 rms=5863 peak=32767 dc=1499 clipped_permyriad=254 max_receive_interval_ms=21 stream_error=0 hardware_drop=unknown
+[26/07/26 00:00:03.738000] [CPU0] [120] [  INFO] [ap] [audio_cap] closed
+[26/07/26 00:00:03.738219] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3738 stage=capture_closed value=0 result=0
+[26/07/26 00:00:03.738563] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3738 stage=asr_final value=0 result=-125
+[26/07/26 00:00:03.738813] [CPU0] [120] [  INFO] [ap] [voice] request=2 complete=-125
+[26/07/26 00:00:03.740844] [CPU0] [58] [NOTICE] [ap] BKVOICECAP session=1 handoff_bytes=640 cancel=0 idle=1 cleanup=0 no-cloud
+[26/07/26 00:00:03.741719] [CPU0] [58] [NOTICE] [ap] BKVOICECAP validation result=0
+[26/07/26 00:00:03.742375] [CPU0] [58] [NOTICE] [ap] BKAUDIO source=development-startup no-capture
+[26/07/26 00:00:03.742719] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=open-enter
+[26/07/26 00:00:03.739032] [CPU0] [120] [  INFO] [ap] [voice-stage] request=2 mono_ms=3739 stage=channel_idle value=0 result=-125
+[26/07/26 00:00:03.750407] [CPU0] [57] [  INFO] [ap] BKCAM admission blocked=c1
+[26/07/26 00:00:03.851938] [CPU0] [57] [  WARN] [ap] BKVOICE configuration unavailable result=-2
+[26/07/26 00:00:03.942000] [CPU0] [29] [ ERROR] [ap] input[0] write to mix failed, ret:-22.
+[26/07/26 00:00:03.956594] [CPU0] [124] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:03.957063] [CPU0] [124] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:03.991125] [CPU0] [28] [  WARN] [ap] AIDK SC7A20H I2C recovery: lines=1/1->1/1 clocks=0 ret=0 restore=0
+[26/07/26 00:00:03.996250] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_begin result=0 window=1 peer=0 host_adv=0 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:04.032719] [CPU0] [28] [  WARN] [ap] AIDK SC7A20H I2C retry after timeout: 0
+[26/07/26 00:00:04.073407] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.092282] [CPU0] [124] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.094875] [CPU0] [124] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.095313] [CPU0] [124] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.095719] [CPU0] [124] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.109188] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.109750] [CPU0] [29] [  INFO] [ap] cmd:link args:0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.112219] [CPU0] [124] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.118438] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_hw_params:484] negotiate format:16, channels:1, rate:16000
+[26/07/26 00:00:04.119000] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:482] configure. f:10, ch:1, rate:16000
+[26/07/26 00:00:04.120500] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:520] config buffer info. n:4, size:640
+[26/07/26 00:00:04.121125] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:04.121657] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:04.122094] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_set_volume:448] set volume:1.000000
+[26/07/26 00:00:04.123875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:473] device         : pcm0p
+[26/07/26 00:00:04.124282] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:474] stream         : PLAYBACK
+[26/07/26 00:00:04.124625] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:475] access         : RW_INTERLEAVED
+[26/07/26 00:00:04.124938] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:476] format         : S16_LE
+[26/07/26 00:00:04.125782] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:477] channels       : 1
+[26/07/26 00:00:04.126344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:478] rate           : 16000
+[26/07/26 00:00:04.126657] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:479] period         : 4
+[26/07/26 00:00:04.126969] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:480] period_time    : 20000
+[26/07/26 00:00:04.127282] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:481] period_frames  : 320
+[26/07/26 00:00:04.127563] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:485] start_threshold: 1280
+[26/07/26 00:00:04.127875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:739] format       : S16_LE
+[26/07/26 00:00:04.128188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:740] channels     : 1
+[26/07/26 00:00:04.128469] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:741] rate         : 16000
+[26/07/26 00:00:04.128782] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:742] period       : 4
+[26/07/26 00:00:04.129750] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:743] period_time  : 20000
+[26/07/26 00:00:04.130719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:744] period_frames: 320
+[26/07/26 00:00:04.131500] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:745] period_bytes : 640
+[26/07/26 00:00:04.132000] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:747] buffer_frames: 1280
+[26/07/26 00:00:04.132344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:749] buffer_bytes : 2560
+[26/07/26 00:00:04.134125] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=drain-enter
+[26/07/26 00:00:04.135219] [CPU0] [124] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.135907] [CPU0] [124] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.140532] [CPU0] [57] [  INFO] [ap] BKPROV RADIO event=start_end result=0 window=1 peer=0 host_adv=1 ready=0 generation=0 connected=0 disconnected=0 latched=0 hci=0 command=0001200a complete=0a00200a status=00000000 hci_connected=0 hci_disconnected=0 disconnect=00000000
+[26/07/26 00:00:04.533438] [CPU0] [28] [  INFO] [ap] AIDK SC7A20H registered: /dev/uorb/sensor_accel0
+[26/07/26 00:00:04.533750] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=sc7a20-pass elapsed=3920 ms
+[26/07/26 00:00:04.533969] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=mfrc522-enter
+[26/07/26 00:00:04.573500] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=drain-return result=0
+[26/07/26 00:00:04.573907] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 phase=close-enter
+[26/07/26 00:00:04.574125] [CPU0] [58] [  INFO] [ap] [audio_pb] closing (8192 bytes written)
+[26/07/26 00:00:04.575125] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 unlink _
+[26/07/26 00:00:04.575469] [CPU0] [29] [  INFO] [ap] cmd:unlink args:(null)
+[26/07/26 00:00:04.578188] [CPU0] [124] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:04.583407] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=0 accepted_bytes=8192 result=0 close=0
+[26/07/26 00:00:04.584907] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=open-enter
+[26/07/26 00:00:04.595125] [CPU0] [127] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:04.595500] [CPU0] [127] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:04.604344] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:04.604657] [CPU0] [28] [  INFO] [ap] gpio: 0 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:04.605063] [CPU0] [28] [  INFO] [ap] [hal] 
+[26/07/26 00:00:04.605250] [CPU0] [28] [  INFO] [ap] gpio: 1 is used.Please confirm unmap isn't impact is working module.!
+[26/07/26 00:00:04.607157] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=open-ready cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.607563] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=0 value=9f
+[26/07/26 00:00:04.607782] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.612969] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=1 value=9f
+[26/07/26 00:00:04.613344] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.618313] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=2 value=b7
+[26/07/26 00:00:04.618563] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.623594] [CPU0] [28] [  INFO] [ap] AIDK MFRC522 UART probe: attempt=1 speed=eb/eb version=92 ret=0
+[26/07/26 00:00:04.623938] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART TX index=3 value=01
+[26/07/26 00:00:04.624188] [CPU0] [28] [  WARN] [ap] AIDK MFRC522 UART SNAP stage=tx-done cfg=000a931b fifo=001a0000 ien=00000042 ista=00000000 flow=00000000
+[26/07/26 00:00:04.691375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.700844] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.714938] [CPU0] [127] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.717844] [CPU0] [127] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.718188] [CPU0] [127] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.718532] [CPU0] [127] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.729500] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.730125] [CPU0] [29] [  INFO] [ap] cmd:link args:0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.732813] [CPU0] [127] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.736000] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=cancel-enter
+[26/07/26 00:00:04.736938] [CPU0] [127] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.738875] [CPU0] [127] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:04.740688] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 unlink _
+[26/07/26 00:00:04.741063] [CPU0] [29] [  INFO] [ap] cmd:unlink args:(null)
+[26/07/26 00:00:04.743719] [CPU0] [127] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:04.746407] [CPU0] [58] [NOTICE] [ap] BKAUDIO cancel write=-125 drain=-125
+[26/07/26 00:00:04.746688] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 phase=close-enter
+[26/07/26 00:00:04.746907] [CPU0] [58] [  INFO] [ap] [audio_pb] closing (8192 bytes written)
+[26/07/26 00:00:04.750625] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=1 accepted_bytes=8192 result=0 close=0
+[26/07/26 00:00:04.751750] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=open-enter
+[26/07/26 00:00:04.761344] [CPU0] [139] [  WARN] [ap] [media][media_player_open_demuxer:909] protocol_map NOT found in options!
+[26/07/26 00:00:04.761750] [CPU0] [139] [  WARN] [ap] [media][media_player_map_protocol:697] No protocol_map set or invalid proto.
+[26/07/26 00:00:04.771188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.772094] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.772407] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_close:853] device:pcm0p
+[26/07/26 00:00:04.772719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:04.839032] [CPU0] [28] [  INFO] [ap] AIDK MFRC522 registered: /dev/nfc0 via UART1
+[26/07/26 00:00:04.839407] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=mfrc522-pass elapsed=4220 ms
+[26/07/26 00:00:04.839750] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=battery-enter
+[26/07/26 00:00:04.841250] [CPU0] [28] [  INFO] [ap] AIDK ETA4322 registered: /dev/bat0
+[26/07/26 00:00:04.841500] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED stage=battery-pass elapsed=4230 ms
+[26/07/26 00:00:04.841750] [CPU0] [28] [  INFO] [ap] AIDK DEFERRED DONE failures=0 elapsed=4230 ms
+[26/07/26 00:00:04.871500] [CPU0] [58] [  INFO] [ap] [audio_pb] opened (16000Hz 1ch 16bit)
+[26/07/26 00:00:04.884750] [CPU0] [139] [ ERROR] [ap] media_player_init_stream:784 stream 0, type 1.
+[26/07/26 00:00:04.886969] [CPU0] [139] [  INFO] [ap] cmd:set_parameter args:player_volume=1.000000
+[26/07/26 00:00:04.887313] [CPU0] [139] [  INFO] [ap] Parsing args: player_volume=1.000000
+[26/07/26 00:00:04.887657] [CPU0] [139] [  INFO] [ap] Parsed Key: player_volume, Value: 1.000000
+[26/07/26 00:00:04.898594] [CPU0] [139] [  INFO] [ap] Pending command: link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:04.899125] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=drain-enter
+[26/07/26 00:00:05.171594] [CPU0] [12] [  INFO] [ap] BKKEYS input ready=1 mask=0
+[26/07/26 00:00:05.191532] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_hw_params:484] negotiate format:16, channels:1, rate:16000
+[26/07/26 00:00:05.192157] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:482] configure. f:10, ch:1, rate:16000
+[26/07/26 00:00:05.192657] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:520] config buffer info. n:4, size:640
+[26/07/26 00:00:05.193250] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:05.193782] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:05.194219] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_set_volume:448] set volume:1.000000
+[26/07/26 00:00:05.195563] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:473] device         : pcm0p
+[26/07/26 00:00:05.195969] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:474] stream         : PLAYBACK
+[26/07/26 00:00:05.197063] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:475] access         : RW_INTERLEAVED
+[26/07/26 00:00:05.197500] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:476] format         : S16_LE
+[26/07/26 00:00:05.197813] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:477] channels       : 1
+[26/07/26 00:00:05.198094] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:478] rate           : 16000
+[26/07/26 00:00:05.198407] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:479] period         : 4
+[26/07/26 00:00:05.198719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:480] period_time    : 20000
+[26/07/26 00:00:05.199032] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:481] period_frames  : 320
+[26/07/26 00:00:05.199344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:485] start_threshold: 1280
+[26/07/26 00:00:05.199813] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:739] format       : S16_LE
+[26/07/26 00:00:05.200844] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:740] channels     : 1
+[26/07/26 00:00:05.202375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:741] rate         : 16000
+[26/07/26 00:00:05.202875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:742] period       : 4
+[26/07/26 00:00:05.203219] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:743] period_time  : 20000
+[26/07/26 00:00:05.203563] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:744] period_frames: 320
+[26/07/26 00:00:05.203875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:745] period_bytes : 640
+[26/07/26 00:00:05.204188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:747] buffer_frames: 1280
+[26/07/26 00:00:05.204532] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:749] buffer_bytes : 2560
+[26/07/26 00:00:05.242782] [CPU0] [49] [  INFO] [ap] BKNFC idle field released
+[26/07/26 00:00:05.500188] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.500563] [CPU0] [29] [  WARN] [ap] [media][audio_graph_dequeue_command:502] abufsrc@Music0 outlink 0 is not EOF synchronized, cmd 'link' pending
+[26/07/26 00:00:05.501344] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.501594] [CPU0] [29] [  WARN] [ap] [media][audio_graph_dequeue_command:502] abufsrc@Music0 outlink 0 is not EOF synchronized, cmd 'link' pending
+[26/07/26 00:00:05.502657] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.502969] [CPU0] [29] [  WARN] [ap] [media][audio_graph_dequeue_command:502] abufsrc@Music0 outlink 0 is not EOF synchronized, cmd 'link' pending
+[26/07/26 00:00:05.521938] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.522313] [CPU0] [29] [  WARN] [ap] [media][audio_graph_dequeue_command:502] abufsrc@Music0 outlink 0 is not EOF synchronized, cmd 'link' pending
+[26/07/26 00:00:05.541407] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:05.542000] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 link 0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.542344] [CPU0] [29] [  INFO] [ap] cmd:link args:0x22322f9 0x6073c890 fmt=1:rate=16000:ch=1
+[26/07/26 00:00:05.547938] [CPU0] [139] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:05.548532] [CPU0] [139] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:05.621125] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:05.622032] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:05.622375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_close:853] device:pcm0p
+[26/07/26 00:00:05.622594] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:05.721688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_hw_params:484] negotiate format:16, channels:1, rate:16000
+[26/07/26 00:00:05.722313] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:482] configure. f:10, ch:1, rate:16000
+[26/07/26 00:00:05.722782] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_hw_params:520] config buffer info. n:4, size:640
+[26/07/26 00:00:05.723344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:05.723875] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_hw_params_internal:376] format:10, ch:1, rate:16000, periods:4, period_time:20000
+[26/07/26 00:00:05.724313] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_set_volume:448] set volume:1.000000
+[26/07/26 00:00:05.726188] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:473] device         : pcm0p
+[26/07/26 00:00:05.726594] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:474] stream         : PLAYBACK
+[26/07/26 00:00:05.726938] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:475] access         : RW_INTERLEAVED
+[26/07/26 00:00:05.728219] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:476] format         : S16_LE
+[26/07/26 00:00:05.728688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:477] channels       : 1
+[26/07/26 00:00:05.728969] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:478] rate           : 16000
+[26/07/26 00:00:05.729282] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:479] period         : 4
+[26/07/26 00:00:05.729625] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:480] period_time    : 20000
+[26/07/26 00:00:05.730532] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:481] period_frames  : 320
+[26/07/26 00:00:05.731313] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dump:485] start_threshold: 1280
+[26/07/26 00:00:05.731719] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:739] format       : S16_LE
+[26/07/26 00:00:05.732032] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:740] channels     : 1
+[26/07/26 00:00:05.732344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:741] rate         : 16000
+[26/07/26 00:00:05.733532] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:742] period       : 4
+[26/07/26 00:00:05.734063] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:743] period_time  : 20000
+[26/07/26 00:00:05.734375] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:744] period_frames: 320
+[26/07/26 00:00:05.734688] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:745] period_bytes : 640
+[26/07/26 00:00:05.735032] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:747] buffer_frames: 1280
+[26/07/26 00:00:05.735344] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_dump:749] buffer_bytes : 2560
+[26/07/26 00:00:05.737063] [CPU0] [139] [ ERROR] [ap] [media][media_player_proc_dat:1005] audio play/resume failed: End of file
+[26/07/26 00:00:06.073782] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=drain-return result=0
+[26/07/26 00:00:06.074188] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 phase=close-enter
+[26/07/26 00:00:06.074407] [CPU0] [58] [  INFO] [ap] [audio_pb] closing (8192 bytes written)
+[26/07/26 00:00:06.075282] [CPU0] [29] [  INFO] [ap] process abufsrc@Music0 unlink _
+[26/07/26 00:00:06.075594] [CPU0] [29] [  INFO] [ap] cmd:unlink args:(null)
+[26/07/26 00:00:06.078094] [CPU0] [139] [  INFO] [ap] Pending command: unlink _
+[26/07/26 00:00:06.083094] [CPU0] [58] [NOTICE] [ap] BKAUDIO stage=2 accepted_bytes=8192 result=0 close=0
+[26/07/26 00:00:06.083375] [CPU0] [58] [NOTICE] [ap] BKAUDIO validation result=0
+[26/07/26 00:00:06.084094] [CPU0] [58] [  INFO] [ap] bk7258: official Agent core ready
+[26/07/26 00:00:06.088844] [CPU0] [147] [  INFO] [ap] [agent] Agent loop started, free heap: 4117296
+[26/07/26 00:00:06.102844] [CPU0] [147] [  INFO] [ap] [agent] Buffers: ctx=8192 hist=8192 tool=8192
+[26/07/26 00:00:06.110250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:06.108657] [CPU0] [147] [  INFO] [ap] [agent] Tool output pool: 2 x 16384 bytes
+[26/07/26 00:00:06.122563] [CPU0] [147] [  INFO] [ap] [tools] Tools JSON built (0 builtin + 2 providers)
+[26/07/26 00:00:06.122938] [CPU0] [147] [  INFO] [ap] [agent] Tools JSON loaded: 3487 bytes
+[26/07/26 00:00:06.192094] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:06.272594] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:06.273782] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:06.274219] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_close:853] device:pcm0p
+[26/07/26 00:00:06.274532] [CPU0] [29] [  INFO] [ap] [SND][snd_pcm_dmix_drain:800] device:pcm0p
+[26/07/26 00:00:06.395157] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:06.426750] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:06.661844] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:07.120875] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:07.156063] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:07.192282] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:07.431188] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:08.131094] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:08.168250] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:08.202438] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:08.441282] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:09.141094] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:09.176407] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:09.212250] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:09.451157] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:10.161250] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:10.197157] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:10.229438] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:10.470875] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:11.182782] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:11.217875] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:11.253469] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:11.490688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+
+nsh> [K[26/07/26 00:00:12.204907] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:12.244688] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:12.274907] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:12.510625] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkota status cd142c9b3b814f0d
+bkota-status-begin request=cd142c9b3b814f0d generation=1
+active=B inactive=A cp=0x00011000+0x00132000 ap=0x00143000+0x0020f000
+pair=confirmed version=0.7.0+4 counter=4
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=111
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=3239637858 error=1022495917 hfsr=65c5aaed cfsr=67cdfaa8 pc=c357d3fc lr=bb799925
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=117 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=38/111
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=20/20/0 healthy=11160 sample=60 sequence=41 faults=0 recoveries=0
+trial state=0 slot=1 version=0.7.0+4 counter=4 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=cd142c9b3b814f0d generation=1
+nsh> [K[26/07/26 00:00:13.202188] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:13.237813] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:13.272344] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:13.510657] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:14.213844] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:14.247844] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:14.283969] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+bkdata status
+BKDATA STATUS data=mounted type=0a732923 littlefs=yes
+nsh> [K[26/07/26 00:00:14.520625] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:15.222657] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:15.258844] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:15.293250] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:15.530938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+usbmode status
+mode=cdc blockdev=/dev/mmcsd0
+nsh> [K[26/07/26 00:00:16.232344] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:16.267157] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:16.299344] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:16.541688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+bkwifi status 5000
+BKWIFI RESULT operation=status status=0 link=0 rssi=0 ip=0.0.0.0 mask=0.0.0.0 router=0.0.0.0
+nsh> [K[26/07/26 00:00:17.241907] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:17.276344] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:17.309407] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:17.551344] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:18.252407] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:18.287407] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:18.323844] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:18.560938] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+apctl health
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=165/170 age=20/20 ms transport seq/age=0/0 ms healthy/sample=17120/190 ms sample_sequence=63
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+nsh> [K[26/07/26 00:00:19.264907] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:19.304719] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:19.336500] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:19.570688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:20.262407] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:20.298469] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:20.334688] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+bkvision check-record 28012eb5 00000004
+[26/07/26 00:00:20.570750] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+BKVISION CHECK bytes=424072 header_frames=17 fnv1a=36f1dccf width=640 height=480 file=/recordings/video-28012eb5-00000004.avi mount=read-only
+nsh> [K[26/07/26 00:00:21.262282] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:21.297657] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:21.332282] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:21.570688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:22.273469] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:22.307969] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:22.345813] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:22.590657] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:23.273688] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:23.312782] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:23.345438] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:23.581313] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2
+[26/07/26 00:00:24.275063] [CPU0] [57] [  INFO] [ap] BKVOICE wake threshold restore=0 percent=60
+[26/07/26 00:00:24.309500] [CPU0] [57] [  INFO] [ap] BKVOICE persona applied=gentle source=default
+[26/07/26 00:00:24.344750] [CPU0] [57] [  INFO] [ap] BKVOICE response mode restore result=0 thinking=0
+[26/07/26 00:00:24.580688] [CPU0] [57] [  INFO] [ap] BKVOICE response length restore result=0 mode=0 revision=2

@@ -1,0 +1,11 @@
+bk7258 release ota: PASS output=/home/murd3r17/bk7258-aidk-media-20261209/out/aidk-audio-ota-20261209-172022 version=0.7.0+2 generation=2 materialized=true
+bk7258 verify package: PASS images=2 board=aidk_ai_toy security=signed-ota sha256=34aa89523ae8505b99677aec9335e1b8838a7dfbbdfc599fb8a973354b72a7ea
+bk7258 verify trust: PASS public MCUboot CP/AP signatures
+BK7258 USB OTA: package PASS version=0.7.0+2 counter=2 target=aidk_ai_toy
+34aa89523ae8505b99677aec9335e1b8838a7dfbbdfc599fb8a973354b72a7ea  /home/murd3r17/bk7258-aidk-media-20261209/out/aidk-audio-ota-20261209-172022/package/shaniu-bk7258-aidk_ai_toy-app__openvela_ap_audio_validation-v0.7.0+2-baidk-course-audio-20261209-172022-ota.bkpack
+manifest.json
+catalog.json
+catalog.sig
+images/ap/ap.bin
+images/cp/cp.bin
+OTA_LOG=/home/murd3r17/bk7258-aidk-media-20261209/logs/aidk-audio-ota-20261209-172022.log

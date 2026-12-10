@@ -1,0 +1,468 @@
+diff --git a/app/bk7258/bk7258_agent_audio_validation.inc b/app/bk7258/bk7258_agent_audio_validation.inc
+index 4ac3f2c..3ebba8f 100644
+--- a/app/bk7258/bk7258_agent_audio_validation.inc
++++ b/app/bk7258/bk7258_agent_audio_validation.inc
+@@ -5,6 +5,10 @@
+ #include "bk7258_engineering_test.h"
+ 
+ #ifdef CONFIG_BK7258_AUDIO_CAPTURE_VALIDATION
++#define BKCAPTURE_RATE 16000u
++#define BKCAPTURE_SAMPLES (BKCAPTURE_RATE / 5)
++#define BKCAPTURE_TIMEOUT_MS 2000u
++
+ static int product_capture_validation(void)
+ {
+   int16_t pcm[320];
+@@ -12,76 +16,109 @@ static int product_capture_validation(void)
+   for (unsigned int session = 0; session < 2; session++)
+     {
+       syslog(LOG_NOTICE, "BKCAPTURE session=%u phase=open-enter\n", session);
+-      audio_capture_t *cap = audio_capture_open_local(NULL, 16000, 1, 16);
++      audio_capture_t *cap = audio_capture_open_local(NULL, BKCAPTURE_RATE,
++                                                       1, 16);
+       if (cap == NULL)
+         {
+           return errno ? -errno : -EIO;
+         }
+ 
+       int result = audio_capture_start(cap);
+-      int bytes = 0;
+-      unsigned int frames = 0;
+-      uint64_t next_sample = 0;
+-      uint64_t deadline = bkvoice_config_now_ms(NULL) + 2000;
+-      /* Ten 20 ms frames distinguish a startup transient from sustained
+-       * clipping. Keep only aggregate statistics and clear every frame. */
+-
+-      while (result == 0 && frames < 10)
++      unsigned int total = 0;
++      unsigned int reads = 0;
++      unsigned int max_peak = 0;
++      unsigned int total_clipped = 0;
++      int64_t total_sum = 0;
++      uint64_t started = bkvoice_config_now_ms(NULL);
++
++      /* A short ring read is valid. Measure an exact 200 ms of samples
++       * rather than counting reads, which can have different lengths.
++       */
++
++      while (result == 0 && total < BKCAPTURE_SAMPLES)
+         {
++          if (bkvoice_config_now_ms(NULL) - started >= BKCAPTURE_TIMEOUT_MS)
++            {
++              result = -ETIMEDOUT;
++              break;
++            }
++
++          unsigned int remaining = BKCAPTURE_SAMPLES - total;
++          size_t capacity = sizeof(pcm);
+           uint64_t first_sample;
+-          int n = audio_capture_read_local(cap, pcm, sizeof(pcm),
+-                                           &first_sample);
+-          if (n > 0)
++          if (remaining < sizeof(pcm) / sizeof(pcm[0]))
+             {
+-              int64_t sum = 0;
+-              unsigned int peak = 0;
+-              unsigned int clipped = 0;
+-              unsigned int samples = (unsigned int)n / sizeof(pcm[0]);
++              capacity = remaining * sizeof(pcm[0]);
++            }
+ 
+-              if (n % sizeof(pcm[0]) != 0 ||
+-                  (frames > 0 && first_sample != next_sample))
++          int n = audio_capture_read_local(cap, pcm, capacity, &first_sample);
++          if (n > 0)
++            {
++              if ((size_t)n > capacity || n % sizeof(pcm[0]) != 0 ||
++                  first_sample != total)
+                 {
+                   result = -EPROTO;
+                 }
+-
+-              for (unsigned int i = 0; i < samples; i++)
++              else
+                 {
+-                  int value = pcm[i];
+-                  unsigned int magnitude = value < 0 ? -value : value;
+-                  sum += value;
+-                  if (magnitude > peak)
++                  int64_t sum = 0;
++                  unsigned int peak = 0;
++                  unsigned int clipped = 0;
++                  unsigned int samples = (unsigned int)n / sizeof(pcm[0]);
++
++                  for (unsigned int i = 0; i < samples; i++)
+                     {
+-                      peak = magnitude;
++                      int value = pcm[i];
++                      unsigned int magnitude = value < 0 ? -value : value;
++                      sum += value;
++                      if (magnitude > peak)
++                        {
++                          peak = magnitude;
++                        }
++
++                      clipped += magnitude >= 32767;
+                     }
+ 
+-                  clipped += magnitude >= 32767;
++                  syslog(LOG_NOTICE,
++                         "BKCAPTURE session=%u frame=%u sample=%llu bytes=%d "
++                         "peak=%u dc=%ld clipped_permyriad=%u result=0\n",
++                         session, reads, (unsigned long long)first_sample, n,
++                         peak, (long)(sum / samples),
++                         clipped * 10000 / samples);
++                  total += samples;
++                  reads++;
++                  total_sum += sum;
++                  total_clipped += clipped;
++                  if (peak > max_peak)
++                    {
++                      max_peak = peak;
++                    }
+                 }
+-
+-              memset(pcm, 0, sizeof(pcm));
+-              syslog(LOG_NOTICE,
+-                     "BKCAPTURE session=%u frame=%u sample=%llu bytes=%d "
+-                     "peak=%u dc=%ld clipped_permyriad=%u result=%d\n",
+-                     session, frames, (unsigned long long)first_sample, n,
+-                     peak, samples ? (long)(sum / samples) : 0,
+-                     samples ? clipped * 10000 / samples : 0, result);
+-              next_sample = first_sample + samples;
+-              frames++;
+-              bytes += n;
+             }
+           else if (n != -EAGAIN)
+             {
+               result = n < 0 ? n : -EIO;
+             }
+-          else if (bkvoice_config_now_ms(NULL) >= deadline)
+-            {
+-              result = -ETIMEDOUT;
+-            }
+ 
+           memset(pcm, 0, sizeof(pcm));
+         }
+ 
++      uint64_t elapsed = bkvoice_config_now_ms(NULL) - started;
++      if (result == 0 && elapsed >= BKCAPTURE_TIMEOUT_MS)
++        {
++          result = -ETIMEDOUT;
++        }
++
++      syslog(LOG_NOTICE,
++             "BKCAPTURE session=%u summary rate=%u channels=1 bits=16 "
++             "reads=%u samples=%u elapsed_ms=%llu peak=%u dc=%ld "
++             "clipped_samples=%u\n", session, BKCAPTURE_RATE, reads, total,
++             (unsigned long long)elapsed, max_peak,
++             total ? (long)(total_sum / total) : 0L, total_clipped);
++
+       /* The startup owner is exclusive until core readiness is published. */
+ 
++      int bytes = total * sizeof(pcm[0]);
+       syslog(LOG_NOTICE,
+              "BKCAPTURE session=%u phase=abort-enter bytes=%d result=%d\n",
+              session, bytes, result);
+diff --git a/app/bk7258/bk7258_vision_record.c b/app/bk7258/bk7258_vision_record.c
+index c2d71ae..3fe8f50 100644
+--- a/app/bk7258/bk7258_vision_record.c
++++ b/app/bk7258/bk7258_vision_record.c
+@@ -175,6 +175,71 @@ static int write_header(struct bkvision_record_s *r, uint32_t elapsed)
+   return write_all(r->fd, h, sizeof(h));
+ }
+ 
++void bkvision_record_timing_observe(struct bkvision_record_timing_s *timing,
++                                  uint32_t sequence,
++                                  const struct timeval *timestamp)
++{
++  uint32_t step = sequence - timing->last_sequence;
++  uint64_t seconds = (uint64_t)timestamp->tv_sec;
++  uint64_t micros = (uint64_t)timestamp->tv_usec;
++  uint64_t whole_us = seconds * 1000000u;
++  uint64_t now_us = whole_us + micros;
++  uint64_t gap_us;
++
++  /* A short forward step may cross UINT32_MAX. A step of half the range
++   * or more is ambiguous or backwards, including a producer restart.
++   */
++
++  if (timing->have_sequence)
++    {
++      if (step == 0)
++        {
++          timing->seq_repeats++;
++        }
++      else if (step >= UINT32_C(0x80000000))
++        {
++          timing->seq_backwards++;
++        }
++      else
++        {
++          timing->seq_missing += step - 1;
++        }
++    }
++
++  timing->last_sequence = sequence;
++  timing->have_sequence = true;
++
++  /* Unsigned bounds reject negative timeval fields as well as overflow.
++   * A bad sample breaks adjacency but keeps the valid span observed so far.
++   */
++
++  if (seconds > UINT64_MAX / 1000000u || micros >= 1000000u ||
++      now_us < whole_us || now_us < timing->last_us)
++    {
++      timing->timestamp_errors++;
++      timing->previous_time_valid = false;
++      return;
++    }
++
++  if (timing->timed_frames == 0)
++    {
++      timing->first_us = now_us;
++    }
++  else if (timing->previous_time_valid)
++    {
++      gap_us = now_us - timing->last_us;
++      timing->gap_count++;
++      if (gap_us > timing->max_gap_us)
++        {
++          timing->max_gap_us = gap_us;
++        }
++    }
++
++  timing->last_us = now_us;
++  timing->timed_frames++;
++  timing->previous_time_valid = true;
++}
++
+ int bkvision_record_begin(struct bkvision_record_s *r, int fd,
+                           uint32_t width, uint32_t height)
+ {
+diff --git a/app/bk7258/bk7258_vision_record.h b/app/bk7258/bk7258_vision_record.h
+index ff9f48b..b1bb2e2 100644
+--- a/app/bk7258/bk7258_vision_record.h
++++ b/app/bk7258/bk7258_vision_record.h
+@@ -2,8 +2,10 @@
+ #ifndef __APP_BK7258_VISION_RECORD_H
+ #define __APP_BK7258_VISION_RECORD_H
+ 
++#include <stdbool.h>
+ #include <stddef.h>
+ #include <stdint.h>
++#include <sys/time.h>
+ 
+ #define BKVISION_RECORD_MAX_BYTES (64u * 1024u * 1024u)
+ /* Bounded, single-stream MJPEG AVI writer. Caller owns the fd and removes
+@@ -27,6 +29,30 @@ struct bkvision_record_s
+   int write_error;
+ };
+ 
++/* Initialized to zero per recording. These observations do not affect AVI
++ * timing or its serialized contents.
++ */
++
++struct bkvision_record_timing_s
++{
++  uint64_t first_us;
++  uint64_t last_us;
++  uint64_t max_gap_us;
++  uint64_t seq_missing;
++  uint32_t last_sequence;
++  uint32_t seq_repeats;
++  uint32_t seq_backwards;
++  uint32_t timed_frames;
++  uint32_t gap_count;
++  uint32_t timestamp_errors;
++  bool have_sequence;
++  bool previous_time_valid;
++};
++
++void bkvision_record_timing_observe(struct bkvision_record_timing_s *timing,
++                                  uint32_t sequence,
++                                  const struct timeval *timestamp);
++
+ int bkvision_record_begin(struct bkvision_record_s *record, int fd,
+                           uint32_t width, uint32_t height);
+ /* Enable before the first frame; capacity must be a multiple of 512 bytes. */
+diff --git a/app/bk7258/bk7258_vision_service.c b/app/bk7258/bk7258_vision_service.c
+index 773b066..d23e253 100644
+--- a/app/bk7258/bk7258_vision_service.c
++++ b/app/bk7258/bk7258_vision_service.c
+@@ -28,6 +28,7 @@
+ 
+ #include <errno.h>
+ #include <fcntl.h>
++#include <inttypes.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -38,6 +39,7 @@
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/videoio.h>
++#include <syslog.h>
+ #include <unistd.h>
+ 
+ #include <nuttx/clock.h>
+@@ -343,6 +345,7 @@ static int bkvision_capture(
+   FAR uint8_t *mapping[BKVISION_RECORD_BUFFERS];
+   size_t mapping_length[BKVISION_RECORD_BUFFERS] = {0};
+   struct bkvision_record_s record;
++  struct bkvision_record_timing_s timing = {0};
+   FAR uint8_t *write_buffer = NULL;
+   char path[96] = {0};
+   bool recording = request->command == BKVISION_RPC_RECORD;
+@@ -571,6 +574,10 @@ static int bkvision_capture(
+               goto out;
+             }
+         }
++      /* The DVP worker stamps the completed buffer with AP uptime. */
++
++      bkvision_record_timing_observe(&timing, buffer.sequence,
++                                     &buffer.timestamp);
+       /* The writer has copied the JPEG before it returns. Its own staging
+        * buffer remains valid across QBUF and is flushed before final fsync.
+        */
+@@ -662,6 +669,21 @@ out:
+         }
+       bkvision_operation_failed(response, result);
+     }
++  else if (recording)
++    {
++      syslog(LOG_INFO,
++             "BKVISION RECORD session=%08" PRIx32 " sequence=%08" PRIx32
++             " frames=%" PRIu32 " timed_frames=%" PRIu32
++             " first_us=%" PRIu64 " last_us=%" PRIu64 " span_us=%" PRIu64
++             " gap_count=%" PRIu32 " max_gap_us=%" PRIu64
++             " seq_missing=%" PRIu64 " seq_repeats=%" PRIu32
++             " seq_backwards=%" PRIu32 " timestamp_errors=%" PRIu32 "\n",
++             request->session_id, request->sequence, record.frames,
++             timing.timed_frames, timing.first_us, timing.last_us,
++             timing.last_us - timing.first_us, timing.gap_count,
++             timing.max_gap_us, timing.seq_missing, timing.seq_repeats,
++             timing.seq_backwards, timing.timestamp_errors);
++    }
+ 
+   nxmutex_unlock(&g_bkvision_capture_lock);
+   return result;
+diff --git a/docs/platforms/bk7258/bkvision-camera-recording.md b/docs/platforms/bk7258/bkvision-camera-recording.md
+index 03bd4fa..f757ac7 100644
+--- a/docs/platforms/bk7258/bkvision-camera-recording.md
++++ b/docs/platforms/bk7258/bkvision-camera-recording.md
+@@ -15,6 +15,16 @@ bkvision check-record <session:8hex> <sequence:8hex>
+ `check-record` 只读打开指定录像，检查 AVI 头和文件长度，返回全文件
+ FNV-1a；它不替代主机上的逐帧 JPEG 解码。
+ 
++每次成功完成 `record` 后，AP 输出一条 `BKVISION RECORD` 日志，
++以 `session` 和 `sequence` 对应录像文件。`first_us`、`last_us`
++和 `span_us` 记录写入 AVI 的帧在 AP 单调时钟上的首末完成时刻及其
++时间差。时间戳取自 DVP 工作线程复制压缩帧完成时刻。`gap_count`
++和 `max_gap_us` 分别统计相邻有效时间戳的间隔次数和最大间隔。
++`timed_frames` 和 `timestamp_errors` 统计有效及无效或倒退的时间戳。
++软件序号的跳号、重复和倒退分别记在 `seq_missing`、`seq_repeats`
++和 `seq_backwards`。NuttX 首个缓冲可沿用入队序号，重新开始采集时
++计数也可能重置，因此这些序号只反映 V4L2 缓冲交付的连续性。
++
+ ## 分层与生命周期
+ 
+ - `app/bk7258/bk7258_vision_*`：V4L2 MMAP 缓冲、录像、文件命名及 RPC。
+diff --git a/tests/host/bk7258/test_bk7258_vision_record.c b/tests/host/bk7258/test_bk7258_vision_record.c
+index 3fd6fff..ab3fe04 100644
+--- a/tests/host/bk7258/test_bk7258_vision_record.c
++++ b/tests/host/bk7258/test_bk7258_vision_record.c
+@@ -58,6 +58,82 @@ static uint8_t *read_image(int fd, size_t *length)
+   return image;
+ }
+ 
++static void test_record_timing_sequence(void)
++{
++  struct bkvision_record_timing_s timing = {0};
++  struct timeval timestamp = { .tv_sec = 9, .tv_usec = 950000 };
++
++  bkvision_record_timing_observe(&timing, UINT32_MAX - 1, &timestamp);
++  assert(timing.first_us == 9950000 && timing.last_us == timing.first_us);
++  assert(timing.timed_frames == 1 && timing.gap_count == 0);
++  assert(timing.max_gap_us == 0 && timing.seq_missing == 0);
++  assert(timing.seq_repeats == 0 && timing.seq_backwards == 0);
++
++  timestamp.tv_usec = 990000;
++  bkvision_record_timing_observe(&timing, UINT32_MAX, &timestamp);
++  timestamp.tv_sec = 10;
++  timestamp.tv_usec = 20000;
++  bkvision_record_timing_observe(&timing, 0, &timestamp);
++  assert(timing.seq_missing == 0 && timing.seq_backwards == 0);
++
++  timestamp.tv_usec = 140000;
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  timestamp.tv_usec = 200000;
++  bkvision_record_timing_observe(&timing, 2, &timestamp);
++  assert(timing.timed_frames == 6 && timing.gap_count == 5);
++  assert(timing.last_us - timing.first_us == 250000);
++  assert(timing.max_gap_us == 120000 && timing.timestamp_errors == 0);
++  assert(timing.seq_missing == 2 && timing.seq_repeats == 1);
++  assert(timing.seq_backwards == 1);
++
++  bkvision_record_timing_observe(&timing, UINT32_MAX - 1, &timestamp);
++  bkvision_record_timing_observe(&timing, 1, &timestamp);
++  bkvision_record_timing_observe(&timing, UINT32_C(0x80000001), &timestamp);
++  assert(timing.seq_missing == 4 && timing.seq_backwards == 3);
++}
++
++static void test_record_timing_timestamp_errors(void)
++{
++  struct bkvision_record_timing_s timing = {0};
++  struct timeval timestamp = { .tv_usec = -1 };
++
++  bkvision_record_timing_observe(&timing, 1, &timestamp);
++  assert(timing.timed_frames == 0 && timing.timestamp_errors == 1);
++  timestamp.tv_usec = 0;
++  bkvision_record_timing_observe(&timing, 2, &timestamp);
++  assert(timing.first_us == 0 && timing.timed_frames == 1);
++  timestamp.tv_usec = 50000;
++  bkvision_record_timing_observe(&timing, 3, &timestamp);
++  timestamp.tv_usec = 40000;
++  bkvision_record_timing_observe(&timing, 4, &timestamp);
++  assert(timing.last_us == 50000 && timing.timestamp_errors == 2);
++  timestamp.tv_usec = 1000000;
++  bkvision_record_timing_observe(&timing, 5, &timestamp);
++  timestamp.tv_sec = 1;
++  timestamp.tv_usec = 0;
++  bkvision_record_timing_observe(&timing, 6, &timestamp);
++  assert(timing.last_us - timing.first_us == 1000000);
++  assert(timing.gap_count == 1 && timing.max_gap_us == 50000);
++  bkvision_record_timing_observe(&timing, 7, &timestamp);
++  timestamp.tv_sec = -1;
++  bkvision_record_timing_observe(&timing, 8, &timestamp);
++  assert(timing.last_us == 1000000 && timing.timed_frames == 4);
++  assert(timing.timestamp_errors == 4 && timing.gap_count == 2);
++  assert(timing.seq_missing == 0 && timing.seq_backwards == 0);
++
++  if (sizeof(timestamp.tv_sec) >= sizeof(int64_t))
++    {
++      timestamp.tv_sec = (time_t)(UINT64_MAX / 1000000u);
++      timestamp.tv_usec = (long)(UINT64_MAX % 1000000u + 1);
++      bkvision_record_timing_observe(&timing, 9, &timestamp);
++      timestamp.tv_sec++;
++      timestamp.tv_usec = 0;
++      bkvision_record_timing_observe(&timing, 10, &timestamp);
++      assert(timing.last_us == 1000000 && timing.timestamp_errors == 6);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+   struct bkvision_record_s r;
+@@ -65,6 +141,10 @@ int main(int argc, char **argv)
+   uint8_t bytes[256];
+   char path[] = "/tmp/bkvision-avi-XXXXXX";
+   int fd = mkstemp(path);
++
++  test_record_timing_sequence();
++  test_record_timing_timestamp_errors();
++
+   assert(fd >= 0);
+   unlink(path);
+   assert(bkvision_record_begin(&r, fd, 0, 480) == -EINVAL);

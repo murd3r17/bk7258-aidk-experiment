@@ -1,0 +1,45 @@
+Offline verification started 2026-12-04T01:06:02+08:00
+PASS fixed team commit and verifier files e34ee013e2fdfc57cab9cce63da01aa631c2fce8
+PASS private release 0.7.0+1 generation=1 sha256=228366ab1b068eedf7b7d5f0d5fb1e413592f05db3033409c48b8f8476383641
+PASS flash/shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-unit01-first-install-20261203-full-factory.bin: 8388608 bytes sha256=75a4f9835b7c701ec4bca343ce1b975492924dab8fec6b4eebde3712e351d6ef
+PASS flash/shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-unit01-first-install-20261203-full.bin: 8388608 bytes sha256=6ee7d848fdee0a4eacc6ebdbe6e5155189ac0877d925d286a3a37b0ea6839e9b
+PASS package/shaniu-bk7258-aidk_ai_toy-app__openvela_ap-v0.7.0+1-baidk-unit01-first-install-20261203-full.bkpack: 7980299 bytes sha256=953c5ea9352e21f6a68b7c53f687263da46ad732319cc534ef609a45ba6b8307
+PASS evidence/build-manifest.json: 4094 bytes sha256=8a7f375006af3b350e0651bc48aec681bc22c82c0c1c8f35f833ed4cad2692b3
+PASS evidence/accepted-base.json: 444 bytes sha256=105f4f63dd0767baa68d20eab7aedfc586406f1100d97e58f294812fd280afe9
+PASS accepted-base evidence is bound to the dual-read NOR and factory device metadata
+bk7258 verify package: PASS images=8 board=aidk_ai_toy security=signed-evidence sha256=953c5ea9352e21f6a68b7c53f687263da46ad732319cc534ef609a45ba6b8307
+bk7258 verify trust: PASS public BL1/BL2/CP/AP signatures
+bk7258 verify build-manifest: PASS boot=mcuboot board=aidk_ai_toy layout=bk7258-510173147382a879 source=/home/murd3r17/bk7258-aidk-first-20261203/workspace/out/bk7258/aidk_ai_toy/app__openvela_ap/bk7258-510173147382a879/releases/mcuboot/build-manifest.json
+基线核验通过，两份 8 MiB 备份与固定 SHA-256 一致。
+目标分区表和首刷策略已按提交 e34ee013 校验。
+原厂非程序交集全 FF  s_app 与 Genie.download [0x4C8000, 0x693000)
+原厂非程序交集全 FF  primary_manifest 与 Genie.download [0x6A2000, 0x6A3000)
+原厂非程序交集全 FF  secondary_manifest 与 Genie.download [0x6A3000, 0x6A4000)
+原厂非程序交集全 FF  primary_bl2 与 Genie.download [0x6A4000, 0x6C6000)
+原厂非程序交集全 FF  secondary_bl2 与 Genie.download [0x6C6000, 0x6E8000)
+原厂用户区、目标初始化地址及原厂空档均为全 FF。
+原厂物理尾区  easyflash [0x7FA000, 0x7FC000) 含已编程字节
+原厂物理尾区  easyflash_ap [0x7FC000, 0x7FE000) 全 FF
+原厂物理尾区  sys_rf [0x7FE000, 0x7FF000) 含已编程字节
+原厂物理尾区  sys_net [0x7FF000, 0x800000) 含已编程字节
+候选保留区核验通过，目标初始化区、工件占位及原厂物理尾区符合检查。
+签名、事务格式和硬件兼容性须另行验证。
+PASS release/build/package board, layout, trust fingerprints and generation/security counters
+PASS images/cp/cp.bin matches normal operator and factory candidate [0x011000, 0x143000)
+PASS images/ap/ap.bin matches normal operator and factory candidate [0x143000, 0x352000)
+PASS images/pair/pair.bin matches normal operator and factory candidate [0x352000, 0x693000)
+PASS images/manifest_a/manifest-a.bin matches normal operator and factory candidate [0x6a2000, 0x6a2100)
+PASS images/manifest_b/manifest-b.bin matches normal operator and factory candidate [0x6a3000, 0x6a3100)
+PASS images/bl2_a/bl2-a.bin matches normal operator and factory candidate [0x6a4000, 0x6a7894)
+PASS images/bl2_b/bl2-b.bin matches normal operator and factory candidate [0x6c6000, 0x6c9894)
+PASS payloads/persistent_data.bin matches same-board input and normal operator [0x6e8000, 0x7e8000)
+PASS images/boot/boot.bin matches normal operator and factory candidate [0x000000, 0x010f56)
+PASS normal operator exactly reconstructed in memory from the verified package and same-board NOR
+PASS factory delta stays within usr_config, persistent_data and factory_state
+PASS usr_config, persistent_data and reset_marker are entirely FF
+PASS SFJ1 format=1 sequence=1 phase=1 data_offset=0x6e8000 data_size=0x100000
+PASS SFJ1 layout digest, nonzero release transaction, CRC-32, 52 zero-reserved bytes, remaining 8064 bytes FF
+PASS factory delta usr_config [0x693000, 0x6A1000) changed_bytes=0
+PASS factory delta persistent_data [0x6E8000, 0x7E8000) changed_bytes=0
+PASS factory delta factory_state [0x7F8000, 0x7FA000) changed_bytes=127
+PASS offline candidate verification

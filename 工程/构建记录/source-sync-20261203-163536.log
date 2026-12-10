@@ -1,0 +1,44 @@
+Source workspace: /home/murd3r17/bk7258-aidk-first-20261203/workspace
+2026-12-03T16:35:36+08:00
+05f571deafd6ed6da0d20fa707dde29aa5624dbf35553d697a40dbdd4c8d178a  /home/murd3r17/bk7258-aidk-first-20261203/bin/repo
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/murd3r17/bk7258-aidk-first-20261203/workspace/.repo/repo/repo /home/murd3r17/bk7258-aidk-first-20261203/bin/repo
+
+repo version v2.74.1
+       (from https://gerrit.googlesource.com/git-repo)
+       (tracking refs/heads/stable)
+       (Tue, 24 Nov 2026 11:43:42 -0800)
+repo launcher version 2.71
+       (from /home/murd3r17/bk7258-aidk-first-20261203/bin/repo)
+       (currently at 2.74.1)
+repo User-Agent git-repo/2.74.1 (Linux) git/2.43.0 Python/3.12.3
+git 2.43.0
+git User-Agent git/2.43.0 (Linux) git-repo/2.74.1
+Python 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+OS Linux 6.18.33.2-microsoft-standard-WSL2 (#1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026)
+CPU x86_64 (x86_64)
+Bug reports: https://issues.gerritcodereview.com/issues/new?component=1370071
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/murd3r17/bk7258-aidk-first-20261203/workspace/.repo/repo/repo /home/murd3r17/bk7258-aidk-first-20261203/bin/repo
+
+repo: reusing existing repo client checkout in /home/murd3r17/bk7258-aidk-first-20261203/workspace
+
+repo has been initialized in /home/murd3r17/bk7258-aidk-first-20261203/workspace
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/murd3r17/bk7258-aidk-first-20261203/workspace/.repo/repo/repo /home/murd3r17/bk7258-aidk-first-20261203/bin/repo
+
+Saved manifest to /home/murd3r17/bk7258-aidk-first-20261203/logs/declared-manifest.xml
+
+... A new version of repo (2.74) is available.
+... You should upgrade soon:
+    cp /home/murd3r17/bk7258-aidk-first-20261203/workspace/.repo/repo/repo /home/murd3r17/bk7258-aidk-first-20261203/bin/repo
+
+error.GitError: Cannot fetch GitCommandError: 'update-ref -m manifest set to 8493db46d183834ab107fa64792b1c0a4ef0d05b --no-deref refs/remotes/m/e34ee013e2fdfc57cab9cce63da01aa631c2fce8 8493db46d183834ab107fa64792b1c0a4ef0d05b^0' on build failed
+stderr: fatal: 8493db46d183834ab107fa64792b1c0a4ef0d05b^0: not a valid SHA1
+

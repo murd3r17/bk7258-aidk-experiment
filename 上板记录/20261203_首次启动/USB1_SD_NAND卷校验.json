@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-03 16:40:50 +08:00",
+  "connection": "BK7258 Genie USB1 MSC",
+  "scope": "完整FAT分区，含引导扇区、FAT、目录、内容及分区内空闲区。MBR及分区外区域未包含。",
+  "usb_disk_bytes": 126877696,
+  "bytes": 126100480,
+  "partition_style": "MBR",
+  "partition_offset": 121856,
+  "partition_bytes": 126100480,
+  "file_system": "FAT",
+  "volume_bytes": 125833216,
+  "volume_health": "Healthy",
+  "volume_status": "OK",
+  "sha256": "27c7c4d6b9843005ea686d8a19bcab43ce6a8c9ea7c1b7c7ba962fb99494a7e9",
+  "repeat_raw_read_match": true,
+  "saved_file_match": true,
+  "image": "本板私有备份/Genie_SD_NAND_FAT_USB1_20261203_164006.img"
+}

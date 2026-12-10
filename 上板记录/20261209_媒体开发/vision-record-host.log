@@ -1,0 +1,13 @@
+make: Entering directory '/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/tests/host/bk7258'
+Package cmocka was not found in the pkg-config search path.
+Perhaps you should add the directory containing `cmocka.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'cmocka', required by 'virtual:world', not found
+mkdir -p build
+cc -std=gnu11 -Wall -Wextra -Werror -O2 test_bk7258_vision_record.c \
+	/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258/bk7258_vision_record.c \
+	-Wl,--wrap=write \
+	-I /home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/app/bk7258 -o build/test_bk7258_vision_record
+./build/test_bk7258_vision_record
+BKVISION_RECORD_HOST_TEST_PASS
+make: Leaving directory '/home/murd3r17/bk7258-aidk-media-20261209/contest2026_135_yongwangzhiqian/tests/host/bk7258'
