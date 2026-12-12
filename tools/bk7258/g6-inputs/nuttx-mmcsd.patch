@@ -1,0 +1,193 @@
+diff --git a/drivers/mmcsd/mmcsd.h b/drivers/mmcsd/mmcsd.h
+index ff20eb28..7191519c 100644
+--- a/drivers/mmcsd/mmcsd.h
++++ b/drivers/mmcsd/mmcsd.h
+@@ -83,6 +83,7 @@ struct mmcsd_state_s
+ 
+   /* Status flags */
+ 
++  bool cache_valid;                /* Last media initialization succeeded */
+   uint8_t probed:1;                /* true: mmcsd_probe() discovered a card */
+   uint8_t widebus:1;               /* true: Wide 4-bit bus selected */
+   uint8_t mediachanged:1;          /* true: Media changed since last check */
+diff --git a/drivers/mmcsd/mmcsd_sdio.c b/drivers/mmcsd/mmcsd_sdio.c
+index 49023628..56f406d3 100644
+--- a/drivers/mmcsd/mmcsd_sdio.c
++++ b/drivers/mmcsd/mmcsd_sdio.c
+@@ -32,6 +32,7 @@
+ 
+ #include <sys/types.h>
+ #include <sys/ioctl.h>
++#include <sys/mount.h>
+ 
+ #include <inttypes.h>
+ #include <stdint.h>
+@@ -54,6 +55,10 @@
+ #include <nuttx/mmcsd.h>
+ #include <nuttx/mutex.h>
+ 
++#ifndef CONFIG_DISABLE_MOUNTPOINT
++#  include "../../fs/inode/inode.h"
++#endif
++
+ #include "mmcsd.h"
+ #include "mmcsd_sdio.h"
+ #include "mmcsd_csd.h"
+@@ -3694,7 +3699,6 @@ static int mmcsd_multi_iocmd(FAR struct mmcsd_part_s *part,
+ 
+ static int mmcsd_sdinitialize(FAR struct mmcsd_state_s *priv)
+ {
+-  uint32_t cid[4];
+   uint32_t scr[2];
+   int ret;
+ 
+@@ -3716,14 +3720,14 @@ static int mmcsd_sdinitialize(FAR struct mmcsd_state_s *priv)
+    */
+ 
+   mmcsd_sendcmdpoll(priv, MMCSD_CMD2, 0);
+-  ret = SDIO_RECVR2(priv->dev, MMCSD_CMD2, cid);
++  ret = SDIO_RECVR2(priv->dev, MMCSD_CMD2, priv->cid);
+   if (ret != OK)
+     {
+       ferr("ERROR: SDIO_RECVR2 for SD CID failed: %d\n", ret);
+       return ret;
+     }
+ 
+-  mmcsd_decode_cid(priv, cid);
++  mmcsd_decode_cid(priv, priv->cid);
+ 
+   /* Send CMD3, SEND_RELATIVE_ADDR.  In both protocols, this command is used
+    * to assign a logical address to the card.  For MMC, the host assigns the
+@@ -4321,8 +4325,9 @@ static int mmcsd_probe(FAR struct mmcsd_state_s *priv)
+                 break;
+             }
+ 
+-          /* Was the card configured successfully? */
++          /* Publish the cache only after a complete successful probe. */
+ 
++          priv->cache_valid = ret == OK;
+           if (ret == OK)
+             {
+               /* Yes...  */
+@@ -4405,6 +4410,7 @@ static int mmcsd_removed(FAR struct mmcsd_state_s *priv)
+    */
+ 
+   priv->blocksize    = 0;
++  priv->cache_valid  = false;
+   priv->probed       = false;
+   priv->mediachanged = false;
+   priv->wrbusy       = false;
+@@ -4648,4 +4654,72 @@ errout_with_alloc:
+   return ret;
+ }
+ 
++/****************************************************************************
++ * Name: mmcsd_get_cached_info
++ ****************************************************************************/
++
++#ifndef CONFIG_DISABLE_MOUNTPOINT
++int mmcsd_get_cached_info(FAR const char *path, bool inspect_cache,
++                         FAR struct mmcsd_cached_info_s *info)
++{
++  FAR struct inode *inode;
++  FAR struct mmcsd_part_s *part;
++  FAR struct mmcsd_state_s *priv;
++  int ret;
++
++  if (path == NULL || info == NULL)
++    {
++      return -EINVAL;
++    }
++
++  memset(info, 0, sizeof(*info));
++  ret = find_blockdriver(path, MS_RDONLY, &inode);
++  if (ret < 0)
++    {
++      return ret;
++    }
++
++  if (inode->u.i_bops != &g_bops)
++    {
++      inode_release(inode);
++      return -ENOTBLK;
++    }
++
++  info->registered = true;
++  if (!inspect_cache)
++    {
++      inode_release(inode);
++      return -EBUSY;
++    }
++
++  part = inode->i_private;
++  priv = part->priv;
++
++  /* Use only the cache mutex. mmcsd_lock() can also claim a muxed bus.
++   * find_blockdriver() holds an inode reference without opening the
++   * device, and a registered MMCSD slot keeps its state after removal.
++   */
++
++  ret = nxmutex_trylock(&priv->lock);
++  if (ret == OK)
++    {
++      if (!priv->cache_valid || part->nblocks == 0)
++        {
++          ret = -ENODATA;
++        }
++      else
++        {
++          info->type = IS_SD(priv->type) ? MMCSD_CACHED_SD : MMCSD_CACHED_MMC;
++          memcpy(info->cid, priv->cid, sizeof(info->cid));
++          memcpy(info->csd, priv->csd, sizeof(info->csd));
++        }
++
++      nxmutex_unlock(&priv->lock);
++    }
++
++  inode_release(inode);
++  return ret;
++}
++#endif
++
+ #endif /* defined (CONFIG_MMCSD) && defined (CONFIG_MMCSD_SDIO) */
+diff --git a/include/nuttx/mmcsd.h b/include/nuttx/mmcsd.h
+index cfe0b2b5..e2a2d911 100644
+--- a/include/nuttx/mmcsd.h
++++ b/include/nuttx/mmcsd.h
+@@ -29,6 +29,7 @@
+ 
+ #include <nuttx/config.h>
+ 
++#include <stdbool.h>
+ #include <stdint.h>
+ #include <nuttx/fs/ioctl.h>
+ 
+@@ -164,6 +165,28 @@ extern "C"
+ struct sdio_dev_s; /* See nuttx/sdio.h */
+ int mmcsd_slotinitialize(int minor, FAR struct sdio_dev_s *dev);
+ 
++/* A snapshot of the last successful probe. Neither checks the live bus nor
++ * starts a probe. With inspect_cache false, verify registration only.
++ * Returns -EBUSY if cache inspection is skipped or cannot lock immediately.
++ */
++
++enum mmcsd_cached_type_e
++{
++  MMCSD_CACHED_SD = 1,
++  MMCSD_CACHED_MMC,
++};
++
++struct mmcsd_cached_info_s
++{
++  uint32_t cid[4];
++  uint32_t csd[4];
++  enum mmcsd_cached_type_e type;
++  bool registered;
++};
++
++int mmcsd_get_cached_info(FAR const char *path, bool inspect_cache,
++                         FAR struct mmcsd_cached_info_s *info);
++
+ /****************************************************************************
+  * Name: mmcsd_spislotinitialize
+  *

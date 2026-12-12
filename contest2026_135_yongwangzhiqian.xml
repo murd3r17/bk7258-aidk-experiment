@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+  <!--
+    Team repo manifest. Includes the full openvela base project set
+    (openvela.xml in this same repo) and adds this team repo as a self-ref
+    project, exposing its work-form subdirectories to openvela working-tree
+    locations via <linkfile>. remote/default come from the included openvela.xml.
+  -->
+  <include name="openvela.xml"/>
+
+  <!-- Dependency fixes are pinned fork commits; publish a new dependency
+       commit before publishing this manifest. No build-time patch is used. -->
+  <remote name="shaniu-agent" fetch="https://github.com/Embracecactus/"/>
+  <remote name="mcuboot-official" fetch="https://github.com/mcu-tools/"/>
+  <remote name="speexdsp-official" fetch="https://github.com/xiph/"/>
+  <extend-project name="nuttx" path="nuttx"
+                  remote="shaniu-agent"
+                  revision="892be7ba7dc468f11f32eade4c553cc76b0219c3"
+                  upstream="refs/heads/fix/bk7258-review-lifecycle"/>
+  <extend-project name="nuttx-apps" path="apps"
+                  remote="shaniu-agent"
+                  revision="d529ec814bc11a4e76954a8dfb903c55e1eca4f3"
+                  upstream="refs/heads/feat/webclient-keepalive-20261103"/>
+  <extend-project name="packages_ai_agent" path="packages/ai_agent"
+                  remote="shaniu-agent"
+                  revision="76c65bc6231a7eeb49c32f8938a3d005a4221776"
+                  upstream="refs/heads/feat/contest-voice-streaming-20261102"/>
+  <extend-project name="frameworks_multimedia_media" path="frameworks/multimedia/media"
+                  remote="shaniu-agent"
+                  revision="eee164209463601512683acef433fee687d3844a"
+                  upstream="refs/heads/fix/recorder-normal-stop-20261103"/>
+
+  <project path="vendor/beken/bk_avdk_smp"
+           name="Embracecactus/bk_avdk_smp"
+           remote="git"
+           revision="d6a9d1672534392e2f428751ba7c3b01920a2471"
+           upstream="refs/heads/fix/dvp-register-errors-no-attribution"
+           sync-c="true"
+           clone-depth="1"
+           groups="bk7258-sdk">
+    <annotation name="bk7258-sdk-version" value="v3.1.1.9"/>
+  </project>
+
+  <!-- BL2 and the release signer consume this exact official MCUboot tree. -->
+  <project path="apps/boot/mcuboot/mcuboot" name="mcuboot"
+           remote="mcuboot-official"
+           revision="fefc398cc13ebbc527e297fe9df78cd98a359d75"
+           clone-depth="1"/>
+
+  <!-- AP resampling must not fetch a mutable tag archive during CMake. -->
+  <project path="apps/audioutils/speexdsp/speexdsp" name="speexdsp"
+           remote="speexdsp-official"
+           revision="1b28a0f61bc31162979e1f26f3981fc3637095c8"
+           upstream="refs/tags/SpeexDSP-1.2.1"
+           clone-depth="1"/>
+
+  <!-- Official delivery defaults to team source; CI pins only this project to its candidate. -->
+  <remote name="shaniu-official" fetch="https://github.com/open-vela/"/>
+  <project path="contest2026_135_yongwangzhiqian" name="contest2026_135_yongwangzhiqian"
+           remote="shaniu-official" revision="dev-ai-contest-2026">
+    <linkfile src="app/hello_app" dest="packages/demos/contest2026_135_hello_app"/>
+    <linkfile src="app/bk7258" dest="apps/system/bk7258"/>
+    <linkfile src="quickapp/hello_quickapp" dest="packages/apps/contest2026_135_hello_quickapp"/>
+    <linkfile src="chips/bk7258" dest="vendor/beken/chips/bk7258"/>
+    <linkfile src="boards/bk7258" dest="vendor/beken/boards/bk7258"/>
+    <linkfile src="nuttx" dest="vendor/beken/nuttx"/>
+    <linkfile src="frameworks" dest="vendor/beken/frameworks"/>
+    <linkfile src="app/dolphin" dest="apps/system/dolphin"/>
+    <linkfile src="app/testing/bk7258" dest="apps/testing/bk7258"/>
+    <linkfile src="tests/pytest/test_bk7258" dest="tests/scripts/script/test_bk7258"/>
+    <linkfile src="prebuilt" dest="vendor/beken/prebuilt"/>
+    <linkfile src="tools/bk7258" dest="vendor/openvela/tools/contest2026_135_bk7258"/>
+  </project>
+</manifest>

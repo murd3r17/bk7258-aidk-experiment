@@ -1,0 +1,1354 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+# Each user-visible NSH command has its own application Kconfig.  The
+# underlying driver/feature symbols must never register an application;
+# CMake and Classic Make register commands only from CONFIG_BK7258_APP_*.
+
+config BK7258_APP_AGENT
+	bool "Start the official openvela Agent on the BK7258 AP"
+	default y if EXAMPLES_AI_AGENT_VELA
+	depends on BK7258_AP_CORE && EXAMPLES_AI_AGENT_VELA
+	depends on !AI_AGENT_LVGL_UI || BK7258_BOARD_HAS_LVGL_UI_BINDING
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Bind the official Agent package to the generic BK7258 AP application
+		lifecycle. Product startup and service backends live in this application
+		directory; chip and board code remain
+		independent of the Agent product.
+
+config BK7258_NATIVE_APPS
+	bool "Install signed native product applications"
+	default n
+	depends on BK7258_APP_AGENT && BK7258_PROVISION_NATIVE
+	select LIBC_ELF
+	help
+		Load separately compiled trusted ARM modules through the native
+		application store. Modules share the firmware address space and
+		must obey the cooperative product ABI. This is not a sandbox.
+
+config BK7258_NATIVE_PUBLISHER_SHA256
+	string "Approved native publisher SHA-256 of DER public key"
+	default ""
+	depends on BK7258_NATIVE_APPS
+	help
+		Lowercase SHA-256 of the approved first-party P-256 SPKI DER public
+		key. An empty value disables publisher import and module installation.
+		The authenticated phone supplies only the matching public key; it
+		cannot choose a different trust root. Changing this requires firmware.
+
+config BK7258_NATIVE_UTC_OFFSET_MINUTES
+	int "Local time offset from UTC for native app clock and schedule"
+	default 480
+	range -720 840
+	depends on BK7258_NATIVE_APPS
+	help
+		Fixed offset applied to trusted UTC before native apps see the local
+		minute/day and before scheduled launches are evaluated.  There is no
+		daylight-saving rule; the default 480 is China Standard Time.
+
+config BK7258_PROVISION_NATIVE
+	bool "Device-generated identity and physical-screen QR onboarding"
+	default n
+	depends on BK7258_APP_AGENT && BK7258_VOICE_TLS && BK7258_PROVISION_GATT
+	depends on BK7258_RPMSGFS && BK7258_DISPLAY_SERVICE && BK7258_TRNG
+	select MBEDTLS_X509_CRT_WRITE_C
+	select MBEDTLS_X509_CREATE_C
+	select MBEDTLS_PK_WRITE_C
+	help
+		Only an explicit factory permit allows initial key generation.
+		The physical display provides a full certificate pin and one-window
+		secret. Existing supplied BPI1 deployments remain compatible.
+
+config BK7258_PROVISION_CERT_NOT_BEFORE
+	string "Native identity validity start (UTC, YYYYMMDDhhmmss)"
+	default "20260101000000"
+	depends on BK7258_PROVISION_NATIVE
+
+config BK7258_PROVISION_CERT_NOT_AFTER
+	string "Native identity validity end (UTC, YYYYMMDDhhmmss)"
+	default "20360101000000"
+	depends on BK7258_PROVISION_NATIVE
+
+config BK7258_PRODUCT_KEYS
+	bool "Product keys through /dev/buttons"
+	default n
+	depends on (BK7258_APP_AGENT && BK7258_VOICE_TLS) || (!BK7258_AP_CORE && INPUT_BUTTONS && NSH_BUILTIN_APPS)
+	depends on BK7258_RPTUN && !DISABLE_PTHREAD
+	help
+		Use the standard buttons lower-half instead of the diagnostic GPIO PTT
+		device. Bit 0 is volume down, bit 1 is power, and bit 2 is volume up.
+		The CP bkkeys startup entry publishes physical state; the AP product
+		control worker accepts only the product-key RPMsg contract. When
+		BK7258_PM_SOFT_OFF is enabled, a three-second K2-only hold followed by
+		full release requests the CP-owned whole-chip reset-to-sleep path after
+		bounded AP resource cleanup. When USB mode is built, shutdown also holds
+		the shared block-device lease so an active MSC export rejects the request.
+		Without the PM option the request reports ENOTSUP.
+
+config BK7258_POWER_PREPARE_VALIDATION
+	bool "Development-only automatic power preparation validation"
+	default n
+	depends on BK7258_APP_AGENT && BK7258_PRODUCT_KEYS && BK7258_PM_SOFT_OFF
+	help
+		One-shot development firmware: after local listening starts, feed an
+		explicit diagnostic intent to the real product exit coordinator.
+		Stop before the CP power request; retain stopped resources until a
+		normal operator-controlled reboot. Never enters deep sleep or clears
+		configuration. No remote command or physical-key acceptance is added.
+		Keep disabled in normal product and release configurations.
+
+config BK7258_ENGINEERING_TEST
+	bool "Development-only authenticated BKTEST interface"
+	default n
+	depends on BK7258_APP_AGENT && BK7258_PRODUCT_KEYS && BK7258_PM_SOFT_OFF
+	depends on BK7258_PROVISION_GATT && BK7258_VOICE_TLS && BK7258_USBCDC
+	depends on !BK7258_POWER_PREPARE_VALIDATION
+	help
+		Bind SDC1 configuration kind 19 only for an independently authorized
+		PC principal with the diagnostics capability. Versioned virtual key
+		events enter the production AP key policy and lifecycle coordinator.
+		The final CP request is replaced at its existing dependency boundary by
+		a bounded fault peer, so this build cannot enter deep sleep. This option
+		adds no shell, owner bypass, reset/erase primitive or production command.
+		Keep disabled in normal product and release configurations.
+
+config BK7258_TTS_ISOLATION
+	bool "Development-only fixed-input TTS isolation"
+	default n
+	depends on BK7258_ENGINEERING_TEST
+	help
+		Allow authenticated BKTEST mode 3 to speak a frozen input through the
+		existing tracked voice turn, TLS provider, PCM queue and Media output.
+		Bypasses ASR and LLM only. Keep disabled in production configurations.
+
+config BK7258_TTS_TENCENT_BKTEST
+	bool "Development-only Tencent continuous-text TTS provider"
+	default n
+	depends on BK7258_ENGINEERING_TEST && BK7258_TTS_ISOLATION
+	depends on BK7258_VOICE_TLS
+	help
+		Register an experiment-only Tencent Cloud continuous-text WebSocket
+		TTS backend. An authenticated BKTEST operator supplies one short-lived,
+		single-use signed URL and Tencent server trust in volatile memory; the
+		long-term API secret never enters firmware or the board. The backend
+		uses the existing Agent, Session, bounded PCM queue and sole Media owner.
+		Keep disabled in every product and release profile.
+
+config BK7258_TTS_ALIYUN_BKTEST
+	bool "Development-only Alibaba Qwen continuous-text TTS provider"
+	default n
+	depends on BK7258_ENGINEERING_TEST && BK7258_TTS_ISOLATION
+	depends on BK7258_VOICE_TLS
+	help
+		Register an experiment-only Alibaba Cloud Qwen-Audio-TTS WebSocket
+		backend. An authenticated BKTEST operator supplies one API key and
+		server trust in volatile memory; the key is erased after the verified
+		WebSocket upgrade and is never persisted or logged. The backend reuses
+		the existing Agent, Session, bounded PCM queue and sole Media owner.
+		Keep disabled in every product and release profile.
+
+config BK7258_AGENT_TTS_PSRAM_RESERVOIR
+	bool "Development-only Agent TTS reservoir in system-heap PSRAM"
+	default n
+	depends on BK7258_APP_AGENT && BK7258_PSRAM_EXT_SYSTEM_HEAP
+	depends on AI_AGENT_TTS_QUEUE_BYTES > 65536
+	help
+		Request the Agent's larger bounded TTS PCM reservoir from the NuttX
+		system heap, then verify that the returned block belongs to a donated
+		BK7258 PSRAM system-heap region. The SDK Media slabs are not touched.
+		Queue control, synchronization and each 2 KiB Media transfer frame stay
+		in ordinary memory. If the preferred external block is unavailable, the
+		queue falls back to the established 64 KiB capacity and reports that
+		capacity in the trace. This changes no playback threshold, PCM content,
+		Agent owner or Media owner. Enable only in an engineering profile.
+
+config BK7258_FACTORY_DIAGNOSTICS
+	bool "Factory-only volatile BKTEST enrollment"
+	default n
+	depends on (BK7258_AP_CORE && BK7258_ENGINEERING_TEST && BK7258_PROVISION_NATIVE) || (!BK7258_AP_CORE && BK7258_APP_PROV)
+	help
+		Extend the existing physical bkprov-v1 operator channel in a matched
+		factory engineering CP/AP build.  It installs one diagnostics-only PC
+		principal in AP RAM after native identity generation, returns only the
+		public leaf-certificate SHA-256, and expires or revokes within one boot.
+		No PCG1, owner, Wi-Fi/cloud, identity, trust or external-SD byte is
+		written.  Keep disabled in every normal product/release profile.
+
+config BK7258_FACTORY_DIAGNOSTICS_CLAIMED_TEST
+	bool "Allow volatile BKTEST enrollment on a claimed engineering device"
+	default n
+	depends on BK7258_AP_CORE && BK7258_FACTORY_DIAGNOSTICS
+	help
+		Allow the one-boot diagnostics-only PC principal while the existing
+		product control owner remains bound.  While that principal is active,
+		also allow the existing BKTEST voice benchmark to load its volatile
+		cloud fixture.  This writes no durable grant or credential and retains
+		the bounded TTL, one-use and explicit revocation rules.  Enable only in
+		an authorized engineering BKTEST image; never in a normal product or
+		release configuration.
+
+config BK7258_AUDIO_PLAYBACK_VALIDATION
+	bool "Development-only one-shot Agent Media playback validation"
+	default n
+	depends on BK7258_APP_AGENT && MEDIA
+	depends on !BK7258_POWER_PREPARE_VALIDATION
+	help
+		Before publishing Agent core readiness, run three bounded low-amplitude
+		PCM sessions through the real Agent playback adapter: EOF, cancellation,
+		and a following session. Do not capture audio or change saved volume.
+		On failure retain core-not-ready; CP download remains available. This is
+		digital Media evidence, not acoustic or physical-button acceptance.
+		Keep disabled in normal product and release configurations.
+
+config BK7258_AUDIO_CAPTURE_VALIDATION
+	bool "Include short local capture exit in development audio validation"
+	default n
+	depends on BK7258_AUDIO_PLAYBACK_VALIDATION && BK7258_VOICE_TLS
+	help
+		Before the local listener starts, capture one frame in each of two
+		bounded local sessions, then abort, close and retry retained cleanup.
+		Only byte counts and return codes are logged. No PCM is saved or sent
+		to ASR. This checks the actual Media capture backend, not acoustic wake
+		acceptance or the concurrent voice-owner failure sequence.
+
+config BK7258_AUDIO_PIPELINE_VALIDATION
+	bool "Development-only bounded in-memory service pipeline validation"
+	default n
+	depends on BK7258_AUDIO_CAPTURE_VALIDATION
+	help
+		In the exclusive unconfigured startup window, exercise the real ASR
+		request/parser, Agent worker, final stream, TTS decoder and Media with
+		fixed in-memory HTTP replies. No socket, cloud key or saved setting is
+		used. Check normal, canceled and following turns before local readiness.
+		Keep disabled in all normal product and release configurations.
+
+config BK7258_APP_DISPLAY
+	bool "BK7258 Shaniu display command (bkdisplay)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-visible bkdisplay status/mood command.  It uses a
+		versioned application RPMsg endpoint to reach the AP-owned display
+		service; CP never mounts /dev/mmcsd0 or writes a framebuffer.
+
+if BK7258_APP_DISPLAY
+
+config BK7258_APP_DISPLAY_PROGNAME
+	string "bkdisplay program name"
+	default "bkdisplay"
+
+config BK7258_APP_DISPLAY_PRIORITY
+	int "bkdisplay priority"
+	default 100
+
+config BK7258_APP_DISPLAY_STACKSIZE
+	int "bkdisplay stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_HEALTH
+	bool "BK7258 Shaniu device-health command (bkhealth)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-visible read-only bkhealth status command.  It uses a
+		versioned application RPMsg endpoint to query the AP-owned battery and
+		on-die temperature sources.  Battery percentage is deliberately not
+		estimated without a characterized cell discharge curve.
+
+if BK7258_APP_HEALTH
+
+config BK7258_APP_HEALTH_PROGNAME
+	string "bkhealth program name"
+	default "bkhealth"
+
+config BK7258_APP_HEALTH_PRIORITY
+	int "bkhealth priority"
+	default 100
+
+config BK7258_APP_HEALTH_STACKSIZE
+	int "bkhealth stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_MOTION
+	bool "BK7258 Shaniu accelerometer sample command (bkmotion)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-visible read-only bkmotion sample command.  It asks the
+		AP-owned service for one sample from the standard NuttX accelerometer
+		upper half.  Only a timestamp, fixed-point SI axes and sensor status
+		cross RPMsg; no I2C registers or raw bus bytes are exposed.
+
+if BK7258_APP_MOTION
+
+config BK7258_APP_MOTION_PROGNAME
+	string "bkmotion program name"
+	default "bkmotion"
+
+config BK7258_APP_MOTION_PRIORITY
+	int "bkmotion priority"
+	default 100
+
+config BK7258_APP_MOTION_STACKSIZE
+	int "bkmotion stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_HAPTIC
+	bool "BK7258 bounded force-feedback command (bkhaptic)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Query, explicitly request one bounded pulse, or stop the AP-owned
+		standard force-feedback device.  Startup never requests a pulse.
+
+if BK7258_APP_HAPTIC
+
+config BK7258_APP_HAPTIC_PROGNAME
+	string "bkhaptic program name"
+	default "bkhaptic"
+
+config BK7258_APP_HAPTIC_PRIORITY
+	int "bkhaptic priority"
+	default 100
+
+config BK7258_APP_HAPTIC_STACKSIZE
+	int "bkhaptic stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_NFC
+	bool "BK7258 Shaniu NFC presence command (bknfc)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-visible bknfc scan command.  It asks the AP-owned NFC
+		service only whether a card is present; card UIDs are never returned.
+
+if BK7258_APP_NFC
+
+config BK7258_APP_NFC_PROGNAME
+	string "bknfc program name"
+	default "bknfc"
+
+config BK7258_APP_NFC_PRIORITY
+	int "bknfc priority"
+	default 100
+
+config BK7258_APP_NFC_STACKSIZE
+	int "bknfc stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_VISION
+	bool "BK7258 camera command (bkvision)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+
+if BK7258_APP_VISION
+
+config BK7258_APP_VISION_PROGNAME
+	string "bkvision program name"
+	default "bkvision"
+
+config BK7258_APP_VISION_PRIORITY
+	int "bkvision priority"
+	default 100
+
+config BK7258_APP_VISION_STACKSIZE
+	int "bkvision stack size"
+	default 4096
+
+endif
+
+if BK7258_APP_AGENT
+
+config BK7258_PREFERENCES
+	bool "BKVoice KVDB product preferences"
+	default n
+	depends on KVDB && KVDB_DIRECT && KVDB_UNQLITE && FS_FATFS
+	help
+		Store non-secret desired volume and persona through the public KVDB
+		API, serialized by the AP product adapter. Volume is applied through
+		public media policy; persona is projected to the official Agent's
+		SOUL file without replacing its session or cloud request ownership.
+		Playback reuses the last confirmed volume without accessing storage.
+		First use and explicit preference queries load/refresh it; uncertain
+		write or cleanup results invalidate it and require a new read.
+		The board must separately configure and
+		validate its KVDB service/backend, missing-key errno and persistent
+		partition before enabling this option. No credentials are stored.
+		The database path must be one file immediately under /mnt/sdnand.
+		Each operation leases the shared media, mounts the existing FatFS
+		backend and unmounts before release. FatFS provides FIOC_FILEPATH
+		required by UnQLite's NuttX file identity/locking path. Busy media and
+		cleanup failures are reported; the existing database format is kept.
+
+config BK7258_PREFERENCES_BLOCKDEV
+	string "Preference database block device"
+	depends on BK7258_PREFERENCES
+	default "/dev/mmcsd0"
+	help
+		Must refer to the same SD NAND managed by the media/USB MSC lease.
+
+config BK7258_VOICE_VOLUME_PERSISTENCE
+	bool "Persist remote BKVoice volume on CP LittleFS"
+	default n
+	depends on BK7258_PROVISION_GATT && BK7258_RPMSGFS
+	help
+		Persist only the device playback volume in the CP-owned on-chip
+		LittleFS. AP reaches the store through RPMsgFS. The setting uses the
+		existing hash, revision, fsync and rename transaction contract in a
+		directory separate from provisioning identity and network data.
+		Startup performs no filesystem I/O and never mounts or formats storage.
+		A remote set is reported successful only after durable publication and
+		media-policy readback. When BK7258_PREFERENCES is enabled, its volume
+		accessors delegate to this same store; persona keeps its existing KVDB
+		backend. There is no second stored volume value in the product path.
+
+config BK7258_VOICE_OTA_PERSISTENCE
+	bool "Persist Shaniu authenticated OTA intent on CP LittleFS"
+	default n
+	depends on BK7258_VOICE_TLS && BK7258_PROVISION_GATT && BK7258_RPMSGFS
+	depends on BK7258_OTA_MANAGER && BK7258_OTA_SOURCE_HTTP
+	depends on BK7258_OTA_RPMSG
+	help
+		Persist one device-bound OTA manifest and its verified source/target
+		pair identity before download, reboot and trial side effects. The AP
+		voice owner resumes only the same manifest after disconnect or reboot;
+		CP remains the pair installer, reset owner and health confirmation
+		owner. Startup performs no filesystem I/O and never formats storage.
+
+config BK7258_PROVISION_GATT
+	bool "Shaniu product provisioning GATT transport"
+	default n
+	depends on BK7258_AP_CORE && BK7258_BT_IPC && WIRELESS_BLUETOOTH_HOST
+	depends on !BK7258_BLE_GATT && BK7258_WIFI_VNET
+	depends on NETUTILS_NTPCLIENT && !NETUTILS_NTPCLIENT_STAY_ON
+	depends on SCHED_HAVE_PARENT && SCHED_CHILD_STATUS && SCHED_WAITPID
+	depends on NETDB_DNSCLIENT
+	depends on CRYPTO_MBEDTLS
+	depends on BK7258_VOICE_TLS
+	depends on MBEDTLS_SSL_SRV_C && MBEDTLS_KEY_EXCHANGE_ECDHE_ECDSA_ENABLED
+	depends on MBEDTLS_GCM_C
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Build the complete product GAP/GATT table and bounded ciphertext
+		queue and TLS 1.2 server using the Bluetooth Host lifecycle and
+		notification result interfaces from the selected official baseline,
+		plus mbedTLS ECDHE-ECDSA server support.
+		Registers the product table after Host startup. The product owner
+		opens a bounded first-claim window only for an authenticated local
+		identity with confirmed empty ownership storage. Existing bindings
+		and recovery protections remain enforced; no PTT press is required.
+
+config BK7258_PROVISION_SUPPLY_PRIORITY
+	int "bkprov identity-supply worker priority"
+	default 100
+	depends on BK7258_PROVISION_GATT
+
+config BK7258_PROVISION_SUPPLY_STACKSIZE
+	int "bkprov identity-supply worker stack size"
+	default 3072
+	depends on BK7258_PROVISION_GATT
+
+config BK7258_VOICE_KWS
+	bool "BKVoice official wake-word inference library"
+	default n
+	depends on TFLITEMICRO && HAVE_CXX && !DISABLE_PTHREAD
+	help
+		Build the official TFLM microfrontend and INT8 model runner for the
+		product nihao_openvela model. Selecting this option alone does not
+		enable background listening.
+		A trained, authenticated model and AP audio-owner integration with
+		pre-roll/VAD and physical acceptance are required before enabling
+		wake-word interaction.
+
+config BK7258_VOICE_KWS_MODEL_PATH
+	string "Authenticated wake-word model path"
+	default ""
+	depends on BK7258_VOICE_KWS
+	help
+		Absolute path fixed into the signed AP firmware. The application does
+		not mount storage or download a model; unavailable files disable the
+		listener without acquiring the microphone.
+
+config BK7258_VOICE_KWS_MODEL_SHA256
+	string "Wake-word model SHA-256"
+	default ""
+	depends on BK7258_VOICE_KWS
+	help
+		Exactly 64 hexadecimal characters fixed into the signed AP firmware.
+
+config BK7258_VOICE_KWS_ARENA_BYTES
+	int "Wake-word tensor arena bytes"
+	default 262144
+	range 16384 524288
+	depends on BK7258_VOICE_KWS
+
+config BK7258_VOICE_TLS
+	bool "BKVoice verified mTLS provider"
+	default n
+	depends on NET_TCP && CRYPTO_MBEDTLS
+	select MBEDTLS_HAVE_TIME_DATE
+	select NETUTILS_CJSON
+	select NETUTILS_WEBCLIENT
+	help
+		Build the bounded, interruptible verified-TLS provider used by the
+		selected cloud ASR/TTS protocol adapters. The deployment supplies
+		server trust and an authoritative trusted-time check.
+
+endif
+
+config BK7258_HEALTH_SERVICE
+	bool "BK7258 AP Shaniu device-health service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN
+	depends on BATTERY_CHARGER && BK7258_TEMPERATURE
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Start the AP-resident endpoint used by bkhealth.  The service reads the
+		public battery-charger ABI and the public BK7258 temperature API from a
+		dedicated worker, never from an RPMsg callback.  It exposes raw battery
+		millivolts and temperature ADC data with per-field validity.  Celsius is
+		reported only when the device has a valid per-chip temperature
+		calibration.  The worker also refreshes a non-blocking AP product cache;
+		state of charge remains unavailable until the product cell curve is
+		characterized.
+
+if BK7258_HEALTH_SERVICE
+
+config BK7258_HEALTH_BATTERY_DEVPATH
+	string "BKHealth battery device path"
+	default "/dev/bat0"
+
+config BK7258_HEALTH_RPC_PRIORITY
+	int "BKHealth RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_HEALTH_RPC_STACKSIZE
+	int "BKHealth RPMsg worker stack size"
+	default 4096
+	range 2048 32768
+
+endif
+
+config BK7258_MOTION_SERVICE
+	bool "BK7258 AP Shaniu accelerometer sample service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN && SENSORS_SC7A20
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Start the AP-resident endpoint used by bkmotion.  Each request opens,
+		reads one sample from, and closes the configured standard NuttX sensor
+		device in a dedicated worker.  Axis values cross RPMsg as millimetres
+		per second squared; the service does not expose sensor registers.
+
+if BK7258_MOTION_SERVICE
+
+config BK7258_MOTION_DEVPATH
+	string "BKMotion accelerometer device path"
+	default "/dev/uorb/sensor_accel0"
+
+config BK7258_MOTION_RPC_PRIORITY
+	int "BKMotion RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_MOTION_RPC_STACKSIZE
+	int "BKMotion RPMsg worker stack size"
+	default 4096
+	range 2048 32768
+
+endif
+
+config BK7258_HAPTIC_SERVICE
+	bool "BK7258 AP product haptic service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN && BK7258_AIDK_MOTOR
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Serve bounded bkhaptic requests in a dedicated worker through the
+		board motor adapter. The board owns pins and the shared power vote;
+		link teardown and MIC capture stop the active pulse.
+
+if BK7258_HAPTIC_SERVICE
+
+config BK7258_HAPTIC_RPC_PRIORITY
+	int "Force-feedback RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_HAPTIC_RPC_STACKSIZE
+	int "Force-feedback RPMsg worker stack size"
+	default 4096
+	range 2048 32768
+
+endif
+
+config BK7258_NFC_SERVICE
+	bool "BK7258 AP Shaniu NFC presence service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN
+	depends on CL_MFRC522 || CL_MFRC522_FRAME || CL_MFRC522_RF
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Start the AP-resident endpoint used by bknfc.  Each request opens,
+		uses /dev/nfc0 in a dedicated worker, and closes the device after
+		each request. The standard SPI driver supports presence checks;
+		the frame driver also supports bounded ISO-DEP handover and idle
+		RF release. The controlled RF driver supports presence with
+		explicit field ownership. Presence responses contain no UID.
+
+if BK7258_NFC_SERVICE
+
+config BK7258_NFC_DEVPATH
+	string "BKNFC device path"
+	default "/dev/nfc0"
+
+config BK7258_NFC_RPC_PRIORITY
+	int "BKNFC RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_NFC_RPC_STACKSIZE
+	int "BKNFC RPMsg worker stack size"
+	default 4096
+	range 2048 32768
+
+endif
+
+config BK7258_VISION_SERVICE
+	bool "BK7258 AP camera snapshot and local recording service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN && BK7258_AIDK_CAMERA
+	depends on !SYSTEM_NXCAMERA && !EXAMPLES_CAMERA
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Start the AP-resident endpoint used by bkvision.  Each request opens
+		the configured V4L2 capture device, obtains one driver-managed MMAP
+		buffer, validates the JPEG boundaries, stops capture, and closes the
+		device so the sole-owner close releases the device-global buffer heap.
+		Snapshot returns metadata only. Explicit record requests keep a FIFO
+		of MMAP buffers queued and save silent MJPEG AVI to an existing FAT
+		volume on /dev/mmcsd0. Recording never formats the volume and is
+		bounded to 60 seconds and 64 MiB per file. USB MSC must be inactive.
+		The service must remain the sole application owner of the configured
+		V4L2 device because the current NuttX capture buffers are device-global.
+
+if BK7258_VISION_SERVICE
+
+config BK7258_VISION_DEVPATH
+	string "BKVision V4L2 capture device"
+	default "/dev/video0"
+
+config BK7258_VISION_WIDTH
+	int "BKVision snapshot width"
+	default 640
+	range 1 4096
+
+config BK7258_VISION_HEIGHT
+	int "BKVision snapshot height"
+	default 480
+	range 1 4096
+
+config BK7258_VISION_FPS
+	int "BKVision requested capture frame rate"
+	default 30
+	range 1 30
+	help
+		Request this rate with VIDIOC_S_PARM and verify VIDIOC_G_PARM before
+		queuing capture buffers. The sensor must support the selected rate;
+		unsupported requests fail instead of silently using another rate.
+
+config BK7258_VISION_JPEG_BUFFER_BYTES
+	int "BKVision maximum JPEG buffer size"
+	default 102400
+	range 4096 1048576
+	help
+		Maximum compressed-frame allocation requested through V4L2.  The
+		AIDK GC2145/DVP profile uses the SDK's 102400-byte JPEG frame size.
+		The value must be reviewed together with any camera profile change.
+
+config BK7258_VISION_RECORD_BUFFERS
+	int "BKVision continuous capture buffer count"
+	default 8 if VIDEO_REQBUFS_COUNT_MAX >= 8
+	default 3
+	range 3 VIDEO_REQBUFS_COUNT_MAX
+	help
+		Number of V4L2 MMAP buffers queued in FIFO mode during recording
+		or capture measurement. Additional buffers absorb storage latency
+		while the application holds a dequeued frame until its write ends.
+		Eight VGA JPEG buffers consume about 800 KiB of the AIDK encode
+		heap, in addition to the two transport buffers. Review the memory
+		budget when changing the frame size or running another encoder.
+
+config BK7258_VISION_CAPTURE_TIMEOUT_MS
+	int "BKVision snapshot timeout in milliseconds"
+	default 3000
+	range 100 30000
+
+config BK7258_VISION_RPC_PRIORITY
+	int "BKVision RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_VISION_RPC_STACKSIZE
+	int "BKVision RPMsg worker stack size"
+	default 6144
+	range 2048 32768
+
+endif
+
+config BK7258_DISPLAY_SERVICE
+	bool "BK7258 AP Shaniu dual-eye display service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_AIDK_DUAL_LCD && BK7258_SDIO
+	depends on (BK7258_USBMODE || BK7258_OTA_SOURCE_USB) && FS_FAT && FAT_LFN && FB_UPDATE
+	depends on !AI_AGENT_LVGL_UI
+	select BK7258_AP_APPLICATION_LIFECYCLE
+	help
+		Load versioned shaniu-eye-pack-v1 resources from the soldered SD NAND
+		exposed as /dev/mmcsd0 and render logical expressions to the two AIDK
+		GC9D01 framebuffers.  When dynamic USB MSC is selected, the volume is
+		mounted only while holding its block-device lease.  When native USB is
+		dedicated to signed OTA, no host block-device owner exists and the
+		display service serializes its own short-lived mounts.  FAT long-file-name
+		support is required by active.json and the
+		versioned .bkep names.  A fully verified staging pack is renamed into packs before an
+		fsync-and-rename active marker update.  On first boot, a missing marker
+		falls back only to shaniu-default-v1.bkep.  Physical left/right mapping
+		is deliberately unverified: shared neutral content is initially painted
+		identically to /dev/fb0 and /dev/fb1.
+
+if BK7258_DISPLAY_SERVICE
+
+config BK7258_DISPLAY_BLOCKDEV
+	string "BKDisplay asset block device"
+	default "/dev/mmcsd0"
+	help
+		Block device containing the versioned eye asset packs.  A board using
+		dynamic USB MSC must keep this equal to BK7258_USBMODE_BLOCKDEV.
+
+config BK7258_DISPLAY_SERVICE_PRIORITY
+	int "BKDisplay initialization worker priority"
+	default 75
+	range 1 255
+
+config BK7258_DISPLAY_SERVICE_STACKSIZE
+	int "BKDisplay initialization worker stack size"
+	default 6144
+	range 2048 32768
+
+config BK7258_DISPLAY_RPC_PRIORITY
+	int "BKDisplay RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_DISPLAY_RPC_STACKSIZE
+	int "BKDisplay RPMsg worker stack size"
+	default 6144
+	range 2048 32768
+
+config BK7258_DISPLAY_DEVICE_TIMEOUT_MS
+	int "BKDisplay deferred device wait timeout in milliseconds"
+	default 20000
+	range 1000 120000
+
+endif
+
+config BK7258_VISION_SERVICE
+	bool "BK7258 AP camera recording service"
+	default n
+	depends on BK7258_AP_CORE && BK7258_RPTUN && BK7258_AIDK_CAMERA
+	depends on !SYSTEM_NXCAMERA && !EXAMPLES_CAMERA
+	select BK7258_AP_APPLICATION_LIFECYCLE
+
+if BK7258_VISION_SERVICE
+
+config BK7258_VISION_DEVPATH
+	string "BKVision V4L2 capture device"
+	default "/dev/video0"
+
+config BK7258_VISION_WIDTH
+	int "BKVision capture width"
+	default 640
+	range 1 4096
+
+config BK7258_VISION_HEIGHT
+	int "BKVision capture height"
+	default 480
+	range 1 4096
+
+config BK7258_VISION_FPS
+	int "BKVision requested capture frame rate"
+	default 30
+	range 1 30
+
+config BK7258_VISION_JPEG_BUFFER_BYTES
+	int "BKVision maximum JPEG buffer size"
+	default 102400
+	range 4096 1048576
+
+config BK7258_VISION_RECORD_BUFFERS
+	int "BKVision continuous capture buffer count"
+	default 8 if VIDEO_REQBUFS_COUNT_MAX >= 8
+	default 3
+	range 3 VIDEO_REQBUFS_COUNT_MAX
+
+config BK7258_VISION_CAPTURE_TIMEOUT_MS
+	int "BKVision capture timeout in milliseconds"
+	default 3000
+	range 100 30000
+
+config BK7258_VISION_RPC_PRIORITY
+	int "BKVision RPMsg worker priority"
+	default 80
+	range 1 255
+
+config BK7258_VISION_RPC_STACKSIZE
+	int "BKVision RPMsg worker stack size"
+	default 6144
+	range 2048 32768
+
+endif
+
+config BK7258_APP_MMCSD_INFO
+	bool "bkmmcsd read-only diagnostic command"
+	default y
+	depends on !BK7258_AP_CORE && BK7258_MMCSD_INFO
+	depends on SYSTEM_NSH && NSH_BUILTIN_APPS
+	---help---
+		Register bkmmcsd info as a CP NSH built-in.
+
+config BK7258_APP_USBMODE
+	bool "BK7258 USB0 CDC/MSC mode command"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_USBMODE_RPMSG && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Build the usbmode status/cdc/msc command.  The command calls only the
+		independent CP-to-AP RPMsg control API; it never registers CherryUSB
+		classes, enables OTA, or writes Flash itself.
+
+if BK7258_APP_USBMODE
+
+config BK7258_APP_USBMODE_PROGNAME
+	string "usbmode program name"
+	default "usbmode"
+
+config BK7258_APP_USBMODE_PRIORITY
+	int "usbmode priority"
+	default 100
+
+config BK7258_APP_USBMODE_STACKSIZE
+	int "usbmode stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_RESET_ALIAS
+	bool "BK7258 reset command alias"
+	default n
+	depends on !BK7258_AP_CORE && BOARDCTL_RESET && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Register reset as an alias for the NSH reboot command.  Both commands
+		enter BOARDIOC_RESET and the CP-owned AON watchdog whole-device reset
+		path; neither command depends on the COM-port RTS/DTR lines.
+
+if BK7258_APP_RESET_ALIAS
+
+config BK7258_APP_RESET_ALIAS_PRIORITY
+	int "reset alias priority"
+	default 100
+
+config BK7258_APP_RESET_ALIAS_STACKSIZE
+	int "reset alias stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_OTA
+	bool "BK7258 paired OTA operator command"
+	default n
+	depends on BK7258_OTA && BK7258_OTA_RPMSG && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Build the trusted-maintainer bkota status/apply-file/cancel/confirm
+		command.  File paths are forwarded to the AP OTA Manager; CP never opens
+		the file and remains only the Pair Installer/Flash owner.  Manual confirm
+		is a physical maintenance fallback; product profiles may enable the
+		generation-bound CP automatic trial policy.
+
+if BK7258_APP_OTA
+
+config BK7258_APP_OTA_PROGNAME
+	string "bkota program name"
+	default "bkota"
+
+config BK7258_APP_OTA_PRIORITY
+	int "bkota priority"
+	default 100
+
+config BK7258_APP_OTA_STACKSIZE
+	int "bkota stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_BKVALIDATE
+	bool "BK7258 public-API validation dispatcher"
+	default n
+	depends on SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Build the metadata-driven bkvalidate list/run/all-compatible dispatcher.
+		The dispatcher uses public device APIs or versioned diagnostic records and
+		never calls vendor SDK entry points.  Generic JPEG and temperature
+		validation start only through their explicit run commands.
+
+if BK7258_APP_BKVALIDATE
+
+config BK7258_APP_BKVALIDATE_PROGNAME
+	string "bkvalidate program name"
+	default "bkvalidate"
+
+config BK7258_APP_BKVALIDATE_PRIORITY
+	int "bkvalidate priority"
+	default 100
+
+config BK7258_APP_BKVALIDATE_STACKSIZE
+	int "bkvalidate stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_APCTL
+	bool "BK7258 AP start/stop/restart command (apctl)"
+	default n
+	depends on BK7258_AP_CONTROL
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the manual apctl NSH command for the CPU0 AP control
+		wrapper.  The wrapper itself is a driver feature owned by
+		BK7258_AP_CONTROL and may run with the command disabled.
+
+if BK7258_APP_APCTL
+
+config BK7258_APP_APCTL_PROGNAME
+	string "apctl program name"
+	default "apctl"
+
+config BK7258_APP_APCTL_PRIORITY
+	int "apctl priority"
+	default 100
+
+config BK7258_APP_APCTL_STACKSIZE
+	int "apctl stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_RPMSG_TEST
+	bool "BK7258 RPMsg bounded concurrency test command"
+	default n
+	depends on BK7258_RPMSG_TEST && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the CP-side bkrpmsgtest NSH command.  The RPMsg test
+		endpoint is owned by BK7258_RPMSG_TEST and is enabled
+		independently of this command.
+
+if BK7258_APP_RPMSG_TEST
+
+config BK7258_APP_RPMSG_TEST_PROGNAME
+	string "bkrpmsgtest program name"
+	default "bkrpmsgtest"
+
+config BK7258_APP_RPMSG_TEST_PRIORITY
+	int "bkrpmsgtest priority"
+	default 100
+
+config BK7258_APP_RPMSG_TEST_STACKSIZE
+	int "bkrpmsgtest stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_RPMSGFS_TEST
+	bool "BK7258 RPMsgFS functional and recovery test command"
+	default n
+	depends on BK7258_RPMSGFS_TEST && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the CP-side bkrpmsgfstest NSH command.  The RPMsgFS test
+		endpoint is owned by BK7258_RPMSGFS_TEST and is enabled
+		independently of this command.
+
+if BK7258_APP_RPMSGFS_TEST
+
+config BK7258_APP_RPMSGFS_TEST_PROGNAME
+	string "bkrpmsgfstest program name"
+	default "bkrpmsgfstest"
+
+config BK7258_APP_RPMSGFS_TEST_PRIORITY
+	int "bkrpmsgfstest priority"
+	default 100
+
+config BK7258_APP_RPMSGFS_TEST_STACKSIZE
+	int "bkrpmsgfstest stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_BT_IPC_TEST
+	bool "BK7258 Bluetooth IPC hardware test command"
+	default n
+	depends on BK7258_BT_IPC_TEST && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the CP-side bkbttest NSH command.  The Bluetooth IPC test
+		endpoint is owned by BK7258_BT_IPC_TEST and is enabled
+		independently of this command.
+
+if BK7258_APP_BT_IPC_TEST
+
+config BK7258_APP_BT_IPC_TEST_PROGNAME
+	string "bkbttest program name"
+	default "bkbttest"
+
+config BK7258_APP_BT_IPC_TEST_PRIORITY
+	int "bkbttest priority"
+	default 100
+
+config BK7258_APP_BT_IPC_TEST_STACKSIZE
+	int "bkbttest stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_WIFI
+	bool "BK7258 Wi-Fi control, scan and passive monitor command (bkwifi)"
+	default n
+	depends on BK7258_WIFI_VNET && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	select SCHED_WAITPID
+	---help---
+		Enable the CP-side bkwifi NSH command.  Besides STA connectivity and
+		bounded active discovery, it can request AP-owned passive monitor and read
+		aggregate metadata.  It does not expose frame transmission or raw frame
+		contents.  The Wi-Fi VNET driver is owned by BK7258_WIFI_VNET and is
+		enabled independently of this command.  SCHED_WAITPID keeps built-ins in
+		the foreground so the interactive credential reader exclusively owns the
+		NSH terminal until it has restored terminal echo.
+
+if BK7258_APP_WIFI
+
+config BK7258_APP_WIFI_PROGNAME
+	string "bkwifi program name"
+	default "bkwifi"
+
+config BK7258_APP_WIFI_PRIORITY
+	int "bkwifi priority"
+	default 100
+
+config BK7258_APP_WIFI_STACKSIZE
+	int "bkwifi stack size"
+	default 4096
+
+endif
+
+config BK7258_APP_IDENTITY
+	bool "BK7258 read-only device identity command"
+	default n
+	depends on BK7258_IDENTITY && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-side bkidentity command.  It prints only the SDK-derived
+		SHA-256 device identity and provides no OTP/eFuse write operation.
+
+if BK7258_APP_IDENTITY
+
+config BK7258_APP_IDENTITY_PROGNAME
+	string "bkidentity program name"
+	default "bkidentity"
+
+config BK7258_APP_IDENTITY_PRIORITY
+	int "bkidentity priority"
+	default 100
+
+config BK7258_APP_IDENTITY_STACKSIZE
+	int "bkidentity stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_PROV
+	bool "BK7258 device identity supply command (bkprov)"
+	default n
+	depends on !BK7258_AP_CORE && BK7258_RPTUN && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-side bkprov command.  It receives one bounded BPI1
+		per-device identity record from the operator console and forwards it
+		to the AP-owned provisioning store, which owns the on-chip LittleFS
+		worker.  Nothing is printed about the record, an existing different
+		identity is never replaced, and the command fails closed while the
+		product storage is unavailable.
+
+if BK7258_APP_PROV
+
+config BK7258_APP_PROV_PROGNAME
+	string "bkprov program name"
+	default "bkprov"
+
+config BK7258_APP_PROV_PRIORITY
+	int "bkprov priority"
+	default 100
+
+config BK7258_APP_PROV_STACKSIZE
+	int "bkprov stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_FACTORY
+	bool "BK7258 controlled first-boot mount command"
+	default n
+	depends on BK7258_FACTORY_INIT && SYSTEM_NSH && FS_LITTLEFS
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Consume the factory deployment journal before publishing /data.
+		This is not an anonymous format or reset command.
+
+config BK7258_APP_DATA
+	bool "BK7258 on-chip persistent data command (bkdata)"
+	default n
+	depends on !BK7258_AP_CORE && SYSTEM_NSH && BK7258_ONCHIP_DATAFS
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	help
+		Build the CP-side bkdata command.  It reports the /data filesystem
+		state and, only on an explicit `init --confirm
+		erase-non-littlefs` request, mounts the on-chip persistent block
+		device with the pinned LittleFS `autoformat` option, which formats
+		only content that is not already a valid LittleFS.  Valid data,
+		the soldered SD NAND and the protected calibration tail are never
+		rewritten, and no formatting happens automatically at boot.
+
+if BK7258_APP_DATA
+
+config BK7258_APP_DATA_PROGNAME
+	string "bkdata program name"
+	default "bkdata"
+
+config BK7258_APP_DATA_PRIORITY
+	int "bkdata priority"
+	default 100
+
+config BK7258_APP_DATA_STACKSIZE
+	int "bkdata stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_PSRAM_TEST
+	bool "BK7258 bounded PSRAM allocator test command"
+	default n
+	depends on BK7258_PSRAM_TEST && !BK7258_AP_CORE && SYSTEM_NSH
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the CP-side bkpsramtest NSH command.  The PSRAM allocator
+		gate is owned by BK7258_PSRAM_TEST and runs independently of this
+		command.
+
+if BK7258_APP_PSRAM_TEST
+
+config BK7258_APP_PSRAM_TEST_PROGNAME
+	string "bkpsramtest program name"
+	default "bkpsramtest"
+
+config BK7258_APP_PSRAM_TEST_PRIORITY
+	int "bkpsramtest priority"
+	default 100
+
+config BK7258_APP_PSRAM_TEST_STACKSIZE
+	int "bkpsramtest stack size"
+	default 3072
+
+endif
+
+config BK7258_APP_GPIO_TEST
+	bool "BK7258 selected-board GPIO foundation test command"
+	default n
+	depends on ARCH_CHIP_BK7258 && SYSTEM_NSH && !BK7258_AP_CORE
+	depends on BK7258_BOARD_HAS_USER_GPIO_BINDING
+	select BK7258_GPIO_FOUNDATION_TEST
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the manual bkgpioc0 NSH command.  The board GPIO binding is
+		owned by the selected board and is enabled independently of this
+		command.
+
+if BK7258_APP_GPIO_TEST
+
+config BK7258_APP_GPIO_TEST_PROGNAME
+	string "bkgpioc0 program name"
+	default "bkgpioc0"
+
+config BK7258_APP_GPIO_TEST_PRIORITY
+	int "bkgpioc0 priority"
+	default 100
+
+config BK7258_APP_GPIO_TEST_STACKSIZE
+	int "bkgpioc0 stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_GPIO_IRQ_TEST
+	bool "BK7258 selected-board key GPIO edge IRQ test command"
+	default n
+	depends on BK7258_SDK_IRQ_BRIDGE && SYSTEM_NSH
+	depends on BK7258_BOARD_HAS_USER_GPIO_BINDING
+	select BK7258_GPIO_IRQ_TEST
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the manual bkgpioirq NSH command.  The SDK IRQ bridge and
+		board GPIO binding are driver features enabled independently of
+		this command.
+
+if BK7258_APP_GPIO_IRQ_TEST
+
+config BK7258_APP_GPIO_IRQ_TEST_PROGNAME
+	string "bkgpioirq program name"
+	default "bkgpioirq"
+
+config BK7258_APP_GPIO_IRQ_TEST_PRIORITY
+	int "bkgpioirq priority"
+	default 100
+
+config BK7258_APP_GPIO_IRQ_TEST_STACKSIZE
+	int "bkgpioirq stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_IRQ_TIMER_TEST
+	bool "Beken SDK IRQ bridge TIMER1 manual test command"
+	default n
+	depends on BK7258_SDK_IRQ_BRIDGE && SYSTEM_NSH
+	select BK7258_SDK_IRQ_TIMER_TEST
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the manual bkirqtest NSH command.  The SDK IRQ bridge is a
+		driver feature enabled independently of this command.
+
+if BK7258_APP_IRQ_TIMER_TEST
+
+config BK7258_APP_IRQ_TIMER_TEST_PROGNAME
+	string "bkirqtest program name"
+	default "bkirqtest"
+
+config BK7258_APP_IRQ_TIMER_TEST_PRIORITY
+	int "bkirqtest priority"
+	default 100
+
+config BK7258_APP_IRQ_TIMER_TEST_STACKSIZE
+	int "bkirqtest stack size"
+	default 2048
+
+endif
+
+config BK7258_APP_TIMER_SELFTEST
+	bool "Beken SDK software-timer lifecycle regression test command"
+	default n
+	depends on ARCH_CHIP_BK7258 && !BK7258_AP_CORE && SYSTEM_NSH
+	select BK7258_SDK_TIMER_SELFTEST
+	select BUILTIN
+	select NSH_BUILTIN_APPS
+	---help---
+		Enable the manual bktimertest NSH command.  The SDK software-timer
+		service is a driver feature enabled independently of this command.
+
+if BK7258_APP_TIMER_SELFTEST
+
+config BK7258_APP_TIMER_SELFTEST_PROGNAME
+	string "bktimertest program name"
+	default "bktimertest"
+
+config BK7258_APP_TIMER_SELFTEST_PRIORITY
+	int "bktimertest priority"
+	default 100
+
+config BK7258_APP_TIMER_SELFTEST_STACKSIZE
+	int "bktimertest stack size"
+	default 2048
+
+endif
+
+config BK7258_VISION_FRAME_TRACE
+	bool "Export the last complete MJPEG frame-timing session"
+	default n
+	depends on BK7258_VISION_SERVICE && BK7258_AP_CORE
+	help
+	  AP diagnostic profile only. Capture V4L2 completion timestamps
+	  and frame sequence in RAM without changing the AVI write path.
+
+config BK7258_VISION_FRAME_TRACE_EXPORT
+	bool "Read completed BKVF trace in bounded Vision RPC pages"
+	default n
+	depends on BK7258_VISION_RECORD_AV
+	depends on (BK7258_APP_VISION && !BK7258_AP_CORE) || BK7258_VISION_FRAME_TRACE
+	help
+	  Enable both sides of the D-G3-av diagnostic profile. The CP can
+	  export the most recent complete AP trace by recording identity.
+	  No storage paths, filesystem access or capture are exposed.
+
+config BK7258_VISION_RECORD_AV
+	bool "AIDK explicitly requested local MJPEG and PCM capture"
+	default n
+	depends on (BK7258_APP_VISION && !BK7258_AP_CORE) || (BK7258_VISION_SERVICE && BK7258_AP_CORE && BK7258_APP_AGENT && MEDIA && BK7258_MIC)
+	---help---
+		Enable the paired record-av diagnostic for up to ten seconds.
+		Local files share the Vision session and request identity.

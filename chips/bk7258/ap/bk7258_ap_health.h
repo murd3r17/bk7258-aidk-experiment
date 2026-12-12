@@ -1,0 +1,14 @@
+/****************************************************************************
+ * chips/bk7258/ap/
+ * bk7258_ap_health.h
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ****************************************************************************/
+
+#ifndef __ARCH_ARM_SRC_BK7258_AP_BK7258_AP_HEALTH_H
+#define __ARCH_ARM_SRC_BK7258_AP_BK7258_AP_HEALTH_H
+
+int bk7258_ap_health_initialize(void);
+void bk7258_ap_health_observe(void);
+
+#endif /* __ARCH_ARM_SRC_BK7258_AP_BK7258_AP_HEALTH_H */
