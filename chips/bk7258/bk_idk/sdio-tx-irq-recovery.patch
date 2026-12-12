@@ -1,0 +1,999 @@
+diff --git a/ap/middleware/driver/sdio_host/sdio_host_driver.c b/ap/middleware/driver/sdio_host/sdio_host_driver.c
+--- a/ap/middleware/driver/sdio_host/sdio_host_driver.c
++++ b/ap/middleware/driver/sdio_host/sdio_host_driver.c
+@@ -37,6 +37,7 @@
+ 
+ #if ((CONFIG_SDIO_V2P0) && (CONFIG_SDIO_GDMA_EN))
+ #include <driver/dma.h>
++#include <soc/soc.h>
+ #endif
+ 
+ #if (CONFIG_TASK_WDT)
+@@ -54,7 +55,6 @@
+ #define SDIO_CMD_WAIT_TIME    (4)	//one cycle:try 128 counts
+ #define SDIO_BLOCK_SIZE (0x200)
+ #define APP_RSP_CMD               63
+-#define SDIO_GET_WR_STS_MAX_COUNT     (100)
+ #endif
+ // Callback function type for init and deinit
+ typedef void (*sdio_host_init_callback_t)(void *user_data);
+@@ -149,8 +149,217 @@
+ }
+ #endif
+ 
++#if CONFIG_SDIO_V2P0
++#define SDIO_IRQ_CMD_EVENTS     0x07u     /* W1C */
++#define SDIO_IRQ_RX_END         (1u << 3) /* W1C */
++#define SDIO_IRQ_DATA_TIMEOUT   (1u << 5) /* W1C */
++#define SDIO_TX_WR_END (1u << 4) /* W1C in CMD_RSP_INT_SEL */
++#define SDIO_TX_WR_STATUS(raw) (((raw) >> 20) & 7u)
++
++enum sdio_tx_response_state {
++	SDIO_RESP_IDLE,
++	SDIO_RESP_WAITING,
++	SDIO_RESP_ACCEPTED,
++	SDIO_RESP_REJECTED,
++	SDIO_RESP_TIMEOUT,
++	SDIO_RESP_UNCERTAIN
++};
++
++static enum sdio_tx_response_state s_sdio_tx_response;
++static uint32_t s_sdio_tx_response_raw;
++
++static bool sdio_tx_wr_end_enabled(void)
++{
++	return (s_sdio_host.hal.hw->sd_cmd_rsp_int_mask.v & SDIO_TX_WR_END) != 0;
++}
++
++static void sdio_tx_response_begin(void)
++{
++	s_sdio_tx_response_raw = 0;
++	s_sdio_tx_response = SDIO_RESP_WAITING;
++}
++
++static bk_err_t sdio_tx_response_result(bk_err_t wait)
++{
++	if (s_sdio_tx_response == SDIO_RESP_REJECTED ||
++	    s_sdio_tx_response == SDIO_RESP_UNCERTAIN)
++		return BK_FAIL;
++
++	if (wait != BK_OK) {
++		s_sdio_tx_response = SDIO_RESP_TIMEOUT;
++		return BK_ERR_SDIO_HOST_DATA_TIMEOUT;
++	}
++
++	return s_sdio_tx_response == SDIO_RESP_ACCEPTED ? BK_OK : BK_FAIL;
++}
++
++static void sdio_tx_response_log(const char *mode, bk_err_t err)
++{
++	SDIO_HOST_LOGW("sdio %s block response failed: sdk=%d state=%u raw=%08x wr=%u\r\n",
++		mode, err, (unsigned int)s_sdio_tx_response,
++		(unsigned int)s_sdio_tx_response_raw,
++		(unsigned int)SDIO_TX_WR_STATUS(s_sdio_tx_response_raw));
++}
++#endif
++
+ #if CONFIG_SDIO_GDMA_EN
++#if CONFIG_SDIO_V2P0
++/* V2/GDMA TX is owned by AP logical CPU0. The NuttX hooks verify the
++ * actual route before a task uses local PRIMASK as its ISR barrier.
++ */
++extern bool bk7258_sdio_tx_irq_owner(void) __attribute__((weak));
++extern int bk7258_sdio_tx_irq_route(unsigned int dma_source)
++	__attribute__((weak));
++extern int bk7258_sdio_tx_read_irq_pending(void) __attribute__((weak));
++extern bool bk7258_sdio_tx_dma_quiet(unsigned int channel)
++	__attribute__((weak));
++
++enum sdio_tx_phase {
++	SDIO_TX_CLOSED,
++	SDIO_TX_DMA,
++	SDIO_TX_DRAIN,
++	SDIO_TX_POSTED
++};
++
++static volatile enum sdio_tx_phase s_sdio_tx_phase;
++static bool s_sdio_tx_fifo_drained;
++
++#define SDIO_TX_FIFO_NEED       (1u << 7) /* raw level */
++#define SDIO_TX_FIFO_EMPTY      (1u << 9) /* raw level */
++#define SDIO_TX_OTHER_EVENTS    0x16fu    /* enabled command/RX/error bits */
++
++static bool sdio_tx_owner(void)
++{
++	return bk7258_sdio_tx_irq_owner && bk7258_sdio_tx_irq_owner();
++}
++
++static bool sdio_tx_route(void)
++{
++	unsigned int bank = s_sdio_host.dma_tx_id / SOC_DMA_CHAN_NUM_PER_UNIT;
++#if CONFIG_SPE
++	unsigned int source = bank ? INT_SRC_DMA1_SEC : INT_SRC_GDMA;
++#else
++	unsigned int source = bank ? INT_SRC_DMA1_NSEC : INT_SRC_DMA0_NSEC;
++#endif
++
++	return bank < SOC_DMA_UNIT_NUM && sdio_tx_owner() &&
++		bk7258_sdio_tx_irq_route &&
++		bk7258_sdio_tx_irq_route(source) == 0;
++}
++
++/* Called in task context with local interrupts masked. No handler can
++ * have entered on this core and still be between sampling and post.
++ */
++static bool sdio_tx_close_locked(void)
++{
++	if (!s_sdio_host_driver_is_init || !sdio_tx_route())
++		return false;
++
++	s_sdio_tx_phase = SDIO_TX_CLOSED;
++	sdio_host_hal_disable_tx_fifo_empty_mask(&s_sdio_host.hal);
++	return !s_sdio_host.hal.hw->sd_cmd_rsp_int_mask.tx_fifo_empty_mask;
++}
++
++bk_err_t bk_sdio_host_tx_close(void)
++{
++	uint32_t flags = rtos_disable_int();
++	bool closed = sdio_tx_close_locked();
++	rtos_enable_int(flags);
++	return closed ? BK_OK : BK_FAIL;
++}
++
++static bool sdio_tx_idle_locked(void)
++{
++	uint32_t raw = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
++	uint32_t mask = s_sdio_host.hal.hw->sd_cmd_rsp_int_mask.v;
++
++	return (raw & SDIO_TX_FIFO_EMPTY) &&
++		!(raw & (SDIO_TX_WR_END | (mask & SDIO_TX_OTHER_EVENTS))) &&
++		!(mask & (SDIO_TX_FIFO_EMPTY | SDIO_TX_FIFO_NEED)) &&
++		bk7258_sdio_tx_dma_quiet &&
++		bk7258_sdio_tx_dma_quiet(s_sdio_host.dma_tx_id);
++}
++
++static bool sdio_tx_barrier_locked(void)
++{
++	if (!sdio_tx_close_locked() || !s_sdio_host.tx_sema ||
++	    !bk7258_sdio_tx_read_irq_pending ||
++	    !bk7258_sdio_tx_dma_quiet ||
++	    !bk7258_sdio_tx_dma_quiet(s_sdio_host.dma_tx_id))
++		return false;
++
++	/* Acknowledge only TX's latched write-end bit. With the shared
++	 * NVIC pending left intact, normal ISR entry can service RX,
++	 * command and error sources as soon as PRIMASK is restored.
++	 */
++	uint32_t raw = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
++	sdio_host_hal_clear_write_data_interrupt_status(&s_sdio_host.hal,
++		raw & SDIO_TX_WR_END);
++	if (!sdio_tx_idle_locked() || bk7258_sdio_tx_read_irq_pending() != 0)
++		return false;
++
++	int count = rtos_get_semaphore_count(&s_sdio_host.tx_sema);
++	if (count < 0 || count > 1 ||
++	    (count == 1 && rtos_get_semaphore(&s_sdio_host.tx_sema, 0) != BK_OK))
++		return false;
++
++	return rtos_get_semaphore_count(&s_sdio_host.tx_sema) == 0 &&
++		sdio_tx_route() && bk7258_sdio_tx_read_irq_pending() == 0 &&
++		sdio_tx_idle_locked();
++}
++
++bk_err_t bk_sdio_host_tx_barrier(void)
++{
++	uint32_t flags = rtos_disable_int();
++	bool quiet = sdio_tx_barrier_locked();
++	rtos_enable_int(flags);
++	return quiet ? BK_OK : BK_FAIL;
++}
++#endif
++
++#if !CONFIG_SDIO_V2P0
+ static uint32_t s_dma_transfer_size_check = 0;
++#endif
++#if CONFIG_SDIO_V2P0
++static bk_err_t sdio_dma_tx_start(dma_id_t id)
++{
++	uint32_t left = s_sdio_host.tx_total_len - s_sdio_host.tx_transfered_len;
++	uint32_t chunk = bk_dma_get_transfer_len_max(id);
++	if (chunk == 0)
++		return BK_FAIL;
++	if (chunk > left)
++		chunk = left;
++
++	bk_err_t err = bk_dma_set_transfer_len(id, chunk);
++	uint32_t start = s_sdio_host.tx_start_addr + s_sdio_host.tx_transfered_len;
++	if (err == BK_OK)
++		err = bk_dma_set_src_addr(id, start, start + chunk);
++	if (err != BK_OK)
++		return err;
++
++	s_sdio_host.tx_cur_trans_len = chunk;
++	return bk_dma_start(id);
++}
++
++void sdio_dma_tx_finish(dma_id_t id)
++{
++	/* A stale shared-GDMA interrupt cannot account for a running chunk.
++	 * The SDK channel ISR has already acknowledged its own W1C flag.
++	 */
++	if (!sdio_tx_owner() || id != (dma_id_t)s_sdio_host.dma_tx_id ||
++	    s_sdio_tx_phase != SDIO_TX_DMA ||
++	    bk_dma_get_enable_status(id) != 0 || bk_dma_get_remain_len(id) != 0)
++		return;
++
++	s_sdio_host.tx_transfered_len += s_sdio_host.tx_cur_trans_len;
++	if (s_sdio_host.tx_transfered_len == s_sdio_host.tx_total_len) {
++		s_sdio_tx_phase = SDIO_TX_DRAIN;
++		sdio_host_hal_enable_tx_fifo_empty_mask(&s_sdio_host.hal);
++	} else if (sdio_dma_tx_start(id) != BK_OK) {
++		s_sdio_tx_phase = SDIO_TX_CLOSED;
++	}
++}
++#else
+ static void sdio_dma_tx_start(dma_id_t id)
+ {
+ 	if(id != s_sdio_host.dma_tx_id)
+@@ -193,6 +402,7 @@
+ 		sdio_host_hal_enable_tx_fifo_empty_mask(&s_sdio_host.hal);
+ 	}
+ }
++#endif
+ 
+ static bk_err_t sdio_dma_tx_init(void)
+ {
+@@ -744,6 +954,187 @@
+ }
+ 
+ static uint32_t s_sdio_cmd_index = 0;
++#if CONFIG_SDIO_V2P0
++#define SDIO_CMD_RESPONSE_END (1u << 1)
++#define SDIO_CMD_RESPONSE_TIMEOUT (1u << 2)
++
++enum sdio_checked_cmd_state {
++	SDIO_CMD_IDLE,
++	SDIO_CMD_WAITING,
++	SDIO_CMD_CAPTURED,
++	SDIO_CMD_FAULTED
++};
++
++/* A single host has one command engine. Protected AP calls are serialized
++ * by the lower half. Local IRQ masking also excludes the owning ISR.
++ * Keep the fault and legacy-use history across FIFO reset and SDK init.
++ */
++static struct {
++	enum sdio_checked_cmd_state state;
++	bool checked;
++	bool legacy_r1;
++	bool legacy_outstanding;
++	bool legacy_waiter;
++	uint32_t index;
++	uint32_t raw;
++	uint32_t rsp0;
++	bk_err_t result;
++} s_checked_cmd;
++
++static bool sdio_checked_r1_index(uint32_t index)
++{
++	return index == 12u || index == 13u;
++}
++
++static bool sdio_checked_cmd_owner(void)
++{
++#if CONFIG_SDIO_GDMA_EN
++	return sdio_tx_owner();
++#else
++	/* The CPU-only V2 SDK command path is single-owner. */
++	return true;
++#endif
++}
++
++static bool sdio_checked_cmd_short_crc(sdio_host_hal_t *hal)
++{
++	return hal->hw->sd_cmd_ctrl.sd_cmd_rsp &&
++	       !hal->hw->sd_cmd_ctrl.sd_cmd_long &&
++	       hal->hw->sd_cmd_ctrl.sd_cmd_crc_check &&
++	       hal->hw->sd_cmd_ctrl.cmd_index == s_checked_cmd.index;
++}
++
++static bool sdio_checked_cmd_ready(uint32_t *pending_cmd)
++{
++	uint32_t raw = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
++	if (pending_cmd && (raw & SDIO_IRQ_CMD_EVENTS))
++		*pending_cmd = raw;
++	return s_sdio_host.irq_cmd_msg &&
++		rtos_is_queue_empty(&s_sdio_host.irq_cmd_msg) &&
++		!(raw & SDIO_IRQ_CMD_EVENTS) &&
++		(s_sdio_host.hal.hw->sd_cmd_rsp_int_mask.v &
++		 (SDIO_CMD_RESPONSE_END | SDIO_CMD_RESPONSE_TIMEOUT)) ==
++		 (SDIO_CMD_RESPONSE_END | SDIO_CMD_RESPONSE_TIMEOUT);
++}
++
++/* Called before other IRQ sources can touch the controller. The queue
++ * contains only a wake for the slot; it is never the source of R1.
++ */
++static bool sdio_checked_cmd_isr(sdio_host_hal_t *hal, uint32_t raw,
++				uint32_t events, uint32_t index)
++{
++	if (s_checked_cmd.state == SDIO_CMD_IDLE &&
++	    !(s_checked_cmd.checked && (events & SDIO_CMD_RESPONSE_END) &&
++	      sdio_checked_r1_index(index)))
++		return false;
++
++	if (s_checked_cmd.state == SDIO_CMD_WAITING) {
++		s_checked_cmd.raw = raw;
++		s_checked_cmd.rsp0 = (events & SDIO_CMD_RESPONSE_END) ?
++			sdio_host_hal_get_cmd_rsp_argument(hal, SDIO_HOST_RSP0) : 0;
++		s_checked_cmd.result = BK_FAIL;
++
++		/* Match both raw terminal kinds and the enabled event. The
++		 * configured short+CRC receive mode is the type evidence.
++		 */
++		uint32_t terminal = raw & SDIO_IRQ_CMD_EVENTS;
++		if (events == terminal && terminal == SDIO_CMD_RESPONSE_TIMEOUT)
++			s_checked_cmd.result = BK_ERR_SDIO_HOST_CMD_RSP_TIMEOUT;
++		else if (events == terminal && terminal == SDIO_CMD_RESPONSE_END &&
++			 index == s_checked_cmd.index && sdio_checked_cmd_short_crc(hal)) {
++			if (sdio_host_hal_is_cmd_rsp_crc_fail_interrupt_triggered(hal, raw))
++				s_checked_cmd.result = BK_ERR_SDIO_HOST_CMD_RSP_CRC_FAIL;
++			else if (sdio_host_hal_is_cmd_rsp_crc_ok_interrupt_triggered(hal, raw))
++				s_checked_cmd.result = BK_OK;
++		}
++
++		sdio_host_hal_clear_cmd_rsp_interrupt_status(hal, events);
++		s_checked_cmd.state = SDIO_CMD_CAPTURED;
++		if (!s_sdio_host.irq_cmd_msg ||
++		    rtos_push_to_queue(&s_sdio_host.irq_cmd_msg, &raw, 0) != BK_OK)
++			s_checked_cmd.state = SDIO_CMD_FAULTED;
++	} else {
++		/* Duplicate before consumption, or an unsolicited late R1.
++		 * Keep the original capture and never enqueue a second token.
++		 */
++		sdio_host_hal_clear_cmd_rsp_interrupt_status(hal, events);
++		s_checked_cmd.state = SDIO_CMD_FAULTED;
++	}
++
++	return true;
++}
++
++bk_err_t bk_sdio_host_command_r1_checked(const sdio_host_cmd_cfg_t *command,
++					uint32_t timeout_ms, uint32_t *r1);
++bk_err_t bk_sdio_host_command_r1_checked(const sdio_host_cmd_cfg_t *command,
++					uint32_t timeout_ms, uint32_t *r1)
++{
++	BK_RETURN_ON_NULL(command);
++	BK_RETURN_ON_NULL(r1);
++	SDIO_HOST_RETURN_ON_NOT_INIT();
++	SDIO_PM_CHECK_RESTORE(0);
++
++	if (!sdio_checked_cmd_owner())
++		return BK_FAIL;
++
++	uint32_t flags = rtos_disable_int();
++	if (s_checked_cmd.state != SDIO_CMD_IDLE) {
++		rtos_enable_int(flags);
++		return BK_FAIL;
++	}
++
++	s_checked_cmd.checked = true;
++	s_checked_cmd.index = command->cmd_index;
++	s_checked_cmd.raw = 0;
++	s_checked_cmd.rsp0 = 0;
++	bk_err_t err = BK_FAIL;
++	if (!s_checked_cmd.legacy_r1 && !s_checked_cmd.legacy_outstanding &&
++	    !s_checked_cmd.legacy_waiter && timeout_ms != 0 &&
++	    sdio_checked_r1_index(command->cmd_index) &&
++	    command->response == SDIO_HOST_CMD_RSP_SHORT && command->crc_check &&
++	    sdio_checked_cmd_ready(&s_checked_cmd.raw)) {
++		err = sdio_host_hal_init_commad(&s_sdio_host.hal, command);
++		if (err == BK_OK && (!sdio_checked_cmd_ready(&s_checked_cmd.raw) ||
++		    !sdio_checked_cmd_short_crc(&s_sdio_host.hal)))
++			err = BK_FAIL;
++	}
++
++	if (err == BK_OK) {
++		s_sdio_cmd_index = s_checked_cmd.index;
++		s_checked_cmd.state = SDIO_CMD_WAITING;
++		sdio_host_hal_start_send_command(&s_sdio_host.hal);
++		rtos_enable_int(flags);
++
++		uint32_t msg = 0;
++		bk_err_t wait = rtos_pop_from_queue(&s_sdio_host.irq_cmd_msg, &msg, timeout_ms);
++		flags = rtos_disable_int();
++		err = BK_FAIL;
++		if (s_checked_cmd.state == SDIO_CMD_CAPTURED &&
++		    s_checked_cmd.result != BK_OK) {
++			err = s_checked_cmd.result;
++		} else if (wait != BK_OK && (s_checked_cmd.state == SDIO_CMD_WAITING ||
++					    s_checked_cmd.state == SDIO_CMD_CAPTURED)) {
++			err = BK_ERR_SDIO_HOST_CMD_RSP_TIMEOUT;
++		} else if (wait == BK_OK && s_checked_cmd.state == SDIO_CMD_CAPTURED &&
++			   msg == s_checked_cmd.raw && sdio_checked_cmd_ready(NULL)) {
++			*r1 = s_checked_cmd.rsp0;
++			err = BK_OK;
++		}
++	}
++
++	s_checked_cmd.state = err == BK_OK ? SDIO_CMD_IDLE : SDIO_CMD_FAULTED;
++	uint32_t raw = s_checked_cmd.raw;
++	uint32_t rsp0 = s_checked_cmd.rsp0;
++	rtos_enable_int(flags);
++	if (err != BK_OK)
++		SDIO_HOST_LOGW("sdio checked CMD%u type=%u sdk=%d raw=%08x rsp0=%08x\r\n",
++			(unsigned int)command->cmd_index, (unsigned int)command->response,
++			err, (unsigned int)raw, (unsigned int)rsp0);
++	return err;
++}
++#endif
++
++
+ bk_err_t bk_sdio_host_send_command(const sdio_host_cmd_cfg_t *command)
+ {
+ 	BK_RETURN_ON_NULL(command);
+@@ -751,13 +1142,33 @@
+ 	SDIO_PM_CHECK_RESTORE(0);
+ 
+ 	sdio_dump_cmd_info(command);
++#if CONFIG_SDIO_V2P0
++	if (!sdio_checked_cmd_owner())
++		return BK_FAIL;
++
++	uint32_t flags = rtos_disable_int();
++	bool protected_index = sdio_checked_r1_index(command->cmd_index);
++	if (s_checked_cmd.state != SDIO_CMD_IDLE || s_checked_cmd.legacy_waiter ||
++	    (protected_index && s_checked_cmd.checked)) {
++		rtos_enable_int(flags);
++		return BK_FAIL;
++	}
++	if (protected_index)
++		s_checked_cmd.legacy_r1 = true;
++#endif
++
+ 	s_sdio_cmd_index = command->cmd_index;
+-
+-	//default:need crc check, if no need crc check, please set it in command.
+-	//sdio_host_hal_set_cmd_crc_check(&s_sdio_host.hal, true);
+-	BK_RETURN_ON_ERR(sdio_host_hal_init_commad(&s_sdio_host.hal, command));
+-	sdio_host_hal_start_send_command(&s_sdio_host.hal);
+-	return BK_OK;
++	bk_err_t err = sdio_host_hal_init_commad(&s_sdio_host.hal, command);
++	if (err == BK_OK) {
++#if CONFIG_SDIO_V2P0
++		s_checked_cmd.legacy_outstanding = true;
++#endif
++		sdio_host_hal_start_send_command(&s_sdio_host.hal);
++	}
++#if CONFIG_SDIO_V2P0
++	rtos_enable_int(flags);
++#endif
++	return err;
+ }
+ 
+ bk_err_t bk_sdio_host_wait_cmd_response(uint32_t cmd_index)
+@@ -773,10 +1184,26 @@
+ 	uint32_t int_status = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
+ 
+ #if CONFIG_SDIO_V2P0
++	if (!sdio_checked_cmd_owner())
++		return BK_FAIL;
++	uint32_t flags = rtos_disable_int();
++	if (s_checked_cmd.state != SDIO_CMD_IDLE || s_checked_cmd.legacy_waiter ||
++	    (s_checked_cmd.checked && sdio_checked_r1_index(cmd_index))) {
++		rtos_enable_int(flags);
++		return BK_FAIL;
++	}
++	s_checked_cmd.legacy_waiter = true;
++	rtos_enable_int(flags);
++
+ 	{
+ 		//TODO:Timeout and CRC fail should use different case
+ 		//FreeRTOS doesn't use EVENT,so use msg queue.
+ 		ret = rtos_pop_from_queue(&s_sdio_host.irq_cmd_msg, &msg, SDIO_CMD_WAIT_TIME);
++		flags = rtos_disable_int();
++		s_checked_cmd.legacy_waiter = false;
++		if (ret == BK_OK)
++			s_checked_cmd.legacy_outstanding = false;
++		rtos_enable_int(flags);
+ 		if(ret)
+ 		{
+ 			SDIO_HOST_LOGV("sdio wait slave CMD%d timeout, int_status=0x%x, ret=%d\r\n", cmd_index, int_status, ret);
+@@ -895,135 +1322,139 @@
+ #if CONFIG_SDIO_GDMA_EN
+ static bk_err_t sdio_dma_write_fifo(const uint8_t *write_data, uint32_t data_size)
+ {
+-	bk_err_t error_state = BK_FAIL;
+-
+-	rtos_get_semaphore(&s_sdio_host.tx_sema, 0);	//assume last time tx_sema finish.
++	uint32_t flags = rtos_disable_int();
++
++	/* This path certifies one block. A shared write-end latch cannot
++	 * count coalesced per-block responses for a multi-block DMA burst.
++	 */
++	if (!write_data || data_size != SDIO_BLOCK_SIZE ||
++	    !sdio_tx_barrier_locked() || !sdio_tx_wr_end_enabled()) {
++		rtos_enable_int(flags);
++		return BK_FAIL;
++	}
++
++	s_sdio_tx_response = SDIO_RESP_IDLE;
++	s_sdio_tx_fifo_drained = false;
+ 	s_sdio_host.tx_total_len = data_size;
+ 	s_sdio_host.tx_transfered_len = 0;
+ 	s_sdio_host.tx_start_addr = (uint32_t)write_data;
+-
+-	s_dma_transfer_size_check = 0;
+-
+-	//dma start
+-	sdio_dma_tx_start(s_sdio_host.dma_tx_id);
+-
+-	//sdio start
+-	bk_sdio_tx_fifo_clk_gate_config(1);
+-	sdio_host_hal_start_send_data(&s_sdio_host.hal);
+-
+-#if 0
+-	//wait SDIO last one or two block finish(DMA copy data to SDIO FIFO,the last one or two blocks are still ongoing on SDIO wires.)
+-	error_state = rtos_get_semaphore(&(s_sdio_host.tx_sema), SDIO_MAX_TX_WAIT_TIME);
+-	if(error_state)
+-	{
+-		s_sdio_host.is_tx_blocked = false;
+-		SDIO_HOST_LOGW("TODO:sdio write data timeout,write_data=0x%x,data_size=%d\r\n", write_data, data_size);
+-
+-		//special abnormal case:If the write_data pointer is error,which cause DMA can't copy data from the source, then it cause DMA err.
+-		if(s_sdio_host.tx_total_len != s_sdio_host.tx_transfered_len)
+-		{
+-			bk_dma_stop(s_sdio_host.dma_tx_id);
+-		}
+-	}
+-
+-#endif
+-
+-	//bk_gpio_set_value(34, 2);
+-	//bk_gpio_set_value(34, 0);
+-	//maybe DMA finish, but SDIO doesn't finish
+-
+-	//Default:after DMA finish ISR,there are 512+16 bytes still in the SDIO FIFO.so wait fifo transmit finish here
+-	error_state = rtos_get_semaphore(&(s_sdio_host.tx_sema), SDIO_MAX_TX_WAIT_TIME);
+-	if(error_state)
+-	{
+-		SDIO_HOST_LOGW("sdio write data timeout,write_data=0x%x,data_size=%d, tx_transfered_len=%d\r\n", write_data, data_size, s_sdio_host.tx_transfered_len);
+-	}
+-	//error_state = BK_OK;
+-
+-	return error_state;
++	s_sdio_tx_phase = SDIO_TX_DMA;
++	bk_err_t err = sdio_dma_tx_start(s_sdio_host.dma_tx_id);
++	if (err == BK_OK) {
++		bk_sdio_tx_fifo_clk_gate_config(1);
++		/* DMA can fill the FIFO ahead of starting the wire transfer.
++		 * A write-end latch already present here is not its response.
++		 */
++		uint32_t raw = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
++		if (raw & SDIO_TX_WR_END) {
++			sdio_host_hal_clear_write_data_interrupt_status(&s_sdio_host.hal,
++				raw & SDIO_TX_WR_END);
++			raw = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
++		}
++		if ((raw & SDIO_TX_WR_END) || !sdio_tx_wr_end_enabled()) {
++			s_sdio_tx_response_raw = raw;
++			s_sdio_tx_response = SDIO_RESP_UNCERTAIN;
++			err = BK_FAIL;
++		} else {
++			sdio_tx_response_begin();
++			sdio_host_hal_start_send_data(&s_sdio_host.hal);
++		}
++	}
++
++	if (err != BK_OK) {
++		s_sdio_tx_phase = SDIO_TX_CLOSED;
++		sdio_tx_response_log("gdma-start", err);
++	}
++	rtos_enable_int(flags);
++	if (err != BK_OK)
++		return err;
++
++	err = rtos_get_semaphore(&s_sdio_host.tx_sema, SDIO_MAX_TX_WAIT_TIME);
++	flags = rtos_disable_int();
++	bool own_completion = s_sdio_tx_phase == SDIO_TX_POSTED;
++	bool closed = sdio_tx_close_locked();
++	err = sdio_tx_response_result(err);
++	if (err == BK_OK && (!own_completion || !closed))
++		err = BK_FAIL;
++	rtos_enable_int(flags);
++	if (err != BK_OK)
++		sdio_tx_response_log("gdma", err);
++	return err;
+ }
+ #endif
+ static bk_err_t sdio_host_cpu_write_fifo(const uint8_t *write_data, uint32_t data_size)
+ {
+-	BK_RETURN_ON_NULL(write_data);
++	if (!write_data || data_size == 0 || data_size % SDIO_BLOCK_SIZE != 0)
++		return BK_FAIL;
+ 	SDIO_HOST_RETURN_ON_NOT_INIT();
+ 	SDIO_PM_CHECK_RESTORE(0);
+ 
+ 	sdio_host_hal_t *hal = &s_sdio_host.hal;
+-	uint32_t index = 0;
+-#if (CONFIG_SDIO_DEBUG_SUPPORT || CONFIG_SOC_BK7256XX)
+-	uint32 data_tmp = 0;
+-#endif
+-	bk_err_t error_state = BK_OK;
+-	uint32_t i = 0;
+-
+-	while ((index < data_size)) {
+-		//confirm can write data to fifo(fifo isn't at busy/full status)
+-		while((sdio_host_hal_is_tx_fifo_write_ready(hal)) == 0)
+-		{
+-			i++;
+-
+-			if(i % 0x400000 == 0) {
+-				SDIO_HOST_LOGW("FIFO can't write i=0x%08x.\r\n", i);
+-				SDIO_HOST_LOGW("=== RESET SDCARD ===\r\n");
+-				error_state = BK_ERR_SDIO_HOST_DATA_TIMEOUT;
+-				return error_state;
+-			}
+-
+-		}
+-
+-//NOTES:SDIO V1P0:write data should be reverted sequence by software, and read data should revert by ASIC of "SD_BYTE_SEL"
+-//or the endian isn't match with windows system.
+-//From BK7258XX, the write data sequence is reverted by ASIC hardware,without any config of "SD_BYTE_SEL"
+-#if CONFIG_SOC_BK7256XX	//after BK7258 V5 chip, ASIC chip TX no needs software revert data.
+-		//switch byte sequence, as the SDIO transfer data with big-endian
+-		data_tmp = ((write_data[index] << 24) | (write_data[index + 1] << 16) | (write_data[index + 2] << 8) | write_data[index + 3]);
+-		sdio_host_hal_write_fifo(hal, data_tmp);
+-#else
+-#if (CONFIG_SDIO_DEBUG_SUPPORT)
+-		data_tmp = *(uint32_t *)&write_data[index];
+-#endif
+-		sdio_host_hal_write_fifo(hal, *(uint32_t *)&write_data[index]);
+-#endif
+-
+-		index += 4;
+-
+-#if (CONFIG_SDIO_DEBUG_SUPPORT)
+-		if(index < 16)
+-		{
+-			SDIO_HOST_LOGV("data_tmp=0x%08x", data_tmp);
+-		}
+-		if(index == 16)
+-		{
+-			SDIO_HOST_LOGV("0x%08x\r\n", data_tmp);
+-		}
+-#endif
+-		//first block finish, enable tx fifo clock gate and then start write data to sdio wires(sdcard)
+-		if((index == SDIO_BLOCK_SIZE))
+-		{
++	uint32_t flags = rtos_disable_int();
++	s_sdio_tx_response = SDIO_RESP_IDLE;
++	uint32_t raw = sdio_host_hal_get_interrupt_status(hal);
++	sdio_host_hal_clear_write_data_interrupt_status(hal, raw & SDIO_TX_WR_END);
++	int tokens = rtos_get_semaphore_count(&s_sdio_host.tx_sema);
++	if (tokens < 0 || tokens > 1 ||
++	    (tokens == 1 && rtos_get_semaphore(&s_sdio_host.tx_sema, 0) != BK_OK)) {
++		rtos_enable_int(flags);
++		return BK_FAIL;
++	}
++	rtos_enable_int(flags);
++
++	uint32_t wait_ready = 0;
++	for (uint32_t index = 0; index < data_size; index += sizeof(uint32_t)) {
++		while (!sdio_host_hal_is_tx_fifo_write_ready(hal)) {
++			if (++wait_ready == 0x400000u)
++				return BK_ERR_SDIO_HOST_DATA_TIMEOUT;
++		}
++
++#if CONFIG_SOC_BK7256XX
++		uint32_t word = ((uint32_t)write_data[index] << 24) |
++			        ((uint32_t)write_data[index + 1] << 16) |
++			        ((uint32_t)write_data[index + 2] << 8) |
++			        write_data[index + 3];
++#else
++		uint32_t word = *(const uint32_t *)&write_data[index];
++#endif
++		uint32_t end = index + sizeof(word);
++		if (end % SDIO_BLOCK_SIZE != 0) {
++			sdio_host_hal_write_fifo(hal, word);
++			continue;
++		}
++
++		/* A response cannot belong to this block before its last word
++		 * reaches the FIFO. Publish its wait before writing that word.
++		 */
++		flags = rtos_disable_int();
++		raw = sdio_host_hal_get_interrupt_status(hal);
++		if (!sdio_tx_wr_end_enabled() || (raw & SDIO_TX_WR_END)) {
++			s_sdio_tx_response_raw = raw;
++			s_sdio_tx_response = SDIO_RESP_UNCERTAIN;
++			rtos_enable_int(flags);
++			sdio_tx_response_log("cpu-start", BK_FAIL);
++			return BK_FAIL;
++		}
++
++		sdio_tx_response_begin();
++		sdio_host_hal_write_fifo(hal, word);
++		if (end == SDIO_BLOCK_SIZE) {
+ 			bk_sdio_tx_fifo_clk_gate_config(1);
+-			sdio_host_hal_start_send_data(&s_sdio_host.hal);
+-		}
+-
+-		//one block write to sdcard fifo finish
+-		if((index % SDIO_BLOCK_SIZE == 0) || (index == data_size))	//maybe isn't a full block(though sdcard always use full block)
+-		{
+-			/*
+-			 * wait write end int which means the data has sent to sdcard and get the sdcard's response.
+-			 * empty mask just mean host FIFO is empty but can't indicate that sdcard has dealed data finish.
+-			 * write status fail will not set semaphore yet, so it cause here timeout, here set it as tx fail.
+-			 */
+-			s_sdio_host.is_tx_blocked = true;
+-			error_state = rtos_get_semaphore(&(s_sdio_host.tx_sema), SDIO_MAX_TX_WAIT_TIME);
+-			if(error_state)
+-			{
+-				s_sdio_host.is_tx_blocked = false;
+-				SDIO_HOST_LOGW("TODO:sdio tx data fail:index=%d!\r\n", index);
+-			}
+-		}
+-	}
+-
+-	return error_state;
++			sdio_host_hal_start_send_data(hal);
++		}
++		rtos_enable_int(flags);
++
++		bk_err_t err = rtos_get_semaphore(&s_sdio_host.tx_sema, SDIO_MAX_TX_WAIT_TIME);
++		flags = rtos_disable_int();
++		err = sdio_tx_response_result(err);
++		rtos_enable_int(flags);
++		if (err != BK_OK) {
++			sdio_tx_response_log("cpu", err);
++			return err;
++		}
++	}
++
++	return BK_OK;
+ }
+ 
+ bk_err_t bk_sdio_host_write_fifo(const uint8_t *write_data, uint32_t data_size)
+@@ -1037,6 +1468,13 @@
+ 	return sdio_host_cpu_write_fifo(write_data, data_size);
+ #endif
+ }
++/* The lower half links this entry to require the block-response SDK. */
++bk_err_t bk_sdio_host_write_fifo_checked(const uint8_t *write_data, uint32_t data_size);
++bk_err_t bk_sdio_host_write_fifo_checked(const uint8_t *write_data, uint32_t data_size)
++{
++	return bk_sdio_host_write_fifo(write_data, data_size);
++}
++
+ 
+ /*
+  * Internal API only for SD-CARD Driver.
+@@ -1262,16 +1700,28 @@
+ #if (CONFIG_SDIO_V2P0)
+ static void sdio_host_isr(void)
+ {
++#if CONFIG_SDIO_GDMA_EN
++	if (!sdio_tx_owner())
++		return;
++#endif
+ 	sdio_host_hal_t *hal = &s_sdio_host.hal;
+ 	uint32_t int_status = sdio_host_hal_get_interrupt_status(&s_sdio_host.hal);
+ 	uint32_t cmd_index = sdio_host_hal_get_cmd_index_interrupt_status(&s_sdio_host.hal, int_status);
++	/* One vector entry may represent several latched causes. Use the
++	 * enabled command/RX bits for dispatch and keep the raw qualifiers
++	 * (CRC, index) in int_status for the existing SDK consumers.
++	 */
++	uint32_t enabled = int_status & hal->hw->sd_cmd_rsp_int_mask.v;
++	uint32_t cmd_events = enabled & SDIO_IRQ_CMD_EVENTS;
++	uint32_t rx_events = enabled & SDIO_IRQ_RX_END;
+ #if CONFIG_SDIO_GDMA_EN
+ 	/* FIFO empty is a raw level even while its interrupt is masked. DMA
+ 	 * enables this mask only after the last transfer has filled the FIFO.
+ 	 * Use that armed state for both dispatch and completion, otherwise an
+ 	 * intermediate block can release TX early or divert a pending RX IRQ.
+ 	 */
+-	bool tx_drain_done = hal->hw->sd_cmd_rsp_int_mask.tx_fifo_empty_mask &&
++	bool tx_drain_done = s_sdio_tx_phase == SDIO_TX_DRAIN &&
++		hal->hw->sd_cmd_rsp_int_mask.tx_fifo_empty_mask &&
+ 		sdio_host_hal_is_fifo_empty_int_triggered(hal, int_status);
+ #endif
+ 	s_sdio_host.int_status = int_status;
+@@ -1282,10 +1732,11 @@
+ 	SDIO_HOST_LOGV("sdio isr, cmd_index=%d,int_status:%x\r\n", cmd_index, int_status);
+ 
+ 	//CMD:RESP, NO RESP, TIMEOUT
+-	if(sdio_host_hal_is_cmd_rsp_interrupt_triggered(hal, int_status))
++	if (cmd_events &&
++	    !sdio_checked_cmd_isr(hal, int_status, cmd_events, cmd_index))
+ 	{
+ 		//CMD END(Some CMD has no response, so has not CRC)
+-		if(sdio_host_hal_is_cmd_end_interrupt_triggered(hal, int_status))
++		if(sdio_host_hal_is_cmd_end_interrupt_triggered(hal, cmd_events))
+ 		{
+ 			uint32_t cmd_rsp_ok = true;
+ 			if(sdio_host_hal_is_cmd_rsp_crc_ok_interrupt_triggered(hal, int_status))	//CRC OK
+@@ -1319,7 +1770,7 @@
+ 				//s_sdio_host.is_cmd_blocked = false;
+ 			}
+ 		}
+-		else if(sdio_host_hal_is_cmd_rsp_timeout_interrupt_triggered(hal, int_status))	//timeout
++		else if(sdio_host_hal_is_cmd_rsp_timeout_interrupt_triggered(hal, cmd_events))	//timeout
+ 		{
+ 			if ((cmd_index != SEND_OP_COND) && (s_sdio_cmd_index != 6)) {
+ 				SDIO_HOST_LOGV("isr sdio wait CMD RSP timeout, int_status=0x%x,cmd_index=%d,s_sdio_cmd_index=%d\r\n", int_status,cmd_index,s_sdio_cmd_index);
+@@ -1327,80 +1778,64 @@
+ 		}
+ 
+ 		//clear cmd int status
+-		sdio_host_hal_clear_cmd_rsp_interrupt_status(hal, int_status);
++		sdio_host_hal_clear_cmd_rsp_interrupt_status(hal, cmd_events);
+ 	}
+ 	//TX(host write) DATA
+ #if CONFIG_SDIO_GDMA_EN
+-	else if(sdio_host_hal_is_data_write_end_int_triggered(hal, int_status) ||
+-		tx_drain_done /* ||
+-		sdio_host_hal_is_tx_fifo_need_write_int_triggered(hal, int_status) */)
+-#else
+-	else if(sdio_host_hal_is_data_write_end_int_triggered(hal, int_status))
+-#endif
+-	{
++	if ((int_status & SDIO_TX_WR_END) || tx_drain_done)
++#else
++	if (int_status & SDIO_TX_WR_END)
++#endif
++	{
++		bool response = (int_status & SDIO_TX_WR_END) &&
++				s_sdio_tx_response == SDIO_RESP_WAITING;
++		if (response) {
++			bool current = (enabled & SDIO_TX_WR_END) != 0;
+ #if CONFIG_SDIO_GDMA_EN
+-		if(tx_drain_done)
+-		{
+-			sdio_host_hal_disable_tx_fifo_empty_mask(hal);
++			if (s_sdio_host.dma_tx_en) {
++				/* Hardware may have completed before its callback.
++				 * A write-end while bytes are still moving is
++				 * ambiguous and cannot confirm this block.
++				 */
++				current = current &&
++					(s_sdio_tx_phase == SDIO_TX_DRAIN ||
++					 (s_sdio_tx_phase == SDIO_TX_DMA &&
++					  s_sdio_host.tx_cur_trans_len == s_sdio_host.tx_total_len &&
++					  bk_dma_get_enable_status(s_sdio_host.dma_tx_id) == 0 &&
++					  bk_dma_get_remain_len(s_sdio_host.dma_tx_id) == 0));
++			}
++#endif
++			s_sdio_tx_response_raw = int_status;
++			s_sdio_tx_response = !current ? SDIO_RESP_UNCERTAIN :
++				SDIO_TX_WR_STATUS(int_status) == 2u ? SDIO_RESP_ACCEPTED :
++				SDIO_RESP_REJECTED;
++		}
++
++		sdio_host_hal_clear_write_data_interrupt_status(hal,
++			int_status & SDIO_TX_WR_END);
++#if CONFIG_SDIO_GDMA_EN
++		if (s_sdio_host.dma_tx_en) {
++			if (tx_drain_done) {
++				sdio_host_hal_disable_tx_fifo_empty_mask(hal);
++				s_sdio_tx_fifo_drained = true;
++			}
++
++			if (s_sdio_tx_phase == SDIO_TX_DRAIN && s_sdio_tx_fifo_drained &&
++			    (response || tx_drain_done) &&
++			    s_sdio_tx_response != SDIO_RESP_WAITING &&
++			    s_sdio_tx_response != SDIO_RESP_IDLE) {
++				s_sdio_tx_phase = SDIO_TX_POSTED;
++				if (rtos_set_semaphore(&s_sdio_host.tx_sema) != BK_OK)
++					s_sdio_tx_phase = SDIO_TX_CLOSED;
++			}
++		} else
++#endif
++		if (response) {
+ 			rtos_set_semaphore(&s_sdio_host.tx_sema);
+ 		}
+-#endif
+-		/*
+-		if(sdio_host_hal_is_tx_fifo_need_write_int_triggered(hal, int_status))
+-		{
+-			sdio_host_hal_disable_tx_fifo_need_write_mask(hal);
+-		}
+-		*/
+-		//bk_gpio_set_value(33, 2);
+-		//bk_gpio_set_value(33, 0);
+-
+-		//TODO:check write status
+-		if (sdio_host_hal_get_wr_status(&s_sdio_host.hal) != 2) {
+-			for (int sts_index = 0; sts_index < SDIO_GET_WR_STS_MAX_COUNT; sts_index++ ) {
+-				if (sdio_host_hal_get_wr_status(&s_sdio_host.hal) == 2) {
+-					SDIO_HOST_LOGV("wr_status ok, i = %d.\r\n", sts_index);
+-					break;
+-				}
+-				if(sts_index == (SDIO_GET_WR_STS_MAX_COUNT - 1) ) {
+-					SDIO_HOST_LOGW("write data error, wr_status = 0x%x!!!\r\n", sdio_host_hal_get_wr_status(&s_sdio_host.hal));
+-				}
+-			}
+-		}
+-
+-		{
+-			SDIO_HOST_LOGV("write blk end\r\n");
+-#if CONFIG_SDIO_GDMA_EN
+-#if 0
+-			if(s_sdio_host.dma_tx_en)	//WARNING:DMA enable: SDIO,DMA,Software at a-sync status,maybe software loses end isr.
+-			{
+-				s_dma_transfer_size_check += 512;	//can't use this value to check whether tx finish:because if CPU-INT is disable or CPU response too slow, then it lost ISR handler.
+-				if(s_sdio_host.tx_total_len <= s_sdio_host.tx_transfered_len)	//after DMA finish and then set sema to avoid too much sema clear.
+-				{
+-					rtos_set_semaphore(&s_sdio_host.tx_sema);
+-				}
+-			}
+-			else
+-				rtos_set_semaphore(&s_sdio_host.tx_sema);
+-#endif
+-#else
+-			rtos_set_semaphore(&s_sdio_host.tx_sema);
+-#endif
+-		}
+-#if 0	//(CONFIG_SDIO_HOST_CLR_WRITE_INT)
+-		bk_sdio_tx_fifo_clk_gate_config(1);
+-		sdio_host_hal_clear_write_data_interrupt_status(hal, int_status);
+-		sdio_host_hal_clear_write_data_interrupt_status(hal, int_status);
+-		sdio_host_hal_clear_write_data_interrupt_status(hal, int_status);
+-		bk_sdio_tx_fifo_clk_gate_config(0);//clr 3 times to wait sd_card a cycle;
+-#else
+-		sdio_host_hal_clear_write_data_interrupt_status(hal, int_status);
+-#endif
+ 	}
+ 	//RX(host read) DATA
+-	else if(sdio_host_hal_is_data_recv_end_int_triggered(hal, int_status) ||
+-		/* sdio_host_hal_is_data_recv_need_read_int_triggered(hal, int_status) ||
+-		sdio_host_hal_is_data_recv_overflow_int_triggered(hal, int_status) || */
+-		sdio_host_hal_is_data_timeout_int_triggered(hal, int_status))
++	if (rx_events)
+ 	{
+ 		if(sdio_host_hal_is_data_crc_ok_int_triggered(hal, int_status)) //CRC OK
+ 		{
+@@ -1412,7 +1847,7 @@
+ #else
+ 			rtos_set_semaphore(&s_sdio_host.rx_sema);
+ #endif
+-			sdio_host_hal_clear_read_data_interrupt_status(hal, int_status);
++			sdio_host_hal_clear_read_data_interrupt_status(hal, rx_events);
+ 		}
+ 		else if(sdio_host_hal_is_data_crc_fail_int_triggered(hal, int_status))	//CRC Fail
+ 		{
+@@ -1429,12 +1864,7 @@
+ 			rtos_set_semaphore(&s_sdio_host.rx_sema);
+ 
+ #endif
+-			//sdio_host_hal_clear_read_data_interrupt_status(hal, int_status);
+-		}
+-		else if(sdio_host_hal_is_data_timeout_int_triggered(hal, int_status))	//timeout
+-		{
+-			SDIO_HOST_LOGW("TODO:read data timeout error!!!\r\n");
+-			sdio_host_hal_clear_read_data_timeout_interrupt_status(hal, int_status);
++			sdio_host_hal_clear_read_data_interrupt_status(hal, rx_events);
+ 		}
+ 		/*
+ 		 * !!!NOTES!!! SDIO pre-read feature time-sequence issue!!!
+@@ -1447,11 +1877,15 @@
+ 		else
+ 		{
+ 			SDIO_HOST_LOGW("read data status err:int_status=0x%08x!!!\r\n", int_status);
+-			sdio_host_hal_clear_read_data_interrupt_status(hal, int_status);
+-		}
+-	}
+-	else {
+-		SDIO_HOST_LOGV("sdio isr no deal:cmd_index=%d,int_status=%x\r\n", cmd_index, int_status);
++			sdio_host_hal_clear_read_data_interrupt_status(hal, rx_events);
++		}
++	}
++	/* The timeout latch is independent of RX_END and can coexist
++	 * with CRC qualifiers. Acknowledge it through its SDK path.
++	 */
++	if (enabled & SDIO_IRQ_DATA_TIMEOUT) {
++		SDIO_HOST_LOGW("TODO:read data timeout error!!!\r\n");
++		sdio_host_hal_clear_read_data_timeout_interrupt_status(hal, int_status);
+ 	}
+ }
+ 

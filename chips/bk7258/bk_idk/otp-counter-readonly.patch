@@ -1,0 +1,175 @@
+--- a/cp/middleware/driver/otp/otp_driver_v1_1.c
++++ b/cp/middleware/driver/otp/otp_driver_v1_1.c
+@@ -33,19 +33,19 @@
+ 
+ static otp_driver_t s_otp = {0};
+ static bool s_otp_driver_is_init = false;
+-
+-static void bk_otp_init(otp_hal_t *hal)
+-{
+-	if(s_otp_driver_is_init) {
+-		return ;
+-	}
++static uint32_t s_otp_owned;
++static bool s_otp_faulted;
++
++static int bk_otp_init(otp_hal_t *hal)
++{
++	if (s_otp_driver_is_init)
++		return 0;
+ 	hal->hw = (otp_hw_t *)OTP_LL_REG_BASE();
+ 	hal->hw2 = (otp2_hw_t *)OTP2_LL_REG_BASE();
+-	otp_hal_init(&s_otp.hal);
+-
++	if (otp_hal_init(&s_otp.hal) != BK_OK)
++		return -1;
+ 	s_otp_driver_is_init = true;
+-
+-	return ;
++	return 0;
+ }
+ 
+ static void otp_sleep()
+@@ -65,7 +65,8 @@
+ #if CONFIG_ATE_TEST
+ 	return 0;
+ #endif
+-	bk_otp_init(&s_otp.hal);
++	if (bk_otp_init(&s_otp.hal) != 0)
++		return -1;
+ #if CONFIG_AON_ENCP
+ 	return otp_hal_active(&s_otp.hal);
+ #else
+@@ -74,17 +75,46 @@
+ }
+ static int switch_map(uint8_t map_id)
+ {
+-	if(otp_map == NULL){
+-		if (map_id == 1) {
+-			otp_map = otp_map_1;
+-		} else if (map_id == 2) {
+-			otp_map = otp_map_2;
+-		} else {
+-			return -1;
+-		}
+-	} else {
++	uint32_t available = 0;
++
++	if (map_id != 1 && map_id != 2)
+ 		return -1;
+-	}
++	if (!__atomic_compare_exchange_n(&s_otp_owned, &available, 1, false,
++	                                 __ATOMIC_ACQUIRE, __ATOMIC_RELAXED))
++		return -1;
++	if (s_otp_faulted) {
++		__atomic_store_n(&s_otp_owned, 0, __ATOMIC_RELEASE);
++		return -1;
++	}
++	otp_map = map_id == 1 ? otp_map_1 : otp_map_2;
++	return 0;
++}
++
++static void release_map(void)
++{
++	otp_map = NULL;
++	__atomic_store_n(&s_otp_owned, 0, __ATOMIC_RELEASE);
++}
++
++/* A failed activation leaves controller state unqualified.  Drop only
++ * the software ownership and block further operations in this boot.
++ */
++static void abort_map(void)
++{
++	s_otp_faulted = true;
++	release_map();
++}
++
++static int finish_map(void)
++{
++#if !CONFIG_ATE_TEST
++	if (s_otp.hal.hw == NULL || otp_hal_check_busy(&s_otp.hal) != 0) {
++		abort_map();
++		return -1;
++	}
++#endif
++	otp_sleep();
++	release_map();
+ 	return 0;
+ }
+ 
+@@ -96,16 +126,14 @@
+ 		} \
+ 		ret = otp_active(); \
+ 		if(ret != 0) { \
+-			otp_sleep(); \
+-			otp_map = NULL; \
++			abort_map(); \
+ 			return -1;\
+ 		} \
+ 	} while(0);
+ 
+ #define OTP_SLEEP() \
+ 	do { \
+-		otp_sleep(); \
+-		otp_map = NULL; \
++		(void)finish_map(); \
+ 	} while(0);
+ 
+ static uint32_t otp_read_otp(uint32_t location)
+@@ -331,6 +359,8 @@
+ 	OTP_SLEEP()
+ 	return BK_OK;
+ }
++
++#include "otp-counter-readonly.inc"
+ 
+ /**
+  * @brief     OTP read with item real offset
+@@ -479,6 +509,7 @@
+ 		otp_write_otp(location, value);
+ 		check_value = otp_read_otp(location);
+ 		if (check_value != value) {
++			OTP_SLEEP()
+ 			return BK_ERR_OTP_UPDATE_NOT_EQUAL;
+ 		}
+ 
+@@ -633,6 +664,7 @@
+ 		otp2_write_otp(location, value);
+ 		check_value = otp2_read_otp(location);
+ 		if (check_value != value) {
++			OTP_SLEEP()
+ 			return BK_ERR_OTP_UPDATE_NOT_EQUAL;
+ 		}
+ 
+@@ -938,6 +970,7 @@
+ 	uint32_t fail_code = 0;
+ 	/*test mode lck means test has been success*/
+ 	if(otp_hal_read_tmlck(&s_otp.hal) == 0xF){
++		OTP_SLEEP()
+ 		return BK_OK;
+ 	}
+ 
+--- a/tools/build_tools/cmake/project.cmake
++++ b/tools/build_tools/cmake/project.cmake
+@@ -510,7 +510,7 @@
+     if (CMAKE_HOST_WIN32)
+         target_link_libraries(${project_elf} "-Wl,--cref -Wl,--print-memory-usage,--Map=${mapfile}")
+     else()
+-        target_link_libraries(${project_elf} "-Wl,--cref -Wl,--print-memory-usage,--Map=${mapfile}>app_memory.txt")
++        target_link_libraries(${project_elf} "-Wl,--cref -Wl,--print-memory-usage,--Map=${mapfile}")
+     endif()
+ 
+     set_property(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" APPEND PROPERTY
+--- a/tools/build_tools/build.sh
++++ b/tools/build_tools/build.sh
+@@ -114,8 +114,8 @@
+ if [ "${need_build_soc}" == "1" ]; then
+ 	echo "build ${ARMINO_SOC}"
+ 	rm -rf ${BUILD_DIR}/sdkconfig
+-	${ARMINO_TOOL} -B ${BUILD_DIR} -P ${PROJECT_DIR} set-target ${ARMINO_SOC}
+-	${ARMINO_TOOL} -B ${BUILD_DIR} -P ${PROJECT_DIR} ${ARMINO_TARGET}
++	${ARMINO_TOOL} -B ${BUILD_DIR} -P ${PROJECT_DIR} -G Ninja set-target ${ARMINO_SOC}
++	${ARMINO_TOOL} -B ${BUILD_DIR} -P ${PROJECT_DIR} -G Ninja ${ARMINO_TARGET}
+ 	${ARMINO_TOOLS_DIR}/build_tools/armino_as_lib.sh ${ARMINO_SOC} ${ARMINO_DIR} ${BUILD_DIR} ${PROJECT}
+ fi
+ 
