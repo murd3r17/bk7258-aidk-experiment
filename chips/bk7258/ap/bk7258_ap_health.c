@@ -228,6 +228,61 @@ int bk7258_ap_health_initialize(void)
   return OK;
 }
 
+#if defined(CONFIG_SMP) && defined(CONFIG_BK7258_AP_IPI) && \
+    defined(CONFIG_BK7258_AP_SMP_SCHED_ONLINE)
+/* Called only by AP0 for AP1. Sample the pending claim twice. A transient
+ * send, a changing receive count or an active PM handshake is not enough
+ * evidence to override normal IPI coalescing. Only the first stall report
+ * may retry; the heartbeat and the CP fault deadline are never reset here.
+ */
+
+static void bk7258_ap_health_check_ipi(uint32_t age_ms, uint32_t heartbeat)
+{
+  volatile struct bk7258_ap_smp_state_s *smp = bk7258_ap_smp_state();
+  static bool tracking;
+  static uint32_t last_tx;
+  static uint32_t last_rx;
+  uint32_t tx = smp->tx_count[0];
+  uint32_t rx = smp->rx_count[BK7258_AP_HEALTH_CPU];
+  uint32_t aon;
+  int ret;
+
+  if (age_ms == 0 || !bk7258_ap_ipi_smp_pending(BK7258_AP_HEALTH_CPU))
+    {
+      tracking = false;
+      return;
+    }
+
+  if (age_ms < BK7258_AP_HEALTH_STALL_FIRST_MS)
+    {
+      last_tx = tx;
+      last_rx = rx;
+      tracking = true;
+      return;
+    }
+
+  if (!tracking || tx != last_tx || rx != last_rx || tx == rx)
+    {
+      tracking = false;
+      return;
+    }
+
+  tracking = false;
+  aon = getreg32(BK7258_AON_PMU_R3_ADDR);
+  if ((aon & (BK7258_AON_CP_SLEEP_VOTE_BIT | BK7258_AON_AP_WFI_BITS)) != 0 ||
+      !bk7258_ap_ipi_smp_pending(BK7258_AP_HEALTH_CPU) ||
+      bk7258_cpu2_probe_state()->heartbeat != heartbeat)
+    {
+      return;
+    }
+
+  ret = bk7258_ap_ipi_replay_smp(BK7258_AP_HEALTH_CPU);
+  syslog(LOG_ERR, "AP HEALTH RETRY hb=%" PRIu32 " tx=%" PRIu32
+         " rx=%" PRIu32 " aon=%08" PRIx32 " ret=%d\n",
+         heartbeat, tx, rx, aon, ret);
+}
+#endif
+
 void bk7258_ap_health_observe(void)
 {
 #if defined(CONFIG_SMP) && defined(CONFIG_BK7258_AP_IPI) && \
@@ -268,10 +323,21 @@ void bk7258_ap_health_observe(void)
       g_bk7258_ap_health_heartbeat[peer] = heartbeat;
       g_bk7258_ap_health_tick[peer] = now;
       g_bk7258_ap_health_stall_reported[peer] = 0;
+      if (peer == BK7258_AP_HEALTH_CPU)
+        {
+          bk7258_ap_health_check_ipi(0, heartbeat);
+        }
+
       return;
     }
 
   age_ms = TICK2MSEC((clock_t)(now - g_bk7258_ap_health_tick[peer]));
+  if (peer == BK7258_AP_HEALTH_CPU &&
+      g_bk7258_ap_health_stall_reported[peer] == 0)
+    {
+      bk7258_ap_health_check_ipi(age_ms, heartbeat);
+    }
+
   threshold = g_bk7258_ap_health_stall_reported[peer] == 0 ?
               BK7258_AP_HEALTH_STALL_FIRST_MS :
               BK7258_AP_HEALTH_STALL_NEXT_MS;

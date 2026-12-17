@@ -396,6 +396,7 @@ static int bk7258_ap_ipi_send_smp_internal(int target_cpu, bool replay)
   volatile struct bk7258_ap_smp_state_s *state = bk7258_ap_smp_state();
   uint32_t command;
   int self = up_cpu_index();
+  bool claimed;
   int ret;
 
   if (!bk7258_ap_smp_state_valid(state) ||
@@ -416,21 +417,13 @@ static int bk7258_ap_ipi_send_smp_internal(int target_cpu, bool replay)
       return -EINVAL;
     }
 
-  /* A coordinated-PM RELEASE is a level-to-edge conversion.  If AP1 entered
-   * deep WFI after the original scheduler edge was consumed or lost, the
-   * software pending bit can remain set while the hardware mailbox FIFO and
-   * interrupt status are both empty.  Ordinary scheduler sends must still
-   * coalesce, but the PM recovery worker has independently observed AP1's
-   * asserted AON WFI level and may revoke that stale pending claim before
-   * replaying one physical edge.
+  /* Ordinary sends coalesce. PM release or the bounded heartbeat check can
+   * independently establish the need for a fresh edge. Do not briefly clear
+   * an existing claim during replay, or undo it if the new send fails.
    */
 
-  if (replay)
-    {
-      atomic_set_release(&g_bk7258_ap_smp_pending[target_cpu], 0);
-    }
-
-  if (atomic_xchg(&g_bk7258_ap_smp_pending[target_cpu], 1) != 0)
+  claimed = atomic_xchg(&g_bk7258_ap_smp_pending[target_cpu], 1) == 0;
+  if (!claimed && !replay)
     {
       state->coalesced_count[self]++;
       __asm volatile ("dmb sy" ::: "memory");
@@ -442,7 +435,11 @@ static int bk7258_ap_ipi_send_smp_internal(int target_cpu, bool replay)
                            target_cpu, false);
   if (ret < 0)
     {
-      atomic_set_release(&g_bk7258_ap_smp_pending[target_cpu], 0);
+      if (claimed)
+        {
+          atomic_set_release(&g_bk7258_ap_smp_pending[target_cpu], 0);
+        }
+
       if (!replay)
         {
           state->send_failures[self]++;

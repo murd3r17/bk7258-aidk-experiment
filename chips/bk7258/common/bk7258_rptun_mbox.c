@@ -316,16 +316,20 @@ static void bk7258_rptun_mbox_retry_pm_release(void)
 #ifdef CONFIG_BK7258_AP_CORE
 static void bk7258_rptun_mbox_retry_pm_peer_release(void)
 {
-  if (!__atomic_load_n(&g_bk7258_pm_peer_release_pending,
-                       __ATOMIC_ACQUIRE))
+  /* Claim this wake before checking AP1. A PWC interrupt during the
+   * check owns the next wake and must survive a successful return.
+   */
+
+  if (!__atomic_exchange_n(&g_bk7258_pm_peer_release_pending, false,
+                           __ATOMIC_ACQ_REL))
     {
       return;
     }
 
-  if (bk7258_pm_ap_release_peer == NULL ||
-      bk7258_pm_ap_release_peer())
+  if (bk7258_pm_ap_release_peer != NULL &&
+      !bk7258_pm_ap_release_peer())
     {
-      __atomic_store_n(&g_bk7258_pm_peer_release_pending, false,
+      __atomic_store_n(&g_bk7258_pm_peer_release_pending, true,
                        __ATOMIC_RELEASE);
     }
 }

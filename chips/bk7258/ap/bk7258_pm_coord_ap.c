@@ -346,6 +346,29 @@ static void bk7258_pm_ap_count_wake(uint32_t cpu)
   putreg32(getreg32(addr) + 1u, addr);
 }
 
+static bool bk7258_pm_ap_publish_wfi(uint32_t cpu, uint32_t bit)
+{
+  bk7258_pm_aon_update(bit, 0);
+  g_bk7258_pm_ap_diag.aon_sets[cpu]++;
+  g_bk7258_pm_ap_core_trace[cpu].aon_sets++;
+  bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_AON_SET);
+
+  /* AP0 may have completed RELEASE while AP1's WFI bit was still
+   * clear. Check the vote after publishing the bit on both AP1 paths.
+   * If CP already cancelled, no further wake IPI is guaranteed.
+   */
+
+  if (cpu == BK7258_AP_LOGICAL_CPU1 &&
+      (getreg32(BK7258_AON_PMU_R3_ADDR) &
+       BK7258_AON_CP_SLEEP_VOTE_BIT) == 0)
+    {
+      bk7258_pm_aon_update(0, bit);
+      return false;
+    }
+
+  return true;
+}
+
 static void bk7258_pm_ap_deep_wfi(uint32_t cpu)
 {
   volatile struct bk7258_pm_ap_core_trace_s *trace =
@@ -478,10 +501,18 @@ static void bk7258_pm_ap_deep_wfi(uint32_t cpu)
       bk_pm_handle_lv_sleep_callback(0); /* PM_LV_ENTER_SLEEP */
     }
 
-  bk7258_pm_aon_update(aon_bit, 0);
-  g_bk7258_pm_ap_diag.aon_sets[cpu]++;
-  trace->aon_sets++;
-  bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_AON_SET);
+  if (!bk7258_pm_ap_publish_wfi(cpu, aon_bit))
+    {
+      g_bk7258_pm_ap_diag.vote_rejects[cpu]++;
+      trace->vote_rejects++;
+      bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_VOTE_REJ);
+      putreg32(int_low, en_low);
+      putreg32(int_high, en_high);
+      putreg32(systick, BK7258_SYSTICK_CTRL);
+      bk7258_pm_ap_diag_publish();
+      return;
+    }
+
   bk7258_pm_ap_diag_publish();
   bk7258_pm_ap_count_wake(cpu);
   bk7258_pm_ap_deep_sleep();
@@ -709,33 +740,31 @@ enum bk7258_pm_ap_ipi_result_e bk7258_pm_ap_ipi_kick(int cpu)
 
   bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_PENDING_OK);
   if ((getreg32(BK7258_AON_PMU_R3_ADDR) &
-       BK7258_AON_CP_SLEEP_VOTE_BIT) == 0)
+       BK7258_AON_CP_SLEEP_VOTE_BIT) != 0)
     {
-      g_bk7258_pm_ap_diag.vote_rejects[cpu]++;
-      trace->vote_rejects++;
-      bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_VOTE_REJ);
-      putreg32(g_bk7258_pm_ap_irq_sleep.int_low,
-               BK7258_SYS_CPU2_EN_LOW);
-      putreg32(g_bk7258_pm_ap_irq_sleep.int_high,
-               BK7258_SYS_CPU2_EN_HIGH);
-      putreg32(g_bk7258_pm_ap_irq_sleep.systick, BK7258_SYSTICK_CTRL);
-      bk7258_pm_ap_diag_publish();
-      return BK7258_PM_AP_IPI_AWAKE;
+      bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_VOTE_OK);
+      putreg32(BK7258_MAILBOX_WAKE_BIT, BK7258_SYS_CPU2_EN_HIGH);
+      if (bk7258_pm_ap_publish_wfi(cpu, BK7258_AON_AP1_WFI_BIT))
+        {
+          bk7258_pm_ap_count_wake(cpu);
+          g_bk7258_pm_ap_irq_sleep.armed = true;
+          modifyreg32(NVIC_SYSCON, 0,
+                      NVIC_SYSCON_SLEEPDEEP | NVIC_SYSCON_SLEEPONEXIT);
+          bk7258_pm_ap_diag_publish();
+          __asm volatile ("dsb sy; isb sy" ::: "memory");
+          return BK7258_PM_AP_IPI_ASLEEP;
+        }
     }
 
-  bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_VOTE_OK);
-  putreg32(BK7258_MAILBOX_WAKE_BIT, BK7258_SYS_CPU2_EN_HIGH);
-  bk7258_pm_aon_update(BK7258_AON_AP1_WFI_BIT, 0);
-  g_bk7258_pm_ap_diag.aon_sets[cpu]++;
-  trace->aon_sets++;
-  bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_AON_SET);
-  bk7258_pm_ap_count_wake(cpu);
-  g_bk7258_pm_ap_irq_sleep.armed = true;
-  modifyreg32(NVIC_SYSCON, 0,
-              NVIC_SYSCON_SLEEPDEEP | NVIC_SYSCON_SLEEPONEXIT);
+  g_bk7258_pm_ap_diag.vote_rejects[cpu]++;
+  trace->vote_rejects++;
+  bk7258_pm_ap_trace_mark(cpu, BK7258_PM_AP_TRACE_VOTE_REJ);
+  putreg32(g_bk7258_pm_ap_irq_sleep.int_low, BK7258_SYS_CPU2_EN_LOW);
+  putreg32(g_bk7258_pm_ap_irq_sleep.int_high, BK7258_SYS_CPU2_EN_HIGH);
+  putreg32(g_bk7258_pm_ap_irq_sleep.systick, BK7258_SYSTICK_CTRL);
   bk7258_pm_ap_diag_publish();
   __asm volatile ("dsb sy; isb sy" ::: "memory");
-  return BK7258_PM_AP_IPI_ASLEEP;
+  return BK7258_PM_AP_IPI_AWAKE;
 }
 
 void bk7258_pm_ap_idle(void)

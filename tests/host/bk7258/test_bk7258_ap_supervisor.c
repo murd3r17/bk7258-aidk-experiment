@@ -85,12 +85,15 @@ bool bk7258_rpmsg_health_ready(void)
   return true;
 }
 
+static uint32_t g_product_flags;
+
 int bk7258_rpmsg_health_probe(uint32_t generation, uint32_t timeout_ms,
                              struct bk7258_rpmsg_health_result_s *result)
 {
   assert(timeout_ms > 0);
   result->generation = generation;
   result->sequence = 1;
+  result->product_flags = g_product_flags;
   return g_transport_progress ? 0 : -ETIMEDOUT;
 }
 
@@ -290,6 +293,23 @@ int main(void)
   assert(bk7258_rptun_control()->state == BK7258_RPTUN_STATE_CONNECTED);
   assert(sample(250, true).state == BK7258_AP_SUPERVISOR_HEALTHY);
   puts("delayed CPU2 heartbeat recovers before fault: PASS");
+
+  /* Both vrings advance on every sample. Only a dedicated health reply
+   * may assert or retire Wi-Fi readiness during an OTA trial.
+   */
+  g_product_flags = BK7258_AP_SUPERVISOR_FLAG_WIFI_READY;
+  for (int i = 0; i < 8; i++)
+    {
+      status = sample(250, true);
+    }
+  assert((status.flags & BK7258_AP_SUPERVISOR_FLAG_WIFI_READY) != 0);
+  g_product_flags = 0;
+  for (int i = 0; i < 8; i++)
+    {
+      status = sample(250, true);
+    }
+  assert((status.flags & BK7258_AP_SUPERVISOR_FLAG_WIFI_READY) == 0);
+  puts("product readiness tracks changes during bidirectional traffic: PASS");
 
   /* A scheduler request alone cannot substitute for a new CPU2 heartbeat. */
 

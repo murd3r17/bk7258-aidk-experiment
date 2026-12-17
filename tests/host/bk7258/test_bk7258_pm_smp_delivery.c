@@ -3,6 +3,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <errno.h>
+#include <inttypes.h>
+#include <syslog.h>
 
 #include "bk7258_pm_coord.h"
 
@@ -65,6 +68,10 @@ struct bk7258_pm_ap_core_trace_s
 
 struct bk7258_ap_smp_state_s
 {
+  unsigned int state;
+  unsigned int tx_count[2];
+  unsigned int send_failures[2];
+  unsigned int coalesced_count[2];
   unsigned int rx_count[2];
   unsigned int last_command[2];
   unsigned int call_handler_count[2];
@@ -122,8 +129,16 @@ static void modifyreg32(unsigned int reg, uint32_t clear, uint32_t set)
   g_reg[reg] = (g_reg[reg] & ~clear) | set;
 }
 
+static bool g_cancel_at_publish;
+
 static void bk7258_pm_aon_update(uint32_t set, uint32_t clear)
 {
+  if (g_cancel_at_publish && set == BK7258_AON_AP1_WFI_BIT)
+    {
+      /* CP withdrew its vote and AP0 already observed AP1 as awake. */
+      g_reg[BK7258_AON_PMU_R3_ADDR] &= ~BK7258_AON_CP_SLEEP_VOTE_BIT;
+    }
+
   modifyreg32(BK7258_AON_PMU_R3_ADDR, clear, set);
 }
 
@@ -195,6 +210,31 @@ static void bk7258_ap_smp_fail(int error)
 }
 
 #define atomic_set_release(dst, value) (*(dst) = (value))
+#define atomic_xchg(dst, value) __atomic_exchange_n(dst, value, __ATOMIC_SEQ_CST)
+#define atomic_read(dst) (*(dst))
+#define CONFIG_SMP_NCPUS 2u
+#define BK7258_AP_SMP_STATE_ONLINE 0u
+#define BK7258_AP_SMP_STATE_TESTING 1u
+#define BK7258_AP_SMP_STATE_PASSED 2u
+#define BK7258_AP_SMP_ERROR_SEND 2
+#define BK7258_AP_HEALTH_CPU 1u
+#define BK7258_AP_HEALTH_STALL_FIRST_MS 1000u
+#define BK7258_AON_AP_WFI_BITS (BK7258_AON_AP1_WFI_BIT | 4u)
+#define up_cpu_index() 0
+#define OK 0
+#define bk7258_ap_ipi_encode(type, seq) (type)
+static struct { uint32_t heartbeat; } g_cpu2;
+#define bk7258_cpu2_probe_state() (&g_cpu2)
+static int g_send_result;
+static int bk7258_ap_ipi_send(int type, int seq, int cpu, bool fatal)
+{
+  assert(type == BK7258_AP_IPI_COMMAND_SMP && seq == 0 && cpu == 1 && !fatal);
+  g_edges++;
+  return g_send_result;
+}
+
+@SEND@
+@HEALTH@
 
 static int nxsched_smp_call_handler(int irq, void *ctx, void *p)
 {
@@ -224,6 +264,24 @@ static void nxsched_process_delivered(int cpu)
 /* The runner substitutes the fixed kernel and Team source functions. */
 @DELIVER@
 @PM@
+
+static volatile bool g_bk7258_pm_peer_release_pending;
+static unsigned int g_release_calls;
+
+static bool release_peer(void)
+{
+  if (++g_release_calls == 1)
+    {
+      /* Another PWC interrupt arrives before the old completion returns. */
+      __atomic_store_n(&g_bk7258_pm_peer_release_pending, true,
+                       __ATOMIC_RELEASE);
+    }
+
+  return g_release_calls != 2;
+}
+
+static bool (*bk7258_pm_ap_release_peer)(void) = release_peer;
+@RETRY@
 
 static void receive(void)
 {
@@ -332,5 +390,64 @@ int main(void)
   receive();
   observe_delivery(5, 6);
   puts("task made ready by SMP call is delivered after processing the call");
+
+  g_reg[BK7258_AON_PMU_R3_ADDR] = BK7258_AON_CP_SLEEP_VOTE_BIT;
+  g_cancel_at_publish = true;
+  request_work();
+  receive();
+  observe_delivery(6, 7);
+  assert(!(g_reg[BK7258_AON_PMU_R3_ADDR] & BK7258_AON_AP1_WFI_BIT));
+  assert(!(g_reg[NVIC_SYSCON] & NVIC_SYSCON_SLEEPONEXIT));
+  puts("vote withdrawn at WFI publication: no stranded work");
+
+  g_bk7258_pm_peer_release_pending = true;
+  bk7258_rptun_mbox_retry_pm_peer_release();
+  assert(g_bk7258_pm_peer_release_pending);
+  bk7258_rptun_mbox_retry_pm_peer_release();
+  assert(g_bk7258_pm_peer_release_pending);
+  bk7258_rptun_mbox_retry_pm_peer_release();
+  bk7258_rptun_mbox_retry_pm_peer_release();
+  assert(!g_bk7258_pm_peer_release_pending && g_release_calls == 3);
+  puts("concurrent release and unfinished release both retained");
+
+  /* Reproduce the board's outstanding 43298/43297 scheduler notification.
+   * The first SDK send succeeds but its interrupt is not delivered.
+   */
+  g_cancel_at_publish = false;
+  g_call_queues_task = false;
+  g_cpu2.heartbeat = 8122;
+  g_smp.tx_count[0] = g_smp.rx_count[1] = 43297;
+  g_queued_calls++;
+  g_delivertasks[1] = SWITCH_HIGHER;
+  assert(bk7258_ap_ipi_send_smp(1) == 0);
+  armed_edges = g_edges;
+  assert(bk7258_ap_ipi_send_smp(1) == 0 && g_edges == armed_edges);
+  assert(g_smp.tx_count[0] == 43298 && g_smp.rx_count[1] == 43297);
+  bk7258_ap_health_check_ipi(900, 8122);
+  bk7258_ap_health_check_ipi(1000, 8122);
+  bk7258_ap_health_check_ipi(2000, 8122);
+  assert(g_edges == armed_edges + 1 && g_cpu2.heartbeat == 8122);
+  receive();
+  observe_delivery(7, 8);
+  receive(); /* late original must not execute queued work twice */
+  observe_delivery(8, 8);
+  puts("stale pending IPI: bounded replay, late edge, no duplicate work");
+
+  assert(bk7258_ap_ipi_send_smp(1) == 0);
+  armed_edges = g_edges;
+  bk7258_ap_health_check_ipi(900, 8122);
+  g_reg[BK7258_AON_PMU_R3_ADDR] = BK7258_AON_CP_SLEEP_VOTE_BIT;
+  bk7258_ap_health_check_ipi(1000, 8122);
+  g_reg[BK7258_AON_PMU_R3_ADDR] = 0;
+  bk7258_ap_health_check_ipi(900, 8122);
+  g_cpu2.heartbeat++;
+  bk7258_ap_health_check_ipi(1000, 8122);
+  assert(g_edges == armed_edges);
+  g_send_result = -EIO;
+  bk7258_ap_health_check_ipi(900, 8123);
+  bk7258_ap_health_check_ipi(1000, 8123);
+  assert(g_edges == armed_edges + 1 && bk7258_ap_ipi_smp_pending(1));
+  assert(!g_smp.send_failures[0]);
+  puts("PM and progress inhibit retry; failed replay retains original claim");
   return 0;
 }

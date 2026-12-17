@@ -321,15 +321,13 @@ static bool bk7258_ap_supervisor_transport_activity_locked(
       return false;
     }
 
-  /* Bidirectional vring progress is stronger evidence than a concurrent
-   * best-effort ping: the peer consumed one direction and returned traffic
-   * in the other.  Defer the next active probe while application traffic is
-   * already proving the same property.
+  /* Bidirectional traffic proves transport liveness only. Keep the probe
+   * deadline independent: only a health reply refreshes the product flags.
+   * Moving it here can starve OTA readiness checks on a busy vring.
    */
 
   priv->transport_activity = 0;
   priv->transport_tick = now;
-  priv->last_probe_tick = now;
   priv->status.flags |= BK7258_AP_SUPERVISOR_FLAG_RPMSG_READY |
                         BK7258_AP_SUPERVISOR_FLAG_RPMSG_OK;
   priv->status.last_error = 0;
