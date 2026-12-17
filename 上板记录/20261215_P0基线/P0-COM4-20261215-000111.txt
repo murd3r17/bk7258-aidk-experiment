@@ -1,0 +1,375 @@
+[2026-12-15T00:01:12.5318730+08:00] uname -a
+uname -a
+NuttX 0.0.0 892be7ba-dirty arm aidk_ai_toy
+[2026-12-15T00:01:12.7057697+08:00] bkota status
+bkota status
+bkota-status-begin request=manual generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+5 counter=5
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=1676
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=2863311530 error=2863311530 hfsr=aaaaaaaa cfsr=aaaaaaaa pc=aaaaaaaa lr=aaaaaaaa
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=1682 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=681/1677
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=20/20/0 healthy=183290 sample=210 sequence=683 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+5 counter=5 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=manual generation=1
+[2026-12-15T00:01:12.8314946+08:00] bkdata status
+bkdata status
+BKDATA STATUS data=mounted type=0a732923 littlefs=yes
+[2026-12-15T00:01:12.9661126+08:00] mount
+mount
+  /data type littlefs
+  /etc type romfs
+  /proc type procfs
+[2026-12-15T00:01:13.0967089+08:00] bkvision
+bkvision
+usage: bkvision snapshot | record <seconds:1..60> | record-av <seconds:1..5> | check-record <session:8hex> <sequence:8hex>
+[2026-12-15T00:01:13.2241955+08:00] usbmode status
+usbmode status
+mode=cdc blockdev=/dev/mmcsd0
+[2026-12-15T00:01:13.3500866+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1682
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=684/1682 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=13999/14135
+=0000001f
+Supervisor heartbeat primary/secondary=1682/1688 age=0/0 ms transport seq/age=0/0 ms healthy/sample=184080/30 ms sample_sequence=686
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+dow_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1688
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=15690 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=6880/6880 cpu1=8810/8810 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=8810/6880 cpu1=6880/8810 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=6880/6880 cpu1=8810/8810 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=18564/0 sleep enter/return=1682/1681
+[2026-12-15T00:01:18.5969948+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1730
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=703/1730 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=14403/14545
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1728/1734 age=10/10 ms transport seq/age=0/0 ms healthy/sample=189150/220 ms sample_sequence=705
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1736
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=16148 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=7084/7084 cpu1=9064/9064 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=9064/7084 cpu1=7084/9064 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=7084/7084 cpu1=9064/9064 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=19090/0 sleep enter/return=1730/1729
+[2026-12-15T00:01:23.8443822+08:00] apctl status
+[  195.604125] [ 8] [  INFO] [cp] [cal] 
+[  195.604469] [ 8] [  INFO] [cp] temp_code:27 - adc_code:540 - adc_trend:[13]:553->[14]:530
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1778
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=723/1778 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=14803/14951
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1777/1783 age=10/10 ms transport seq/age=0/0 ms healthy/sample=194530/70 ms sample_sequence=725
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1783
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=16606 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=7287/7287 cpu1=9319/9319 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=9319/7287 cpu1=7287/9319 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=7287/7287 cpu1=9319/9319 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=19613/0 sleep enter/return=1778/1777
+[2026-12-15T00:01:29.0872604+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1825
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=742/1825 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=15198/15348
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1823/1829 age=0/0 ms transport seq/age=0/0 ms healthy/sample=199590/250 ms sample_sequence=744
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1831
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=17062 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=7487/7487 cpu1=9575/9575 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=9575/7487 cpu1=7487/9575 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=7487/7487 cpu1=9575/9575 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=20138/0 sleep enter/return=1825/1824
+[2026-12-15T00:01:34.3317191+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1873
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=762/1873 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=15589/15747
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1872/1878 age=0/0 ms transport seq/age=0/0 ms healthy/sample=204980/110 ms sample_sequence=764
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1879
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=17525 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=7692/7692 cpu1=9833/9833 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=9833/7692 cpu1=7692/9833 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=7692/7692 cpu1=9833/9833 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=20662/0 sleep enter/return=1873/1872
+[2026-12-15T00:01:39.5657287+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1920
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=781/1920 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=15981/16142
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1919/1925 age=10/10 ms transport seq/age=0/0 ms healthy/sample=210100/220 ms sample_sequence=783
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1926
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=17971 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=7885/7885 cpu1=10086/10086 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=10086/7885 cpu1=7885/10086 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=7885/7885 cpu1=10086/10086 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=21185/0 sleep enter/return=1920/1919
+[2026-12-15T00:01:44.8029912+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=1968
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=801/1968 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=16386/16554
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=1967/1973 age=20/20 ms transport seq/age=0/0 ms healthy/sample=215430/130 ms sample_sequence=803
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=1974
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=18431 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=8089/8089 cpu1=10342/10342 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=10342/8089 cpu1=8089/10342 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=8089/8089 cpu1=10342/10342 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=21709/0 sleep enter/return=1968/1967
+[2026-12-15T00:01:50.0653853+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2016
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=821/2016 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=16789/16961
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2016/2022 age=10/10 ms transport seq/age=0/0 ms healthy/sample=220790/30 ms sample_sequence=823
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2022
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=18884 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=8286/8286 cpu1=10598/10598 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=10598/8286 cpu1=8286/10598 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=8286/8286 cpu1=10598/10598 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=22235/0 sleep enter/return=2016/2015
+[2026-12-15T00:01:55.3027396+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2064
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=840/2064 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=17185/17357
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2063/2068 age=0/0 ms transport seq/age=0/0 ms healthy/sample=225920/140 ms sample_sequence=842
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2069
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=19346 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=8491/8491 cpu1=10855/10855 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=10855/8491 cpu1=8491/10855 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=8491/8491 cpu1=10855/10855 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=22759/0 sleep enter/return=2064/2063
+[2026-12-15T00:02:00.5538745+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2111
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=860/2111 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=17578/17758
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2111/2117 age=0/0 ms transport seq/age=0/0 ms healthy/sample=231240/70 ms sample_sequence=862
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2117
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=19803 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=8692/8692 cpu1=11111/11111 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=11111/8692 cpu1=8692/11111 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=8692/8692 cpu1=11111/11111 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=23284/0 sleep enter/return=2111/2110
+[2026-12-15T00:02:05.8040352+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2159
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+poch cp/ap=1/1
+RPTUN rx sequence cp/ap=17967/18149
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2157/2163 age=10/10 ms transport seq/age=0/0 ms healthy/sample=236330/240 ms sample_sequence=881
+ last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2165
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=20254 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=8887/8887 cpu1=11367/11367 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=11367/8887 cpu1=8887/11367 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=8887/8887 cpu1=11367/11367 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=23809/0 sleep enter/return=2159/2158
+[2026-12-15T00:02:11.0551427+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2207
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=899/2207 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=18371/18560
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2206/2211 age=20/20 ms transport seq/age=0/0 ms healthy/sample=241670/150 ms sample_sequence=901
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2213
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=20708 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=9087/9087 cpu1=11621/11621 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=11621/9087 cpu1=9087/11621 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=9087/9087 cpu1=11621/11621 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=24334/0 sleep enter/return=2207/2206
+[2026-12-15T00:02:16.2880624+08:00] apctl status
+apctl status
+AP state=READY(2) error=0 generation=1 heartbeat=2254
+AP core local=0 physical=1 VTOR(init/run)=02130200/28050800 MSP(init/run)=28050800/28050800
+AP clock=120000000 SysTick ctrl/load/current=00000003/0000013f/000000d1
+AP heap=2808b980..280967fc test=2808cca8 doorbells cp/ap=0/0
+RPTUN state=CONNECTED(4) error=0 generation=1 flags=0003ff3f
+RPTUN pending cp/ap=00000000/00000000 heartbeat cp/ap=918/2254 epoch cp/ap=1/1
+RPTUN rx sequence cp/ap=18772/18967
+AP supervisor state=HEALTHY(2) reason=NONE(0) generation=1 flags=0000001f
+Supervisor heartbeat primary/secondary=2254/2260 age=0/0 ms transport seq/age=0/0 ms healthy/sample=247030/270 ms sample_sequence=920
+Supervisor faults/recoveries/consecutive=0/0/0 injection=NONE(0) last_error=0
+Supervisor recurring=0 auto_attempts=0 lockouts=0 budget=0/0 window_ms=0 worker_stack=4096
+CPU2 state=SCHEDULER_ONLINE(8) error=0 generation=1 heartbeat=2260
+CPU2 core local=1 physical=2 vector=02130400 VTOR=02130400 MSP(init/run)=28097000/28097000
+CPU2 control=00000006 SYS(before/after)=00000038/02130431
+CPU2 bootstrap entry=02130c11 idle=2808bf10..2808c6e8 ready=1 online=00000003 calls=21163 boots=1
+AP IPI state=READY(2) error=0 generation=1 requested=0 completed=0 runs=0
+IPI 0->1 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI 1->0 tx/rx/pending=0/0/0 seq=0/0 dup/lost/fail=0/0/0
+IPI irq/wake cpu0=9287/9287 cpu1=11876/11876 stale/spurious=0/0
+AP SMP state=PASSED(4) error=0 generation=1 online=00000003 boots=1 runs=1 requested/completed=2/2
+SMP tx/rx cpu0=11876/9287 cpu1=9287/11876 coalesced=0/0 fail=0/0
+SMP handler call/delivered cpu0=9287/9287 cpu1=11876/11876 callbacks=1/1 lastcpu=0
+SMP SysTick cpu0/cpu1=24858/0 sleep enter/return=2254/2253
+[2026-12-15T00:02:21.5415022+08:00] usbmode status
+usbmode status
+mode=cdc blockdev=/dev/mmcsd0
+[2026-12-15T00:02:21.6587056+08:00] bkota status
+bkota status
+bkota-status-begin request=manual generation=1
+active=A inactive=B cp=0x00352000+0x00132000 ap=0x00484000+0x0020f000
+pair=confirmed version=0.7.0+5 counter=5
+ap magic=53425041 version=1 state=2 error=0 generation=1 heartbeat=2303
+ap event=1 core=0/1 vtor=02130200/28050800 msp=28050800/28050800 clock=120000000
+ap fault magic=00000000 exception=2863311530 error=2863311530 hfsr=aaaaaaaa cfsr=aaaaaaaa pc=aaaaaaaa lr=aaaaaaaa
+cpu2 magic=32555043 state=8 error=0 generation=1 heartbeat=2309 ready=1 online=00000003
+rptun magic=54505242 version=1 state=4 error=0 generation=1 flags=0003ff3f heartbeat=938/2303
+manager state=0 phase=0 image=0 operation=0 progress=0/0 error=0
+supervisor state=2 generation=1 flags=0000001f age=0/0/0 healthy=252210 sample=240 sequence=940 faults=0 recoveries=0
+trial state=0 slot=0 version=0.7.0+5 counter=5 generation=0 sample=0 elapsed=0 stable=0 confirm=0 worker=4294967295/4294967295 error=0
+bkota-status-end request=manual generation=1
