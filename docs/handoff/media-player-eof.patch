@@ -1,0 +1,15 @@
+diff --git a/server/media_player.c b/server/media_player.c
+--- a/server/media_player.c
++++ b/server/media_player.c
+@@ -994,6 +994,11 @@ static int media_player_proc_dat(MediaPlayerContext* ctx)
+             } else if (ctx->audio_output_state & MEDIA_AUDIO_OUTPUT_XRUN) {
+                 ctx->audio_output_state &= ~MEDIA_AUDIO_OUTPUT_XRUN;
+                 ret = media_player_resume_audio(ctx, true);
++            } else {
++                /* No output operation ran. Keep the decoder EOF so the
++                 * worker waits for queued frames instead of self-waking. */
++                pthread_mutex_unlock(&ctx->mutex);
++                return ret;
+             }
+ 
+             if (ret >= 0)

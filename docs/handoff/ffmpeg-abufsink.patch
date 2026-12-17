@@ -1,0 +1,21 @@
+diff --git a/libavfilter/asink_abufsink.c b/libavfilter/asink_abufsink.c
+index 7fad4d2..9ef10be 100644
+--- a/libavfilter/asink_abufsink.c
++++ b/libavfilter/asink_abufsink.c
+@@ -151,6 +151,16 @@ static int abufsink_activate(AVFilterContext *ctx)
+     int i, ret = 0;
+     int64_t pts;
+ 
++    /* Drain late frames after unlink without creating a mixer with
++     * invalidated audio parameters. An existing mixer still needs the
++     * normal FIFO drain and release path below.
++     */
++    if (!s->on_event_cb && !s->mix) {
++        for (i = 0; i < s->nb_inputs; i++)
++            ff_inlink_set_status(ctx->inputs[i], AVERROR_EOF);
++        return 0;
++    }
++
+     for (i = 0; i < s->nb_inputs; i++) {
+         link = ctx->inputs[i];
+ 
