@@ -4165,7 +4165,14 @@ static int bk7258_agent_config_task(int argc, FAR char *argv[])
        * configuration.
        */
 
-      if ((!g_trigger_started || preferences_pending) &&
+      /* Provisioning can hold model preparation for two minutes. Once
+       * preferences have loaded, waiting for the model must not rewrite
+       * the persona file or reload history every second. Keep explicit
+       * busy retries and retry failed threshold reads before starting.
+       */
+      if ((preferences_pending ||
+           (!g_trigger_started && trigger_retry_at != UINT64_MAX &&
+            (!threshold_ready || !atomic_load(&g_trigger_prepare_pending)))) &&
           !voice_interaction_active && voice_channel_is_idle() &&
           now >= preferences_retry_at)
         {

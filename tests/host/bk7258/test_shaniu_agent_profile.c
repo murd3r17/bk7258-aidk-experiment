@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 #define CONFIG_BK7258_PREFERENCES 1
+#define CONFIG_BK7258_AUDIO_PIPELINE_VALIDATION 1
 #include <assert.h>
 #include <errno.h>
 #include <pthread.h>
@@ -16,6 +17,8 @@
 #include "core/message_bus.h"
 
 static atomic_bool g_local_text_done;
+static atomic_bool g_pipeline_window;
+static int context_reads;
 static atomic_int g_active_persona;
 static uint64_t request = 1;
 static bool idle;
@@ -38,6 +41,7 @@ static int bkagent_memory_facts_read(char *out, size_t size)
 }
 static int bkagent_memory_facts_context(char *out, size_t size)
 {
+  context_reads++;
   return bkagent_memory_facts_read(out, size);
 }
 static int bkagent_memory_facts_extract_user(const char *text)
@@ -185,6 +189,19 @@ int main(void)
   root = cJSON_Parse("{\"messages\":[{\"role\":\"user\",\"content\":\"hello\"}]}");
   fact_error = -EIO;
   assert(product_agent_context(root) == -EIO);
+  int reads = context_reads;
+  atomic_store(&g_pipeline_window, true);
+  cJSON *fixture = cJSON_Duplicate(root, true);
+  assert(product_agent_context(fixture) == 0);
+  assert(context_reads == reads);
+  cJSON *messages = cJSON_GetObjectItem(fixture, "messages");
+  assert(cJSON_GetArraySize(messages) == 2);
+  item = cJSON_GetArrayItem(messages, 0);
+  assert(!strstr(cJSON_GetObjectItem(item, "content")->valuestring, "test fact"));
+  cJSON_Delete(fixture);
+  atomic_store(&g_pipeline_window, false);
+  assert(product_agent_context(root) == -EIO);
+  assert(context_reads == reads + 1);
   fact_error = 0;
   idle = true;
   assert(product_agent_context(root) == 0);

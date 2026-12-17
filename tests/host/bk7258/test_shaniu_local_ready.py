@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-CASES = ("content-busy", "online", "offline", "network-pending", "offline-event",
+CASES = ("content-busy", "online", "offline", "network-pending", "offline-event", "provision-wait",
          "core-unavailable", "identity-unavailable", "threshold-busy", "model-failure", "cloud-retry", "offline-admission", "online-admission", "probe-not-wake")
 
 def main():
@@ -67,7 +67,8 @@ static bool channel_idle=true;
 #define bkprov_network_busy() network_busy
 #define bkvoice_config_now_ms(ctx) now
 #define agent_trace_stage(...) ((void)0)
-#define bkprov_owner_busy() false
+static bool provisioning;
+#define bkprov_owner_busy() provisioning
 #define voice_channel_is_idle() channel_idle
 #define bk7258_agent_trigger_model_pending() false
 static int bk7258_agent_trigger_model_step(bool arm) { (void)arm; return 0; }
@@ -79,7 +80,8 @@ static int bk7258_agent_trigger_threshold_set(unsigned value) {
  applied_threshold=value; return 0;
 }
 #define bk7258_agent_trigger_threshold_get() applied_threshold
-#define product_apply_persona(value) 0
+static unsigned persona_restores;
+#define product_apply_persona(value) (++persona_restores, 0)
 #define bkagent_memory_restore(value) 0
 int bk7258_preferences_thinking_get(bool *value){*value=false;return 0;}
 int bk7258_preferences_response_length_get(
@@ -99,6 +101,16 @@ static void step(void) { do {
     suffix = "\n} while(0); }\n" + clear + r"""
 int main(int argc,char **argv) {
  assert(argc==2);
+ if(!strcmp(argv[1],"provision-wait")) {
+  provisioning=true;
+  for(unsigned i=0;i<120;i++){step();now+=1000;}
+  assert(!starts && !prepares && threshold_ready && persona_restores==1);
+  preferences_pending=true;
+  step();assert(persona_restores==2);
+  provisioning=false;now+=1000;step();
+  assert(starts==1 && g_trigger_started && prepares==1);
+  puts("CONTRACT_PASS");return 0;
+ }
  if(!strcmp(argv[1],"content-busy")) {
   content_busy=true;step();assert(!prepares && !starts && !processes);
   puts("CONTRACT_PASS");return 0;
@@ -127,6 +139,12 @@ int main(int argc,char **argv) {
  } else if(!strcmp(argv[1],"model-failure")) {
   assert(starts==1 && !g_trigger_started && g_configured);
   now=200;step();assert(starts==1);
+  for(unsigned i=0;i<3600;i++){now+=1000;step();}
+  assert(starts==1 && persona_restores==1);
+  preferences_pending=true;
+  now+=1000;step();assert(persona_restores==2);
+  trigger_retry_at=0; start_error=0; now+=1000;step();
+  assert(starts==2 && g_trigger_started);
  } else if(!strcmp(argv[1],"core-unavailable") || !strcmp(argv[1],"identity-unavailable")) {
   assert(starts==0 && prepares==0);
  } else if(!strcmp(argv[1],"threshold-busy")) {

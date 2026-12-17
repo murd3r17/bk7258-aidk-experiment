@@ -288,7 +288,18 @@ static int product_agent_context(cJSON *root)
     ret = bk7258_runtime_skills_prompt(voice_channel_request_id(),
                                       skill, sizeof(skill));
 #ifdef CONFIG_BK7258_PREFERENCES
-  if (!ret) ret = bkagent_memory_facts_context(facts, 2048);
+  /* The in-memory boot test precedes owner binding. Keep the normal
+   * prompt and skill policy but never read personal facts for a fixture.
+   * Outside that window, propagate storage errors unchanged.
+   */
+  if (!ret
+#ifdef CONFIG_BK7258_AUDIO_PIPELINE_VALIDATION
+      && !atomic_load(&g_pipeline_window)
+#endif
+     )
+    {
+      ret = bkagent_memory_facts_context(facts, 2048);
+    }
 #endif
   if (!ret)
     {
